@@ -8,4 +8,6 @@
 
 ## Delégua
 
-Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido, empresa brasileira sediada em Curitiba, Paraná, Brasil. O principal objetivo da linguagem é uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades a mais, como trabalhar com o ecossistema Node.js. Delégua nasceu tendo o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022. 
+Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido, empresa brasileira sediada em Curitiba, Paraná, Brasil. O principal objetivo da linguagem é uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades a mais, como trabalhar com o ecossistema Node.js. 
+
+Delégua nasceu tendo o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022. 
