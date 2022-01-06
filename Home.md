@@ -10,15 +10,31 @@
 
 Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido, empresa brasileira sediada em Curitiba, Paraná, Brasil. O principal objetivo da linguagem é uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades a mais, como trabalhar com o ecossistema Node.js e a composição das bibliotecas, que não fazem parte do núcleo da linguagem.
 
-Delégua nasceu tendo o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022. Toda a lógica da linguagem é traduzida ao máximo para o português, para também servir os fins didáticos de como construir uma linguagem interpretada. 
+Delégua começou tendo como base o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022. Toda a lógica da linguagem é traduzida ao máximo para o português, para também servir os fins didáticos de como construir uma linguagem interpretada. 
 
 ### Componentes Internos
 
 Assim como Égua, Delégua tem quatro componentes internos:
 
-- Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_, que são unidades de categorização de função linguística, como literais, variáveis, funções, classes, etc.
-- Um _parser_, ou analisador sintático, que confere todos os _tokens_ definidos pelo lexador e os transforma em estruturas de alto nível, que serão usadas para a execução lógica do código.
+- Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes, etc.
+- Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e os transforma em estruturas de alto nível, que serão usadas para a execução lógica do código.
 - Um resolvedor, que monta a tabela de símbolos lógicos (literais, variáveis, funções, classes, etc., por seus nomes) e organiza os escopos. 
     - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
     - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor.
 - Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático.
+
+### Mecanismo de Interpretação
+
+A interpretação é feita usando Node.js, um motor bastante conhecido na indústria, que entende JavaScript e é escrito em C/C++. 
+
+### Compatibilidade com bibliotecas do JavaScript
+
+Em teoria, Delégua suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca [Lodash](https://lodash.com/), uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
+
+```js
+// Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`) ou globalmente.
+var lodash = importar('lodash');
+var a = { 'b': 'c' };
+escreva(lodash.get(a, 'b', 'f'));
+// Resultado: c
+```
