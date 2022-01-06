@@ -104,9 +104,9 @@ var variavel1 = verdadeiro;
 var variavel0 = falso;
 ```
 
-## Escopos
+# Escopos
 
-Variáveis declaradas no escopo geral podem ser acessadas pelo escopo interno, mas o contrário não é possível.
+Escopos normalmente são usados para definir funções, métodos e classes, mas Delégua suporta escopos órfãos, como no exemplo abaixo:
 
 ```js
 {
@@ -115,6 +115,10 @@ Variáveis declaradas no escopo geral podem ser acessadas pelo escopo interno, m
 
 escreva(a); // sinaliza erro
 ```
+
+Escopos são declarados entre chaves, `{` e `}`. 
+
+Variáveis declaradas no escopo geral podem ser acessadas pelo escopo interno, mas o contrário não é possível.
 
 ```js
 var a = "1";
