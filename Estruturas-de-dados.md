@@ -104,65 +104,21 @@ var variavel1 = verdadeiro;
 var variavel0 = falso;
 ```
 
-# Escopos
-
-Escopos normalmente são usados para definir funções, métodos e classes, mas Delégua suporta escopos órfãos, como no exemplo abaixo:
-
-```js
-{
-  var a = "1";
-}
-
-escreva(a); // sinaliza erro
-```
-
-Escopos são declarados entre chaves, `{` e `}`. 
-
-Variáveis declaradas no escopo geral podem ser acessadas pelo escopo interno, mas o contrário não é possível.
-
-```js
-var a = "1";
-{
-  escreva(a); // escreve 1
-}
-```
-
-O escopo interno pode alterar variáveis externas sem necessidade de nova declaração.
-
-```js
-var a = "1";
-{
-  a = "2";
-}
-
-escreva(a); // escreve 2
-```
-
-```js
-var a = "1";
-{
-  var a = "2";
-  escreva(a); // escreve 2
-}
-
-escreva(a); // escreve 1
-```
-
 # Classes
 
-A linguagem Egua suporta orientação a objetos nativamente, seja no ambiente web ou no ambiente local.
+A linguagem Delégua suporta orientação a objetos nativamente.
 
 ## Criando uma classe
 
-Uma classe é criada com `classe`
+Uma classe é criada com a palavra reservada `classe`:
 
 ```js
 classe Teste {}
 ```
 
-## Instanciando uma classe
+## Instanciando um objeto de uma classe
 
-A instância de uma classe é criada a partir da chamada de uma classe, ou seja, criando um objeto.
+A instância de uma classe, ou seja, um objeto, é criada a partir da chamada do construtor de uma classe, ou seja, uma função cujo nome é o nome da classe:
 
 ```js
 classe Teste {}
@@ -171,9 +127,25 @@ var teste = Teste();
 escreva(teste); // escreve "<Teste instância>"
 ```
 
+## Construtor
+
+Construtor é um método padrão que é automaticamente chamado ao instanciar a classe.
+
+```js
+classe Teste {
+  construtor() {
+    escreva("começou");
+  }
+}
+
+var teste = Teste(); // escreve "começou"
+```
+
+Como qualquer outra função, um construtor pode ter ou não argumentos. 
+
 ## Métodos
 
-Métodos são como funções de uma classe, porém são criados sem a palavra chave de função.
+Métodos são funções de uma classe cujo nome é diferente do nome da classe. Diferentemente de funções, são criados sem a palavra chave de função.
 
 ```js
 classe Teste {
@@ -198,7 +170,7 @@ teste.testeFuncao(); // escreve "olá"
 
 ## Isto
 
-Dentro de cada instância de método existe a palavra `isto` que representa a instância propriamente dita. Ela é auto declarativa.
+Dentro de cada instância de método existe a palavra reservada `isto`, que representa a instância da classe, ou o objeto, propriamente dito. Ela é auto declarativa.
 
 ```js
 classe Teste {
@@ -210,9 +182,9 @@ classe Teste {
 var teste = Teste(); // escreve "<Teste instância>"
 ```
 
-## Estado
+## Propriedade
 
-Um estado, que nada mais é que uma variável dentro de um método, é atriubuida a ele com `isto`.
+Uma propriedade (ou estado, em Égua), é uma variável dentro de uma classe. O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
 
 ```js
 classe Teste {
@@ -226,23 +198,9 @@ var teste = Teste();
 teste.testeFuncao();
 ```
 
-## Construtor
-
-Construtor é um método padrão que é automaticamente chamado ao instanciar a classe.
-
-```js
-classe Teste {
-  construtor() {
-    escreva("começou");
-  }
-}
-
-var teste = Teste(); // escreve "começou"
-```
-
 ## Herança
 
-Em Egua é possível criar uma classe filho a partir de uma classe pai, mantendo as suas características iniciais e permitindo a inclusão de novas categorias.
+Em Delégua, é possível criar uma classe filho a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novaos elementos de classe, como propriedades, construtores e métodos.
 
 ```js
 classe Animal {}
@@ -265,7 +223,7 @@ var thor = Cachorro();
 thor.corre();
 ```
 
-É possível também fazer a chamada de um método pertencente a uma classe pai na classe herdada, basta usar a declaração `super`.
+É possível também fazer a chamada de um método pertencente a uma classe ancestral na classe herdada, basta usar a declaração `super`.
 
 ```js
 classe A {
