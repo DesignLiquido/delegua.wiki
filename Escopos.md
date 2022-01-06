@@ -1,0 +1,48 @@
+# Escopos
+
+Escopos normalmente são usados para definir funções, métodos e classes, mas Delégua suporta escopos órfãos, como no exemplo abaixo:
+
+```js
+{ // Isso é um escopo órfão, ou seja, não pertence a qualquer estrutura da linguagem, 
+  // como uma classe, uma função ou um método
+  var a = "1";
+}
+
+escreva(a); // sinaliza erro, porque `a` foi declarada dentro de um escopo.
+```
+
+Escopos são declarados entre chaves, `{` e `}`. 
+
+Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo padrão, também chamado de escopo global.
+
+Variáveis declaradas no escopo global podem ser acessadas por um escopo mais interno, mas o contrário não é possível (como no exemplo anterior). O exemplo a seguir demonstra como é possível acessar uma variável definida no escopo global por um escopo órfão.
+
+```js
+var a = "1";
+{
+  escreva(a); // escreve 1, pois um escopo mais restritivo tem acesso ao escopo ao qual foi declarado.
+}
+```
+
+O escopo interno pode alterar variáveis externas sem necessidade de nova declaração.
+
+```js
+var a = "1";
+{
+  a = "2";
+}
+
+escreva(a); // escreve 2
+```
+
+No entanto, se uma nova variável é declarada dentro de um escopo filho com o mesmo nome de outra variável num escopo pai, a variável declarada no escopo pai não pode mais ser acessada pelo nome no escopo filho. 
+
+```js
+var a = "1";
+{
+  var a = "2";
+  escreva(a); // escreve 2
+}
+
+escreva(a); // escreve 1
+```
