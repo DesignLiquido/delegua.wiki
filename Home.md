@@ -10,7 +10,9 @@
 
 Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido, empresa brasileira sediada em Curitiba, Paraná, Brasil. O principal objetivo da linguagem é uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades a mais, como trabalhar com o ecossistema Node.js e a composição das bibliotecas, que não fazem parte do núcleo da linguagem.
 
-Delégua começou tendo como base o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022. Toda a lógica da linguagem é traduzida ao máximo para o português, para também servir os fins didáticos de como construir uma linguagem interpretada. 
+Mesmo com a abordagem mais comercial, a licença da linguagem é MIT, o que significa que a linguagem sempre foi e sempre será gratuita para qualquer uso. A ideia é apenas tornar a linguagem mais robusta, para o caso de aplicações grandes, escaláveis, com valor além do educacional. 
+
+Delégua começou tendo como base o código fonte de Égua até a versão 1.2.0, quando nasceu, no começo de 2022, mas é radicalmente diferente na implementação. Toda a lógica da linguagem é traduzida ao máximo para o português, para também servir os fins didáticos de como construir uma linguagem interpretada. Égua, até então, é implementada em cima de JavaScript. Delégua usa TypeScript e é mais modularizada. 
 
 ### Componentes Internos
 
@@ -26,6 +28,8 @@ Assim como Égua, Delégua tem quatro componentes internos:
 ### Mecanismo de Interpretação
 
 A interpretação é feita usando Node.js, um motor bastante conhecido na indústria, que entende JavaScript e é escrito em C/C++. 
+
+O código fonte é em TypeScript, que é transpilado para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/). 
 
 ### Compatibilidade com bibliotecas do JavaScript
 
