@@ -1,5 +1,3 @@
-# Operadores
-
 Delégua implementa todos os seguintes operadores também implementados em Égua:
 
 - `**` - Exponenciação;
@@ -21,7 +19,7 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `e` - "E" lógico;
 - `ou` - "Ou" lógico;
 
-## Prioridade dos operadores
+# Prioridade dos operadores
 
 Os operadores têm uma ordem clara de prioridade, semelhante à matemática, onde as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo).
 
@@ -35,22 +33,61 @@ Os operadores têm uma ordem clara de prioridade, semelhante à matemática, ond
 - `==` e `!=`
 - `em`, `e` e `ou`
 
-## Avaliação da verdade em variáveis não lógicas
+# Operadores matemáticos
 
-Todos os tipos de dados, exceto nulos e falsos, possuem valor lógico verdadeiro.
+Também chamados de operadores aritméticos, implementam as operações básicas da matemática.
+
+## Adição
 
 ```js
-{} // verdadeiro
-1 // verdadeiro
-verdadeiro // verdadeiro
-[] // verdadeiro
-
-1 == '1' // falso, devido à disparidade de tipos
-nulo // falso
-falso // falso
+escreva(2 + 2); // 4
 ```
 
-## Operadores lógicos
+- Se ambos os operandos são inteiros, o resultado será inteiro
+- Se um dos operandos é em decimal (ponto flutuante), o resultado será em ponto flutuante
+
+## Subtração
+
+```js
+escreva(10 - 3); // 7
+```
+
+- Se ambos os operandos são inteiros, o resultado será inteiro
+- Se um dos operandos é em decimal (ponto flutuante), o resultado será em ponto flutuante
+
+## Multiplicação
+
+```js
+escreva(10 * 3); // 30
+```
+
+- Se ambos os operandos são inteiros, o resultado será inteiro
+- Se um dos operandos é em decimal (ponto flutuante), o resultado será em ponto flutuante
+
+## Divisão
+
+```js
+escreva(100 / 5); // 20
+```
+
+- Se o resto da divisão é zero, o valor retornado será inteiro
+- Caso contrário, o valor retornado será em ponto flutuante
+
+## Resto da divisão (módulo)
+
+```js
+escreva(25 % 4); // 1
+```
+
+## Exponenciação (potência)
+
+Retorna o primeiro operando elevado à potência do segundo operando. 
+
+```js
+escreva(2 ** 5); // 32
+```
+
+# Operadores lógicos
 
 Delégua inclui as seguintes palavras-chave para operações lógicas:
 
@@ -67,7 +104,22 @@ verdadeiro ou verdadeiro; // verdadeiro
 falso ou falso; // falso
 ```
 
-## Operadores de pertencimento
+## Avaliação da verdade em variáveis não lógicas
+
+Todos os tipos de dados, exceto nulos e falsos, possuem valor lógico verdadeiro.
+
+```js
+{} // verdadeiro
+1 // verdadeiro
+verdadeiro // verdadeiro
+[] // verdadeiro
+
+1 == '1' // falso, devido à disparidade de tipos
+nulo // falso
+falso // falso
+```
+
+# Operadores de pertencimento
 
 Delégua implementa o operador `em`, que funciona da seguinte forma:
 
