@@ -11,6 +11,8 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `&` - "E" bit a bit;
 - `^` - "Ou exclusivo" bit a bit;
 - `|` - "Ou" bit a bit;
+- `>=` - Maior ou igual que;
+- `<=` - Menor ou igual que;
 - `>` - Maior que;
 - `<` - Menor que;
 - `==` - Igual a;
@@ -104,6 +106,68 @@ verdadeiro ou verdadeiro; // verdadeiro
 falso ou falso; // falso
 ```
 
+# Operadores de comparação
+
+Em Delégua, operadores de comparação retornam sempre `verdadeiro` ou `falso`. Se os tipos de operandos são diferentes, para alguns operadores, Delégua tenta resolver a comparação. Para outros, emite erro. 
+
+São operadores tolerantes com operandos de tipos diferentes:
+
+- `==` - Igual a;
+- `!=` - Diferente de;
+
+Os operadores a seguir não são tolerantes com operadores de tipos diferentes, e requerem ambos os operadores sendo números:
+
+- `>=` - Maior ou igual que;
+- `<=` - Menor ou igual que;
+- `>` - Maior que;
+- `<` - Menor que;
+
+## Igual a
+
+```js
+escreva(1 == 1); // verdadeiro
+escreva(1 == 2); // falso
+```
+
+## Diferente de
+
+```js
+escreva(1 != 1); // falso
+escreva(1 != 2); // verdadeiro
+```
+
+## Maior ou igual que
+
+```js
+escreva(1 >= 1); // verdadeiro
+escreva(2 >= 1); // verdadeiro
+escreva(2 >= 3); // falso
+```
+
+## Maior que
+
+```js
+escreva(1 > 1); // falso
+escreva(2 > 1); // verdadeiro
+escreva(2 > 2); // falso
+```
+
+## Menor ou igual que
+
+```js
+escreva(1 <= 1); // verdadeiro
+escreva(1 <= 2); // verdadeiro
+escreva(3 <= 2); // falso
+```
+
+## Menor que
+
+```js
+escreva(1 < 1); // falso
+escreva(1 < 2); // verdadeiro
+escreva(2 < 2); // falso
+```
+
 ## Avaliação da verdade em variáveis não lógicas
 
 Todos os tipos de dados, exceto nulos e falsos, possuem valor lógico verdadeiro.
@@ -127,6 +191,7 @@ Delégua implementa o operador `em`, que funciona da seguinte forma:
     - Por definição, variáveis e literais de texto são vetores.
 - Retorna `verdadeiro` se o valor da esquerda é uma chave dentro do valor da direita, se o valor da direita é um dicionário. Retorna `falso` caso contrário.
 
+```js
 'a' em ['b']; // falso
 'b' em ['b']; // verdadeiro
 'c' em 'abc'; // verdadeiro
