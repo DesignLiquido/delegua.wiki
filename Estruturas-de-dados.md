@@ -104,6 +104,22 @@ var variavel1 = verdadeiro;
 var variavel0 = falso;
 ```
 
+## Comparação de igualdade
+
+Para que dois objetos sejam comparados como verdade, eles devem ser do mesmo tipo e do mesmo valor. Caso os objetos sejam de diferentes tipos, ainda que o valor seja semelhante, a comparação de igualdade resultará no valor `falso`.
+
+Considere os seguintes exemplos:
+
+```js
+1 == 1; // Verdade
+"1" == "1"; // Verdade
+nulo == nulo; // Verdade
+
+"1" == "2"; // Falsa
+1 == 2; // Falsa
+1 == "1"; // Falsa
+```
+
 # Classes
 
 A linguagem Delégua suporta orientação a objetos nativamente.
@@ -200,7 +216,7 @@ teste.testeFuncao();
 
 ## Herança
 
-Em Delégua, é possível criar uma classe filho a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novaos elementos de classe, como propriedades, construtores e métodos.
+Em Delégua, é possível criar uma classe filho a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novos elementos de classe, como propriedades, construtores e métodos.
 
 ```js
 classe Animal {}
