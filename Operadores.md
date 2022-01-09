@@ -38,7 +38,9 @@ Os operadores têm uma ordem clara de prioridade, semelhante à matemática, ond
 
 # Operador de atribuição
 
-Usado para atribuir valores a variáveis. O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática, etc.
+Usado para atribuir valores a variáveis. É representado pelo símbolo `=`.
+
+O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática, etc.
 
 ```js
 var numero;
