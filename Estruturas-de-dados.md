@@ -29,9 +29,11 @@ escreva("abc"[0]); // a
 escreva(texto[-1]); // c
 ```
 
+Por definição, variáveis e literais do tipo texto são vetores (ver mais abaixo).
+
 ### Números
 
-Números são inteiros ou de ponto flutuante (com parte decimal).
+Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
 
 ```js
 var numeroInteiro = 3;
@@ -52,16 +54,28 @@ var vetor = [1, "2"];
 var vetorVazio = [];
 
 escreva([1, "2"][0]); // retorna 1
-escreva(vetor[2]); // retorna erro por estar fora do tamanho
+escreva(vetor[2]); // retorna erro por índice solicitado ser maior que o tamanho do vetor
+```
 
+Vetores podem ter valores de diferentes tipos:
+
+```js
 var vetor = [1, "2"];
 vetor[1] = 3; 
 escreva(vetor); // retorna [1, 3]
+```
 
+Vetores aumentam de tamanho dinamicamente caso necessário:
+
+```js
 var vetor = [1, "2"];
 vetor[2] = 3; 
 escreva(vetor); // retorna [1, 2, 3]
+```
 
+Caso uma nova posição no vetor seja maior que o tamanho, todas as posições entre o último elemento anterior e o novo último elemento são preenchidas com `nulo`:
+
+```js
 var vetor = [1, "2"];
 vetor[3] = 3; 
 escreva(vetor); // retorna [1, 2, nulo, 3]
@@ -90,9 +104,9 @@ Estrutura de dados vazia.
 
 ```js
 var variavel;
-escreva(variavel); // retorna "nulo" pois não foi possui valores
+escreva(variavel); // retorna `nulo` pois variável não possui valor
 
-var variavelNula = nulo; // também pode ser atribuído explicitamente o valor "nulo"
+var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
 ```
 
 ### Lógicas, Binárias ou Booleanos
