@@ -1,5 +1,6 @@
 Delégua implementa todos os seguintes operadores também implementados em Égua:
 
+- `=` - Atribuição
 - `**` - Exponenciação;
 - `*` - Multiplicação;
 - `/` - Divisão;
@@ -34,6 +35,19 @@ Os operadores têm uma ordem clara de prioridade, semelhante à matemática, ond
 - `>` e `<`
 - `==` e `!=`
 - `em`, `e` e `ou`
+
+# Operador de atribuição
+
+Usado para atribuir valores a variáveis. O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática, etc.
+
+```js
+var numero;
+escreva(numero); // nulo
+numero = 1;
+escreva(numero); // 1
+numero = numero + 1;
+escreva(numero); // 2
+```
 
 # Operadores matemáticos
 
@@ -203,7 +217,7 @@ Delégua implementa o operador `em`, que funciona da seguinte forma:
 
 Esses operadores só podem ser usados com números inteiros. Caso números de ponto flutuante sejam usados, Delégua converte ambos os operandos para números inteiros, arredondando a parte decimal sempre para baixo. O retorno é sempre um número inteiro.
 
-# "E" bit a bit (and)
+## "E" bit a bit (and)
 
 ```js
 escreva(8 & 2); // 1000 & 0010 = 0000, retorna 0
@@ -211,14 +225,14 @@ escreva(12 & 4); // 1100 & 0100 = 0100, retorna 4
 escreva(77 & 13); // 1001101 & 0001101 = 0001101, retorna 13
 ```
 
-# "Ou" bit a bit (or)
+## "Ou" bit a bit (or)
 
 ```js
 escreva(8 | 1); // 1000 & 0001 = 1001, retorna 9
 escreva(12 | 2); // 1010 & 0010 = 1010, retorna 12
 ```
 
-# "Ou exclusivo" bit a bit (xor)
+## "Ou exclusivo" bit a bit (xor)
 
 ```js
 escreva(8 ^ 1); // 1000 & 0001 = 1001, retorna 9
