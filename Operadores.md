@@ -9,7 +9,7 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `<<` - Deslocamento bit a bit à esquerda;
 - `>>` - Deslocamento bit a bit à direita;
 - `&` - "E" bit a bit;
-- `^` - "Ou exclusivo" bit a bit;
+- `^` - "Ou exclusivo" bit a bit (xor);
 - `|` - "Ou" bit a bit;
 - `>=` - Maior ou igual que;
 - `<=` - Menor ou igual que;
@@ -197,4 +197,31 @@ Delégua implementa o operador `em`, que funciona da seguinte forma:
 'c' em 'abc'; // verdadeiro
 'chave' em {'chave': 'valor'}; // verdadeiro
 'valor' em {'chave': 'valor'}; // falso
+```
+
+# Operadores bit a bit
+
+Esses operadores só podem ser usados com números inteiros. Caso números de ponto flutuante sejam usados, Delégua converte ambos os operandos para números inteiros, arredondando a parte decimal sempre para baixo. O retorno é sempre um número inteiro.
+
+# "E" bit a bit (and)
+
+```js
+escreva(8 & 2); // 1000 & 0010 = 0000, retorna 0
+escreva(12 & 4); // 1100 & 0100 = 0100, retorna 4
+escreva(77 & 13); // 1001101 & 0001101 = 0001101, retorna 13
+```
+
+# "Ou" bit a bit (or)
+
+```js
+escreva(8 | 1); // 1000 & 0001 = 1001, retorna 9
+escreva(12 | 2); // 1010 & 0010 = 1010, retorna 12
+```
+
+# "Ou exclusivo" bit a bit (xor)
+
+```js
+escreva(8 ^ 1); // 1000 & 0001 = 1001, retorna 9
+escreva(15 ^ 0); // 1111 & 0000 = 1111, retorna 15
+escreva(15 ^ 2); // 1111 & 0010 = 1101, retorna 13
 ```
