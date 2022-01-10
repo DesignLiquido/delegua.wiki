@@ -8,3 +8,12 @@ Atualmente, as duas bibliotecas originais de Égua foram portadas para pacotes N
 
 - @designliquido/delegua-tempo
 - @designliquido/delegua-matematica
+
+# Importando bibliotecas
+
+A função `importar()` em Égua permite a importação de outros arquivos com a extensão `.egua` e as bibliotecas padrão. Em Delégua, `importar()` permite a importação de:
+
+- Arquivos com a extensão `.egua`;
+- Bibliotecas do NPM.
+
+Por ora, não há bibliotecas específicas implementadas em Delégua.
