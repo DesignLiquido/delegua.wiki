@@ -45,33 +45,3 @@ fazer {
   i = i + 1;
 } enquanto (i < 5)
 ```
-
-## Caso - escolha 
-
-As instruções 'caso' e 'escolha' em Delégua são uma maneira eficiente de encadear várias instruções 'se'. A sintaxe requer um valor (que é comparado a cada caso), ramificações de caso e uma ramificação padrão opcional. No início da 'escolha', o valor é avaliado e comparado ao valor de cada ramificação de 'caso' - se os valores corresponderem, o corpo do 'caso' relevante será executado e se nenhum 'caso' for executado, o corpo padrão será executado, se fornecido.
-
-```js
-// Escreva "correspondente à opção 2"
-escolha (1) {
-  caso "1":
-    escreva("correspondente à opção 1");
-
-  caso 1:
-    escreva("correspondente à opção 2");
-
-  padrao:
-    escreva("Sem opção correspondente");
-}
-
-// Escreva "Sem opção correspondente"
-escolha (2) {
-  caso "1":
-    escreva("correspondente à opção 1");
-
-  caso 1:
-    escreva("correspondente à opção 2");
-
-  padrao:
-    print("Sem opção correspondente");
-}
-```
