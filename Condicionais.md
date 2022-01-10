@@ -8,9 +8,11 @@ se (verdadeiro) {
 }
 ```
 
-Instruções `se não se` e `se não` devem ser anexadas a uma instrução `se` e são opcionais. Você pode fornecer apenas mais uma declaração. Cada declaração é seguida por um bloco de escopo que é executado de acordo com a condição da declaração. 
+Instruções `se não se` e `se não` devem ser anexadas a uma instrução `se` e são opcionais. Cada declaração é seguida por um bloco de escopo que é executado de acordo com a condição da declaração. 
 
-O bloco de escopo de uma instrução `se` é executado se a condição for avaliada como verdadeira, caso contrário, quaisquer instruções `se não se` anexadas serão avaliadas na ordem fornecida e, se qualquer uma dessas condições for avaliada como verdadeira, seus corpos serão executados. Apenas um bloco `se não se` pode ser executado. Se a instrução `se` não for executada e nenhuma instrução `se não se` executada, o bloco `se não` será executado, se fornecido.
+O bloco de escopo de uma instrução `se` é executado se a condição for avaliada como verdadeira. Caso contrário, quaisquer instruções `se não se` anexadas serão avaliadas na ordem fornecida e, se qualquer uma dessas condições for avaliada como verdadeira, seus blocos de escopo serão executados. 
+
+Se a instrução `se` não for executada e nenhuma instrução `se não se` executada, o bloco `se não` será executado, se fornecido.
 
 ```js
 // Escreva "correspondente 2"
@@ -36,10 +38,12 @@ se (a == 1) {
 
 ## Caso - escolha 
 
-As instruções 'caso' e 'escolha' em Delégua são uma maneira eficiente de encadear várias instruções 'se'. A sintaxe requer um valor (que é comparado a cada caso), ramificações de caso e uma ramificação padrão opcional. No início da 'escolha', o valor é avaliado e comparado ao valor de cada ramificação de 'caso' - se os valores corresponderem, o corpo do 'caso' relevante será executado e se nenhum 'caso' for executado, o corpo padrão será executado, se fornecido.
+As instruções 'caso' e 'escolha' em Delégua são uma maneira eficiente de encadear várias instruções 'se'. A sintaxe requer um valor (que é comparado a cada caso), blocos de caso e uma ramificação padrão opcional. No início da 'escolha', o valor é avaliado e comparado ao valor de cada bloco de 'caso' - se os valores corresponderem, o bloco de escopo do 'caso' relevante será executado. 
+
+Se nenhum 'caso' for executado, o bloco de escopo padrão será executado, se fornecido.
 
 ```js
-// Escreva "correspondente à opção 2"
+// Escreve como resultado "correspondente à opção 2"
 escolha (1) {
   caso "1":
     escreva("correspondente à opção 1");
@@ -51,7 +55,7 @@ escolha (1) {
     escreva("Sem opção correspondente");
 }
 
-// Escreva "Sem opção correspondente"
+// Escreve como resultado "Sem opção correspondente"
 escolha (2) {
   caso "1":
     escreva("correspondente à opção 1");
