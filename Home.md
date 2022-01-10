@@ -42,3 +42,26 @@ var a = { 'b': 'c' };
 escreva(lodash.get(a, 'b', 'f'));
 // Resultado: c
 ```
+
+# Modos de execução
+
+Égua e Delégua possuem dois modos de execução:
+
+- LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop)
+- Execução de um arquivo fornecido como parâmetro
+
+Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha (Égua requer a instrução `escreva()`).
+
+```js
+delegua> 2+2
+4
+
+delegua> 3*5
+15
+
+delegua> 3**5
+243
+
+delegua> 5 ** 4 ** 3 ** 2
+59604644775390620
+```
