@@ -24,12 +24,14 @@ Variáveis do tipo texto são expressas com `" "` ou `' '`.
 ```js
 var texto = "abc";
 var texto2 = 'abc';
+```
 
+Por definição, variáveis e literais do tipo texto são [[vetores|Estruturas-de-dados#vetores]], ou seja, podem ter seus elementos acessados por um índice:
+
+```js
 escreva("abc"[0]); // a
 escreva(texto[-1]); // c
 ```
-
-Por definição, variáveis e literais do tipo texto são vetores (ver mais abaixo).
 
 ### Números
 
@@ -45,7 +47,7 @@ var numeroFlutuante = 8.5;
 
 Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
 
-A declaração de um vetor é semelhante a uma variável simples, com a diferença de que um número de posições deve ser informado entre colchetes, após o nome da variável.
+A declaração de um vetor é semelhante a uma variável simples, com a diferença de que um número de valores deve ser informado entre colchetes, após o nome da variável.
 
 Vetores são declarados com `[]` e seus elementos são separados por `,`.
 
@@ -81,6 +83,16 @@ vetor[3] = 3;
 escreva(vetor); // retorna [1, 2, nulo, 3]
 ```
 
+O índice usado para acessar um elemento de um vetor pode ser número inteiro zero, positivo ou negativo. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor.
+
+```js
+var texto = "abc";
+var texto2 = 'abc';
+
+escreva("abc"[0]); // a
+escreva(texto[-1]); // c
+```
+
 ### Dicionários
 
 Dicionários são estruturas que contém uma chave de identificação, que é única, e um valor associado a ela: não existe dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
@@ -104,7 +116,7 @@ Estrutura de dados vazia.
 
 ```js
 var variavel;
-escreva(variavel); // retorna `nulo` pois variável não possui valor
+escreva(variavel); // retorna `nulo` pois `variavel` não possui valor
 
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
 ```
@@ -125,13 +137,13 @@ Para que dois objetos sejam comparados como verdade, eles devem ser do mesmo tip
 Considere os seguintes exemplos:
 
 ```js
-1 == 1; // Verdade
-"1" == "1"; // Verdade
-nulo == nulo; // Verdade
+1 == 1; // `verdadeiro`
+"1" == "1"; // `verdadeiro`
+nulo == nulo; // `verdadeiro`
 
-"1" == "2"; // Falsa
-1 == 2; // Falsa
-1 == "1"; // Falsa
+"1" == "2"; // `falso`
+1 == 2; // `falso`
+1 == "1"; // `falso`
 ```
 
 # Classes
@@ -159,7 +171,7 @@ escreva(teste); // escreve "<Teste instância>"
 
 ## Construtor
 
-Construtor é um método padrão que é automaticamente chamado ao instanciar a classe.
+Construtor é um método padrão que é automaticamente chamado ao instanciar uma classe. Em Delégua, esse método tem a palavra reservada `construtor`, seguido de parênteses com argumentos. 
 
 ```js
 classe Teste {
@@ -175,7 +187,7 @@ Como qualquer outra função, um construtor pode ter ou não argumentos.
 
 ## Métodos
 
-Métodos são funções de uma classe cujo nome é diferente do nome da classe. Diferentemente de funções, são criados sem a palavra chave de função.
+Métodos são funções de uma classe. Diferentemente de funções, são criados sem a palavra chave de função.
 
 ```js
 classe Teste {
@@ -185,7 +197,7 @@ classe Teste {
 }
 ```
 
-Esses métodos podem ser acessados pela instância com `.`.
+Esses métodos podem ser acessados através da instância com `.`.
 
 ```js
 classe Teste {
@@ -230,7 +242,7 @@ teste.testeFuncao();
 
 ## Herança
 
-Em Delégua, é possível criar uma classe filho a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novos elementos de classe, como propriedades, construtores e métodos.
+Em Delégua, é possível criar uma classe descendente a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novos elementos de classe, como propriedades, construtores e métodos.
 
 ```js
 classe Animal {}
@@ -253,7 +265,7 @@ var thor = Cachorro();
 thor.corre();
 ```
 
-É possível também fazer a chamada de um método pertencente a uma classe ancestral na classe herdada, basta usar a declaração `super`.
+É possível também fazer a chamada de um método pertencente a uma classe ancestral na classe descendente, usando a declaração `super`.
 
 ```js
 classe A {
