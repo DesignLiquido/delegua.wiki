@@ -9,13 +9,17 @@ Blocos de escopo normalmente são usados para definir funções, métodos e clas
 }
 
 escreva(a); // sinaliza erro, porque `a` foi declarada dentro de um bloco de escopo que já finalizou sua execução.
+
+se (a == "1") { // Este bloco de escopo pertence à instrução `se`, e é executado quando a é igual ao literal "1", um texto.
+  escreva("A variável `a` tem o valor '1'.")
+}
 ```
 
 Blocos de escopo são declarados entre chaves, `{` e `}`. 
 
-Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo padrão, também chamado de escopo global.
+Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo padrão, também chamado de escopo global, implicitamente declarado. É nele que ficam variáveis e funções globais.
 
-Variáveis declaradas no escopo global podem ser acessadas por um escopo mais interno, mas o contrário não é possível (como no exemplo anterior). O exemplo a seguir demonstra como é possível acessar uma variável definida no escopo global por um bloco de escopo órfão.
+Variáveis declaradas no escopo global podem ser acessadas por um escopo mais interno, mas o contrário não é possível (como no exemplo anterior do escopo órfão). O exemplo a seguir demonstra como é possível acessar uma variável definida no escopo global por um bloco de escopo órfão.
 
 ```js
 var a = "1";
