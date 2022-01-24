@@ -1,6 +1,10 @@
-# `aleatorio`
+# Aleatoriedade
 
-Retorna um número aleatório entre 0 e 1.
+Delégua possui duas funções para geração de variáveis aleatórias.
+
+## `aleatorio`
+
+Retorna um número real aleatório entre 0 e 1.
 
 ```js
 var numeroAleatorio = aleatorio();
@@ -9,15 +13,17 @@ escreva(numeroAleatorio);
 // 0.8540051495195808
 ```
 
-# `aleatorioEntre`
+## `aleatorioEntre`
 
-Retorna um número aleatório entre os valores passados para a função. O primeiro parâmetro é o número `mínimo` e o segundo é o `máximo`.
-O valor gerado aleatoriamente nunca será igual ao número máximo passado pra função: sempre será um a menos.
+Retorna um número inteiro aleatório entre os valores passados para a função. O primeiro parâmetro é o número `mínimo` e o segundo é o `máximo`.
+O valor gerado aleatoriamente nunca será igual ao número máximo passado pra função: sempre será um a menos que o máximo.
 
 ```js
 var numeroAleatorio = aleatorioEntre(1, 9);
 escreva(numeroAleatorio); // Retornará um valor entre 1 e 8.
 ```
+
+# Conversões de tipos
 
 ## `inteiro`
 
@@ -30,6 +36,32 @@ var testeTexto = "111";
 escreva(111 + inteiro(testeTexto));
 // 222
 ```
+
+## `real`
+
+Converte um número inteiro ou texto, que não apresente letras, em um número flutuante.
+
+```js
+// Variável para teste
+var testeTexto = "504.69";
+
+escreva(0.01 + real(testeTexto));
+// 504.7
+```
+
+## `texto`
+
+Transforma números flutuantes ou inteiros em texto.
+
+```js
+// Variável para teste
+var testeNumero = 123;
+
+escreva("123" + texto(testeNumero));
+// 123123
+```
+
+# Funções para Vetores
 
 ## `mapear`
 
@@ -66,21 +98,9 @@ escreva(vetorNumeros);
 // Saída: 1, 2, 3, 4, 6, 7
 ```
 
-## `real`
-
-Converte um número inteiro ou texto, que não apresente letras, em um número flutuante.
-
-```js
-// Variável para teste
-var testeTexto = "504.69";
-
-escreva(0.01 + real(testeTexto));
-// 504.7
-```
-
 ## `tamanho`
 
-Retorna o número de elementos que compõem um vetor ou texto.
+Retorna o número de elementos que compõem um vetor.
 
 ```js
 // Vetor de strings
@@ -92,16 +112,4 @@ escreva(tamanho(vetorNomes));
 
 escreva(tamanho(texto));
 // 4
-```
-
-## `texto`
-
-Transforma números flutuantes ou inteiros em texto.
-
-```js
-// Variável para teste
-var testeNumero = 123;
-
-escreva("123" + texto(testeNumero));
-// 123123
 ```
