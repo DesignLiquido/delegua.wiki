@@ -38,11 +38,11 @@ se (a == 1) {
 
 Em Delégua, `senao` e `senão` são equivalentes. Como alguns dispositivos não acentuam corretamente (por exemplo, Raspberry Pis), Delégua permite elementos sem acentuação.
 
-## Caso - escolha 
+## `escolha` e `caso` 
 
-As instruções 'caso' e 'escolha' em Delégua são uma maneira eficiente de encadear várias instruções 'se', quando a comparação envolve uma variável e uma lista de valores possíveis. A sintaxe requer um valor (que é comparado a cada caso), blocos de caso e uma ramificação padrão opcional. No início da 'escolha', o valor é avaliado e comparado ao valor de cada expressão 'caso'. Se os valores foram iguais, o bloco de escopo do 'caso' em questão será executado. 
+As instruções `escolha` e `caso` em Delégua são uma maneira eficiente de encadear várias instruções `se`, quando a comparação envolve uma variável e uma lista de valores possíveis. A sintaxe requer um valor (que é comparado a cada caso), blocos de caso e um bloco `padrao`, que é opcional. No início da `escolha`, o valor é avaliado e comparado ao valor de cada expressão `caso`. Se os valores foram iguais, o bloco de escopo do `caso` em questão é executado. 
 
-Se nenhum 'caso' for executado, o bloco de escopo padrão será executado, se fornecido.
+Se nenhum `caso` for executado, o bloco de escopo `padrao` será executado, se fornecido.
 
 ```js
 // Escreve como resultado "correspondente à opção 2"
