@@ -65,3 +65,10 @@ delegua> 3**5
 delegua> 5 ** 4 ** 3 ** 2
 59604644775390620
 ```
+
+# Aderência com a Língua Portuguesa
+
+Delégua adere à norma culta da Língua Portuguesa quanto a lexemas acentuados, mas também permite lexemas não acentuados por uma questão de acessibilidade. Certos equipamentos eletrônicos não permitem acentuação por uma série de motivos, e Delégua considera palavras reservadas com ou sem acentos equivalentes. Exemplos:
+
+- `padrão` e `padrao`;
+- `senão` e `senao`.
