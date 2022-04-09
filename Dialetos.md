@@ -1,4 +1,4 @@
-Delégua possui um dialeto próprio, um pouco diferente de Égua, e Égua tem mais dois dialetos: EguaC e EguaP. Por isso, temos suporte a vários dialetos. 
+Delégua possui um dialeto próprio, um pouco diferente de Égua, e implementa mais um dialeto que era parte de Égua, mas foi removido: EguaP. Por isso, temos suporte a vários dialetos. 
 
 Ao executar o pacote sem parâmetros, o dialeto padrão é iniciado:
 
@@ -20,4 +20,16 @@ Especifica o dialeto original de Égua (também chamado de Égua Clássico). Pod
 
 ```bash
 delegua --dialeto egua ./meu-arquivo.egua
+```
+
+Para EguaP:
+
+```bash
+delegua --dialeto eguap
+```
+
+A extensão do arquivo também define o dialeto:
+
+```bash
+delegua ./meu-arquivo.eguap
 ```
