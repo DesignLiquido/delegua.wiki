@@ -45,3 +45,34 @@ Mais do que isso, abaixo definimos, grosso modo, as principais diferenças entre
 - Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua;
 - Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. Apenas comentários de uma linha só são suportados. Delégua suporta comentários tanto de uma linha, começados por `//` quanto multilinhas;
 - Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar.". Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar".
+
+# EguaP
+
+Originalmente um dialeto de Égua, [mas aparentemente abandonado pelo projeto original](https://github.com/eguatech/docs/commit/c1b6c17bc9b5d2df955e9586fc608ee0ae2f6dd7) e reimplementado em Delégua, EguaP é um dialeto que tenta juntar qualidades das linguagens Égua e [Python](https://www.python.org). 
+
+Python, assim como Égua, é uma linguagem de tipagem dinâmica ([Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não apenas deixa o código mais elegante e estruturado, como é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
+
+As diferenças fundamentais entre Delégua e EguaP são:
+
+- Abertura de escopo: em Delégua, usa-se chaves para abertura e fechamento de escopo. Em EguaP, a abertura de escopo é feita pelo sinal de dois-pontos, e não possui um símbolo de fechamento de escopo: o escopo é finalizado quando a indentação muda. Por exemplo:
+
+```python
+var a = 1
+se a > 0:
+    escreva('variável `a` é maior que zero. Incrementando...')
+    a = 10
+escreva(a)
+```
+
+Em Delégua, o mesmo código pode ser escrito da seguinte forma:
+
+```js
+var a = 1
+se (a > 0) {
+    escreva('variável `a` é maior que zero. Incrementando...')
+    a = 10
+}
+escreva(a)
+```
+
+- Em blocos condicionais, o uso de parênteses é opcional. O exemplo anterior também ilustra essa diferença no uso do `se`: `se a > 0` em EguaP, versus `se (a > 0)` em Delégua.
