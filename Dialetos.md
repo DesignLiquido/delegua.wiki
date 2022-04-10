@@ -44,4 +44,3 @@ Mais do que isso, abaixo definimos, grosso modo, as principais diferenças entre
 - Em Égua, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
 - Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua;
 - Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. Apenas comentários de uma linha só são suportados. Delégua suporta comentários tanto de uma linha, começados por `//` quanto multilinhas.
-- 
