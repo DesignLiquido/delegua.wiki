@@ -58,7 +58,7 @@ As diferenças fundamentais entre Delégua e EguaP são:
 
 ```python
 var a = 1
-se a > 0:
+se (a > 0):
     escreva('variável `a` é maior que zero. Incrementando...')
     a = 10
 escreva(a)
@@ -75,4 +75,6 @@ se (a > 0) {
 escreva(a)
 ```
 
-- Em blocos condicionais, o uso de parênteses é opcional. O exemplo anterior também ilustra essa diferença no uso do `se`: `se a > 0` em EguaP, versus `se (a > 0)` em Delégua.
+# A arquitetura de dialetos de Delégua
+
+Delégua foi estruturada para ter seus quatro componentes trabalhando de maneira independente. Isso possibilita a desenvolvedores não apenas desenvolver seus próprios dialetos, como também reusar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto EguaP utiliza o interpretador de Delégua. 
