@@ -34,6 +34,10 @@ A extensão do arquivo também define automaticamente o dialeto:
 delegua ./meu-arquivo.eguap
 ```
 
+# A arquitetura de dialetos de Delégua
+
+Delégua foi estruturada para ter seus componentes trabalhando de maneira independente. Isso possibilita a desenvolvedores não apenas desenvolver seus próprios dialetos, como também reusar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto EguaP utiliza o mesmo interpretador do dialeto padrão de Delégua. 
+
 # Égua Clássico
 
 Esse dialeto segue à risca a implementação da linguagem original, Égua. Sua especificação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
@@ -81,7 +85,3 @@ se (a > 0) {
 }
 escreva(a)
 ```
-
-# A arquitetura de dialetos de Delégua
-
-Delégua foi estruturada para ter seus quatro componentes trabalhando de maneira independente. Isso possibilita a desenvolvedores não apenas desenvolver seus próprios dialetos, como também reusar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto EguaP utiliza o interpretador de Delégua. 
