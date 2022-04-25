@@ -16,14 +16,17 @@ Delégua começou tendo como base o código fonte de Égua até a versão 1.2.0,
 
 ### Componentes Internos
 
-Assim como Égua, Delégua tem quatro componentes internos:
+Delégua tem os seguintes componentes internos:
 
-- Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes, etc.
-- Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e os transforma em estruturas de alto nível, que serão usadas para a execução lógica do código.
-- Um resolvedor, que monta a tabela de símbolos lógicos (literais, variáveis, funções, classes, etc., por seus nomes) e organiza os escopos. 
-    - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
-    - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor.
-- Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático.
+- Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, se seu conteúdo está semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vivem outros dois componentes:
+    - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes, etc.
+    - Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e os transforma em estruturas de alto nível, que serão usadas para a execução lógica do código.
+- Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático. Dentro dele, ocorrem algumas operações internas feitas pelos componentes:
+    - Resolvedor, que organiza a tabela de símbolos lógicos (literais, variáveis, funções, classes, etc., por seus nomes) por distâncias de escopos. 
+        - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
+        - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor.
+
+Essa organização vale para os dialetos padrão (Delégua) e EguaP. Para Égua Clássico, a organização é um pouco diferente. [Mais detalhes podem ser encontrados aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico).
 
 ### Mecanismo de Interpretação
 
