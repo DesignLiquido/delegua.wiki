@@ -42,9 +42,16 @@ Mais do que isso, abaixo definimos, grosso modo, as principais diferenças entre
 
 - Em Égua, ponto-e-vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto-e-vírgula é opcional;
 - Em Égua, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
-- Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua;
-- Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. Apenas comentários de uma linha só são suportados. Delégua suporta comentários tanto de uma linha, começados por `//` quanto multilinhas;
-- Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar.". Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar".
+- Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e EguaP;
+- Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. Apenas comentários de uma linha só são suportados. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
+- Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa` que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar.". Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar".
+
+Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
+
+- Égua Clássico não possui um importador. Com isso, o procedimento de importação fica a cargo do interpretador de Égua Clássico + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória, etc). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento se repete para cada arquivo importado;
+    - Em Delégua e EguaP, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar a linguagem para cada arquivo importado. Apenas um interpretador é utilizado para toda a execução;
+- Em Égua Clássico, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor, e a chama antes de iniciar o processo de interpretação.
+    - Em Delégua e EguaP, o resolvedor vive apenas dentro do interpretador, já que a etapa de resolução de variáveis é entendida também como parte da interpretação.
 
 # EguaP
 
