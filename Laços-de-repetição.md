@@ -11,9 +11,9 @@ enquanto (verdadeiro) {
 
 # Fazer ... enquanto
 
-Em Delégua, a instrução `fazer ... enquanto` atuam de maneira semelhante à maioria de outras linguagens de programação: a palavra-chave `fazer` é declarada, seguida por um bloco de escopo com as instruções a serem repetidas, uma palavra-chave `enquanto` e, em seguida uma condição entre parênteses. 
+Em Delégua, a instrução `fazer ... enquanto` atua de maneira semelhante à maioria de outras linguagens de programação: a palavra-chave `fazer` é declarada, seguida por um bloco de escopo com as instruções a serem repetidas, uma palavra-chave `enquanto` e, em seguida, uma condição entre parênteses. 
 
-Diferentemente de instruções `enquanto`, o teste da condição para decidir se continua a executar o bloco de escopo é feito após cade execução do bloco de escopo, o que significa que o bloco de escopo é garantido para executar pelo menos uma vez.
+Diferentemente de instruções `enquanto`, o teste da condição para decidir se o bloco de escopo continua a executar é feito após cada execução do bloco de escopo, o que significa que o bloco de escopo é garantido para executar pelo menos uma vez.
 
 ```js
 // 'sim' é escrito uma vez
@@ -33,7 +33,7 @@ fazer {
 
 Declarações `para` em Delégua usam 4 elementos: um inicializador, uma condição, um passo e um bloco de escopo. Qualquer um deles pode ficar em branco. 
 
-O inicializador é a primeira instrução executada no comando `para`, e normalmente é usada para definir um ponto inicial da execução, como declarar a variável a ser usada nos demais argumentos. Logo após, é executada a condição que decide se o bloco de escopo continua a executar ou não, da mesma forma que um laço de repetição `enquanto`, cuja condição passada como argumento faz com que um bloco de escopo seja executado. Por último, a etapa a ser executada após o bloco de escopo durante cada laço de repetição. Esta última etapa geralmente é um incremento, decremento ou atribuição de variável.
+O inicializador é a primeira instrução executada no comando `para`, e normalmente é usada para definir um ponto inicial da execução, como declarar a variável a ser usada nos demais argumentos. Logo após, é executada a condição que decide se o bloco de escopo continua a executar ou não, da mesma forma que um laço de repetição `enquanto`, cuja condição passada como argumento decide se um bloco de escopo seja executado. Por último, a etapa a ser executada após o bloco de escopo durante cada laço de repetição. Esta última etapa geralmente é um incremento, decremento ou atribuição de variável.
 
 A instrução `para` obtém o inicializador, a condição de parada e a etapa entre parênteses, separados por ponto e vírgula e, em seguida, uma instrução de bloco de escopo, que contém a série de passos a serem repetidos.
 
@@ -66,3 +66,5 @@ enquanto (verdadeiro) {
     }
 }
 ```
+
+Por retrocompatibilidade, Delégua também aceita a palavra `pausa` como um sinônimo de `sustar`, mas isso pode mudar futuramente, [conforme explicado aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico). 
