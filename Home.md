@@ -25,6 +25,7 @@ Delégua tem os seguintes componentes internos:
     - Resolvedor, que organiza a tabela de símbolos lógicos (literais, variáveis, funções, classes, etc., por seus nomes) por distâncias de escopos. 
         - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
         - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor.
+        - Delégua deve abandonar o resolvedor em versões futuras, [conforme explicado aqui](https://github.com/DesignLiquido/delegua/pull/90).
 
 Essa organização vale para os dialetos padrão (Delégua) e EguaP. Para Égua Clássico, a organização é um pouco diferente. [Mais detalhes podem ser encontrados aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico).
 
@@ -32,7 +33,7 @@ Essa organização vale para os dialetos padrão (Delégua) e EguaP. Para Égua 
 
 A interpretação é feita usando Node.js, um motor bastante conhecido na indústria da tecnologia de informação, que interpreta JavaScript e é escrito em C/C++. 
 
-O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é transpilado para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/). 
+O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/). 
 
 ### Compatibilidade com bibliotecas do JavaScript
 
