@@ -3,14 +3,19 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `=` - Atribuição
 - `**` - Exponenciação;
 - `*` - Multiplicação;
+- `*=` - Multiplicação com atribuição;
 - `/` - Divisão;
+- `/=` - Divisão com atribuição;
 - `+` - Adição;
+- `+=` - Adição com atribuição;
 - `-` - Subtração;
+- `-=` - Subtração com atribuição;
 - `%` - Resto da divisão (módulo);
+- `%=` - Resto da divisão (módulo) com atribuição;
 - `<<` - Deslocamento bit a bit à esquerda;
 - `>>` - Deslocamento bit a bit à direita;
 - `&` - "E" bit a bit;
-- `^` - "Ou exclusivo" bit a bit (xor);
+- `^` - "Ou exclusivo" bit a bit (_xor_);
 - `|` - "Ou" bit a bit;
 - `>=` - Maior ou igual que;
 - `<=` - Menor ou igual que;
@@ -64,6 +69,14 @@ escreva(2 + 2); // 4
 - Se ambos os operandos são inteiros, o resultado será inteiro
 - Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
 
+Também há a adição combinada com a atribuição:
+
+```js
+var a = 2;
+a += 2; // `a` terá o valor 4
+```
+
+
 ## Subtração
 
 ```js
@@ -72,6 +85,13 @@ escreva(10 - 3); // 7
 
 - Se ambos os operandos são inteiros, o resultado será inteiro
 - Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
+
+Também há a subtração combinada com a atribuição:
+
+```js
+var b = 10;
+b -= 3; // `b` terá o valor 7
+```
 
 ## Multiplicação
 
@@ -82,6 +102,13 @@ escreva(10 * 3); // 30
 - Se ambos os operandos são inteiros, o resultado será inteiro
 - Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
 
+Também há a multiplicação combinada com a atribuição:
+
+```js
+var c = 10;
+c *= 3; // `c` terá o valor 30
+```
+
 ## Divisão
 
 ```js
@@ -91,10 +118,24 @@ escreva(100 / 5); // 20
 - Se o resto da divisão é zero, o valor retornado será inteiro
 - Caso contrário, o valor retornado será em ponto flutuante
 
+Também há a divisão combinada com a atribuição:
+
+```js
+var d = 100;
+d /= 5; // `d` terá o valor 20
+```
+
 ## Resto da divisão (módulo)
 
 ```js
 escreva(25 % 4); // 1
+```
+
+Também há a operação de resto da divisão combinada com a atribuição:
+
+```js
+var e = 25;
+e %= 4; // `e` terá o valor 1
 ```
 
 ## Exponenciação (potência)
@@ -219,7 +260,7 @@ Delégua implementa o operador `em`, que funciona da seguinte forma:
 
 Esses operadores só podem ser usados com números inteiros. Caso números reais (de ponto flutuante) sejam usados, Delégua converte ambos os operandos para números inteiros, arredondando a parte decimal sempre para baixo. O retorno de cada uma dessas operações é sempre um número inteiro.
 
-## "E" bit a bit (and)
+## "E" bit a bit (_and_)
 
 ```js
 escreva(8 & 2); // 1000 & 0010 = 0000, retorna 0
@@ -227,14 +268,14 @@ escreva(12 & 4); // 1100 & 0100 = 0100, retorna 4
 escreva(77 & 13); // 1001101 & 0001101 = 0001101, retorna 13
 ```
 
-## "Ou" bit a bit (or)
+## "Ou" bit a bit (_or_)
 
 ```js
 escreva(8 | 1); // 1000 | 0001 = 1001, retorna 9
 escreva(12 | 2); // 1010 | 0010 = 1010, retorna 12
 ```
 
-## "Ou exclusivo" bit a bit (xor)
+## "Ou exclusivo" bit a bit (_xor_)
 
 ```js
 escreva(8 ^ 1); // 1000 ^ 0001 = 1001, retorna 9
