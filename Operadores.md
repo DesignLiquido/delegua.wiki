@@ -3,15 +3,10 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `=` - Atribuição
 - `**` - Exponenciação;
 - `*` - Multiplicação;
-- `*=` - Multiplicação com atribuição;
 - `/` - Divisão;
-- `/=` - Divisão com atribuição;
 - `+` - Adição;
-- `+=` - Adição com atribuição;
 - `-` - Subtração;
-- `-=` - Subtração com atribuição;
 - `%` - Resto da divisão (módulo);
-- `%=` - Resto da divisão (módulo) com atribuição;
 - `<<` - Deslocamento bit a bit à esquerda;
 - `>>` - Deslocamento bit a bit à direita;
 - `&` - "E" bit a bit;
@@ -25,11 +20,19 @@ Delégua implementa todos os seguintes operadores também implementados em Égua
 - `!=` - Diferente de;
 - `em` - em;
 - `e` - "E" lógico;
-- `ou` - "Ou" lógico;
+- `ou` - "Ou" lógico.
+
+E alguns operadores adicionais:
+
+- `*=` - Multiplicação com atribuição;
+- `/=` - Divisão com atribuição;
+- `+=` - Adição com atribuição;
+- `-=` - Subtração com atribuição;
+- `%=` - Resto da divisão (módulo) com atribuição.
 
 # Prioridade dos operadores
 
-Os operadores têm uma ordem clara de prioridade, semelhante à matemática, onde as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo).
+Os operadores têm uma ordem clara de prioridade, semelhante à matemática, em as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
 
 - `**`
 - `/`, `*` e `%`
