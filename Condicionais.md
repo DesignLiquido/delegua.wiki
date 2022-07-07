@@ -89,7 +89,7 @@ escolha (2) {
     caso 2:
         escreva("correspondente à opção 2"); 
         escreva("escreva de novo 2");
-        escreva("escreva de novo 3");
+        escreva("escreva 3");
     padrao:
         escreva("Sem opção correspondente");
 }
