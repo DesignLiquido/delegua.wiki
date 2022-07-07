@@ -49,10 +49,8 @@ Se nenhum `caso` for executado, o bloco de escopo `padrao` será executado, se f
 escolha (1) {
   caso "1":
     escreva("correspondente à opção 1");
-
   caso 1:
     escreva("correspondente à opção 2");
-
   padrao:
     escreva("Sem opção correspondente");
 }
@@ -61,11 +59,38 @@ escolha (1) {
 escolha (2) {
   caso "1":
     escreva("correspondente à opção 1");
-
   caso 1:
     escreva("correspondente à opção 2");
-
   padrao:
     print("Sem opção correspondente");
+}
+```
+
+Dois ou mais casos podem ser o mesmo bloco:
+
+```js
+escolha (variavel) {
+    caso 1:
+    caso 2:
+        escreva("correspondente à opção 1 ou 2"); 
+    padrao:
+        escreva("Sem opção correspondente");
+}
+```
+
+Cada caso pode ter mais de uma instrução:
+
+```js
+escolha (2) {
+    caso "1":
+        escreva("correspondente à opção 1");
+        escreva("escreva de novo 1");
+    caso 1:
+    caso 2:
+        escreva("correspondente à opção 2"); 
+        escreva("escreva de novo 2");
+        escreva("escreva de novo 3");
+    padrao:
+        escreva("Sem opção correspondente");
 }
 ```
