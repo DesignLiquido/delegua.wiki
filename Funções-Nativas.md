@@ -1,4 +1,4 @@
-# Entrada e Saida
+# Entrada e Saída
 
 Delégua possui o método `escreva()`, que aceita N argumentos. 
 
@@ -12,6 +12,8 @@ escreva(a, 1, 2, 3) // Irá escrever 'Texto' 1 2 3
 ```
 
 Em Égua Clássico, `escreva()` aceita apenas um argumento.
+
+Por padrão, `escreva()` chama `console.log()` do JavaScript, mas outro método pode ser passado na inicialização de Delégua para ser usado. Por exemplo, numa página Web, você pode querer escrever diretamente no HTML usando uma função customizada do JavaScript. 
 
 # Aleatoriedade
 
