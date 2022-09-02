@@ -1,3 +1,18 @@
+# Entrada e Saida
+
+Delégua possui o método `escreva()`, que aceita N argumentos. 
+
+Exemplos: 
+
+```js
+escreva(1) // Irá escrever 1
+var a = 'Texto'
+escreva(a) // Irá escrever 'Texto'
+escreva(a, 1, 2, 3) // Irá escrever 'Texto' 1 2 3
+```
+
+Em Égua Clássico, `escreva()` aceita apenas um argumento.
+
 # Aleatoriedade
 
 Delégua possui duas funções para geração de variáveis aleatórias.
