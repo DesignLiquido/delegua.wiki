@@ -40,7 +40,7 @@ Delégua foi estruturada para ter seus componentes trabalhando de maneira indepe
 
 # Égua Clássico
 
-Esse dialeto segue a implementação da linguagem original, Égua, quanto ao comportamento de interpretação. Sua especificação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
+Esse dialeto segue a implementação da linguagem original, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua especificação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
 
 Mais do que isso, abaixo definimos, grosso modo, as principais diferenças entre este dialeto e Delégua:
 
@@ -48,7 +48,8 @@ Mais do que isso, abaixo definimos, grosso modo, as principais diferenças entre
 - Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
 - Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e EguaP;
 - Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. Apenas comentários de uma linha só são suportados. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
-- Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa` que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar.". Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar".
+- Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa` que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar.". Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
+- Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos. 
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
