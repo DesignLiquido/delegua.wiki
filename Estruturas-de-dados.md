@@ -33,6 +33,15 @@ escreva("abc"[0]); // a
 escreva(texto[-1]); // c
 ```
 
+#### Métodos de texto
+
+##### `minusculo()`
+
+```js
+var t = "TUDO EM MAIÚSCULO"
+escreva(t.minusculo()) // Irá imprimir "tudo em maiúsculo"
+```
+
 ### Números
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
