@@ -46,11 +46,47 @@ escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 
 #### Métodos de texto
 
+##### `dividir()`
+
+```js
+var t = "um dois três"
+t.dividir(' ') // [ 'um', 'dois', 'três' ]
+```
+
+##### `inclui()`
+
+```js
+var t = "um dois três"
+t.inclui("dois") // verdadeiro
+t.inclui("quatro") // falso
+```
+
+##### `maiusculo()`
+
+```js
+var t = "tudo em minúsculo"
+escreva(t.maiusculo()) // Irá imprimir "TUDO EM MINÚSCULO"
+```
+
 ##### `minusculo()`
 
 ```js
 var t = "TUDO EM MAIÚSCULO"
 escreva(t.minusculo()) // Irá imprimir "tudo em maiúsculo"
+```
+
+##### `substituir()`
+
+```js
+var t = "Eu gosto de caju"
+t.substituir("caju", "graviola") // Resultado será "Eu gosto de graviola"
+```
+
+##### `subtexto()`
+
+```js
+var t = "Eu gosto de caju e de graviola"
+t.subtexto(3, 16) // Resultado será "gosto de caju"
 ```
 
 ### Números
