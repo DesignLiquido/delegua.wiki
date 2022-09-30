@@ -33,6 +33,17 @@ escreva("abc"[0]); // a
 escreva(texto[-1]); // c
 ```
 
+#### Interpolação de texto
+
+Delégua suporta interpolação de texto, ou seja, quando um texto possui em seu conteúdo algo como `${minha_variavel}`, e se `minha_variável` foi definida anteriormente, o novo texto terá o valor de `minha_variavel`.
+
+Exemplo:
+
+```js
+var minha_variavel = "Strogonoff"
+escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
+```
+
 #### Métodos de texto
 
 ##### `minusculo()`
