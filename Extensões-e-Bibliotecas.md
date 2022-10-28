@@ -6,8 +6,16 @@ Em Delégua, cada biblioteca é um pacote NPM, desenvolvido à parte. Isso permi
 
 Atualmente, as duas bibliotecas originais de Égua foram portadas para pacotes NPM, para que possam ser usadas com Delégua:
 
+- [`@designliquido/delegua-estatistica`](https://github.com/DesignLiquido/delegua-estatistica)
+- [`@designliquido/delegua-fisica`](https://github.com/DesignLiquido/delegua-fisica)
 - [`@designliquido/delegua-matematica`](https://github.com/DesignLiquido/delegua-matematica)
 - [`@designliquido/delegua-tempo`](https://github.com/DesignLiquido/delegua-tempo)
+
+O núcleo da linguagem possui dependências de desenvolvimento com essas bibliotecas. No entanto, instalar apenas o núcleo da linguagem não instala as bibliotecas automaticamente. Para obter o núcleo e as bibliotecas, [você pode instalar a solução completa](https://github.com/DesignLiquido/delegua-completo) usando o comando:
+
+```sh
+npm i -g delegua
+```
 
 Para a conveniência dos desenvolvedores, não é preciso digitar o nome todo da biblioteca para realizar uma importação. Por exemplo:
 
