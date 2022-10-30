@@ -24,7 +24,7 @@ var m = importar('@designliquido/delegua-matematica')
 m.raizQuadrada(9) // Imprime 3
 ```
 
-Como existe uma padronização de nomes, apenas o nome que está depois de `@designliquido/delegua-` é suficiente para importar a blblioteca correspondente. Usando o exemplo anterior:
+Como existe uma padronização de nomes, apenas o nome que está depois de `@designliquido/delegua-` é suficiente para importar a biblioteca correspondente. Usando o exemplo anterior:
 
 ```js
 var m = importar('matematica')
