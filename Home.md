@@ -32,18 +32,18 @@ O dialeto Égua clássico possui um componente a mais que vive dentro do interpr
 
 [Mais detalhes podem ser encontrados aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico).
 
-### Mecanismo de Interpretação
+### Mecanismo de interpretação
 
-A interpretação é feita usando Node.js, um motor bastante conhecido na indústria da tecnologia de informação, que interpreta JavaScript e é escrito em C/C++. 
+A interpretação é feita usando Node.js, um motor bastante conhecido na indústria da Tecnologia de Informação, que interpreta JavaScript e é escrito em C/C++. 
 
-O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/). 
+O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem usando [ts-node](https://typestrong.org/ts-node/). 
 
 ### Compatibilidade com bibliotecas do JavaScript
 
 Em teoria, Delégua suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca [Lodash](https://lodash.com/), uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
 
 ```js
-// Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`) ou globalmente.
+// Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`), ou globalmente.
 var lodash = importar('lodash');
 var a = { 'b': 'c' };
 escreva(lodash.get(a, 'b', 'f'));
@@ -54,8 +54,8 @@ escreva(lodash.get(a, 'b', 'f'));
 
 Égua e Delégua possuem dois modos de execução:
 
-- LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop)
-- Execução de um arquivo fornecido como parâmetro
+* LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop);
+* Execução de um arquivo fornecido como parâmetro.
 
 Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha (Égua requer a instrução `escreva()`).
 
@@ -73,7 +73,7 @@ delegua> 5 ** 4 ** 3 ** 2
 59604644775390620
 ```
 
-# Aderência com a Língua Portuguesa
+# Aderência à Língua Portuguesa
 
 Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com.br/) quanto a lexemas acentuados, mas também permite lexemas não acentuados por uma questão de acessibilidade. Certos equipamentos eletrônicos não permitem acentuação por uma série de motivos, e Delégua considera palavras reservadas com ou sem acentos equivalentes. Exemplos:
 
