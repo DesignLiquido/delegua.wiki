@@ -1,4 +1,4 @@
-## Se - Senão se - Senão 
+## Se – Senão se – Senão 
 
 Delégua fornece instruções `se`, `senão se` e `senão` para um fluxo condicional. 
 
@@ -8,7 +8,7 @@ se (verdadeiro) {
 }
 ```
 
-Instruções `senão se` e `senão` devem ser anexadas a uma instrução `se` e são opcionais. Cada declaração é seguida por um bloco de escopo que é executado de acordo com a condição da declaração. 
+Instruções `senão se` e `senão` são opcionais e devem ser anexadas a uma instrução `se`. Cada declaração é seguida por um bloco de escopo que é executado de acordo com a condição da declaração. 
 
 O bloco de escopo de uma instrução `se` é executado se a condição for avaliada como verdadeira. Caso contrário, quaisquer instruções `senão se` anexadas serão avaliadas na ordem fornecida e, se qualquer uma dessas condições for avaliada como verdadeira, seus blocos de escopo serão executados. 
 
@@ -40,7 +40,7 @@ Em Delégua, `senao` e `senão` são equivalentes. Como alguns dispositivos não
 
 ## `escolha` e `caso` 
 
-As instruções `escolha` e `caso` em Delégua são uma maneira eficiente de encadear várias instruções `se`, quando a comparação envolve uma variável e uma lista de valores possíveis. A sintaxe requer um valor (que é comparado a cada caso), blocos de caso e um bloco `padrao`, que é opcional. No início da `escolha`, o valor é avaliado e comparado ao valor de cada expressão `caso`. Se os valores foram iguais, o bloco de escopo do `caso` em questão é executado. 
+As instruções `escolha` e `caso` em Delégua são uma maneira eficiente de encadear várias instruções `se` quando a comparação envolve uma variável e uma lista de valores possíveis. A sintaxe requer um valor (que é comparado a cada caso), blocos de caso e um bloco `padrao`, que é opcional. No início da `escolha`, o valor é avaliado e comparado ao valor de cada expressão `caso`. Se os valores foram iguais, o bloco de escopo do `caso` em questão é executado. 
 
 Se nenhum `caso` for executado, o bloco de escopo `padrao` será executado, se fornecido.
 
