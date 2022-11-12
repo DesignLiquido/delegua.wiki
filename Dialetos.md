@@ -40,23 +40,25 @@ Delégua foi estruturada para ter seus componentes trabalhando de maneira indepe
 
 # Égua Clássico
 
-Esse dialeto segue a implementação da linguagem original, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua especificação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
+Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
 
-Mais do que isso, definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
+Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
 
 * Em Égua, ponto-e-vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto-e-vírgula é opcional;
 * Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
-* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua, apenas em Delégua e EguaP;
+* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e EguaP;
 * Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
 * Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa` que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
-* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos. 
+* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos;
+* Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol.
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
 * Égua Clássico não possui um importador. Com isso, o procedimento de importação de outros arquivos-fonte pós arquivo principal fica a cargo do interpretador de Égua Clássico + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória etc.). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento se repete para cada arquivo importado;
-* Em Delégua e EguaP, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
-* Em Égua Clássico, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor e chama-a antes de iniciar o processo de interpretação.
-* Em Delégua e EguaP, o resolvedor vive apenas dentro do interpretador, já que a etapa de resolução de variáveis é entendida também como parte da interpretação.
+    * Em Delégua e EguaP, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
+* Em Égua, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor e chama-a antes de iniciar o processo de interpretação.
+    * A implementação do dialeto Égua Clássico em Delégua usa o Resolvedor dentro do interpretador, e não como etapa em separado;
+    * Em Delégua, EguaP e dialetos de Portugol não existe um Resolvedor (removido na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em O(n) no pior caso. Como a pesquisa de variável, mesmo com uma implementação de Resolver, é O(n) também no pior caso, entendemos que o Resolvedor pode ser completamente descartado. 
 
 # EguaP
 
@@ -86,3 +88,9 @@ se (a > 0) {
 }
 escreva(a)
 ```
+
+# VisuAlg
+
+Portugol VisuAlg, ou simplesmente VisuAlg, é uma implementação feita pelo [Professor Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado. A estrutura se parece com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
+
+Delégua implementa parcialmente o dialeto VisuAlg, e este esforço ainda está em andamento. A ideia é ter o mesmo suporte de depuração que o editor de VisuAlg tem, mas para qualquer sistema operacional e capacidade de execução em ambiente remoto. 
