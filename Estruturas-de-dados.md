@@ -50,7 +50,7 @@ escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 
 ```js
 var t = "um dois três"
-t.dividir(' ') // [ 'um', 'dois', 'três' ]
+t.dividir(' ') // ['um','dois','três']
 ```
 
 ##### `inclui()`
@@ -65,14 +65,14 @@ t.inclui("quatro") // falso
 
 ```js
 var t = "tudo em minúsculo"
-escreva(t.maiusculo()) // Irá imprimir "TUDO EM MINÚSCULO"
+escreva(t.maiusculo()) // Imprimirá "TUDO EM MINÚSCULO"
 ```
 
 ##### `minusculo()`
 
 ```js
 var t = "TUDO EM MAIÚSCULO"
-escreva(t.minusculo()) // Irá imprimir "tudo em maiúsculo"
+escreva(t.minusculo()) // Imprimirá "tudo em maiúsculo"
 ```
 
 ##### `substituir()`
@@ -123,7 +123,7 @@ vetor[1] = 3;
 escreva(vetor); // retorna [1, 3]
 ```
 
-Vetores aumentam de tamanho dinamicamente caso necessário:
+Vetores aumentam de tamanho dinamicamente, se necessário:
 
 ```js
 var vetor = [1, "2"];
@@ -151,15 +151,15 @@ escreva(texto[-1]); // c
 
 ### Dicionários
 
-Dicionários são estruturas que contém uma chave de identificação, que é única, e um valor associado a ela: não existe dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
+Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
 
 ```js
 var dicionario = {}; // declarando dicionário vazio
-dicionario = {'a': 'b'}; // atribuindo um dicionário à variável
+dicionario = {'a':'b'}; // atribuindo um dicionário à variável
 escreva(dicionario['a']); // retorna 'b'
 
 var dicionario = {};
-dicionario['a'] = 'b'; // retorna novo dicionário {'a': 'b'}
+dicionario['a'] = 'b'; // retorna novo dicionário {'a':'b'}
 
 var dicionario = {'a': 1};
 dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
@@ -172,12 +172,12 @@ Estrutura de dados vazia.
 
 ```js
 var variavel;
-escreva(variavel); // retorna `nulo` pois `variavel` não possui valor
+escreva(variavel); // retorna `nulo`, pois `variavel` não possui valor
 
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
 ```
 
-### Lógicas, Binárias ou Booleanos
+### Lógicas, Binárias ou Booleanas
 
 Tipo de variável que pode conter apenas dois valores: `verdadeiro` ou `falso`.
 
@@ -188,7 +188,7 @@ var variavel0 = falso;
 
 ## Comparação de igualdade
 
-Para que dois objetos sejam comparados como verdade, eles devem ser do mesmo tipo e do mesmo valor. Caso os objetos sejam de diferentes tipos, ainda que o valor seja semelhante, a comparação de igualdade resultará no valor `falso`.
+Para que dois objetos sejam comparados como verdade, devem ser do mesmo tipo e do mesmo valor. Caso os objetos sejam de diferentes tipos, ainda que o valor seja semelhante, a comparação de igualdade resultará no valor `falso`.
 
 Considere os seguintes exemplos:
 
@@ -227,7 +227,7 @@ escreva(teste); // escreve "<Teste instância>"
 
 ## Construtor
 
-Construtor é um método padrão que é automaticamente chamado ao instanciar uma classe. Em Delégua, esse método tem a palavra reservada `construtor`, seguido de parênteses com argumentos. 
+Construtor é um método-padrão que é automaticamente chamado ao instanciar uma classe. Em Delégua, esse método tem a palavra reservada `construtor` seguida de parênteses com argumentos. 
 
 ```js
 classe Teste {
@@ -243,7 +243,7 @@ Como qualquer outra função, um construtor pode ter ou não argumentos.
 
 ## Métodos
 
-Métodos são funções de uma classe. Diferentemente de funções, são criados sem a palavra chave de função.
+Métodos são funções de uma classe. Diferentemente de funções, são criados sem a palavra-chave de função.
 
 ```js
 classe Teste {
@@ -253,7 +253,7 @@ classe Teste {
 }
 ```
 
-Esses métodos podem ser acessados através da instância com `.`.
+Esses métodos podem ser acessados por meio da instância com `.`.
 
 ```js
 classe Teste {
@@ -268,7 +268,7 @@ teste.testeFuncao(); // escreve "olá"
 
 ## Isto
 
-Dentro de cada instância de método existe a palavra reservada `isto`, que representa a instância da classe, ou o objeto, propriamente dito. Ela é auto declarativa.
+Dentro de cada instância de método, existe a palavra reservada `isto`, que representa a instância da classe, ou o objeto propriamente dito. Ela é autodeclarativa.
 
 ```js
 classe Teste {
@@ -282,7 +282,7 @@ var teste = Teste(); // escreve "<Teste instância>"
 
 ## Propriedade
 
-Uma propriedade (ou estado, em Égua), é uma variável dentro de uma classe. O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
+Uma propriedade (ou estado, em Égua) é uma variável dentro de uma classe. O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
 
 ```js
 classe Teste {
@@ -321,7 +321,7 @@ var thor = Cachorro();
 thor.corre();
 ```
 
-É possível também fazer a chamada de um método pertencente a uma classe ancestral na classe descendente, usando a declaração `super`.
+É possível também fazer a chamada de um método pertencente a uma classe ancestral na classe descendente usando a declaração `super`.
 
 ```js
 classe A {
