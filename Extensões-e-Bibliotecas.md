@@ -1,6 +1,6 @@
-Este tópico foi onde Delégua nasceu. 
+Neste tópico é que Delégua nasceu. 
 
-Égua, até a versão 1.2.0, tinha duas bibliotecas apenas: tempo e eguamat. Ambas as bibliotecas vivem no código fonte da linguagem. Novos métodos e funcionalidades, portanto, requerem uma atualização na linguagem como um todo. 
+Égua, até a versão 1.2.0, tinha duas bibliotecas apenas: tempo e eguamat. Ambas vivem no código-fonte da linguagem. Novos métodos e funcionalidades, portanto, requerem uma atualização na linguagem como um todo. 
 
 Em Delégua, cada biblioteca é um pacote NPM, desenvolvido à parte. Isso permite não apenas usar os mais de 1.5 milhões de pacotes do ecossistema do NPM, mas também qualquer pessoa começar sua própria biblioteca sem precisar da equipe do Delégua para fazê-lo. 
 
@@ -33,7 +33,7 @@ m.raizQuadrada(9) // Imprime 3
 
 # Importando bibliotecas
 
-A função `importar()` em Égua permite a importação de outros arquivos com a extensão `.egua` e as bibliotecas padrão. Em Delégua, `importar()` permite a importação de:
+A função `importar()` em Égua permite a importação de outros arquivos com a extensão `.egua` e as bibliotecas-padrão. Em Delégua, `importar()` permite a importação de:
 
 - Arquivos com a extensão `.delegua`;
 - Arquivos com a extensão `.egua`;
