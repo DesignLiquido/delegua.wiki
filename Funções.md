@@ -4,7 +4,7 @@ Funções em Delégua podem ser identificadas por um nome ou não.
 
 # Função com nome
 
-Funções com nome podem ser declaradas usando a palavra-chave `funcao` (ou `função`), seguida de um nome de função, uma lista de parâmetros dentro de parênteses, sendo cada elemento separado por vírgula (argumentos) e por fim um bloco de escopo para o corpo da função, dentro das chaves de escopo:
+Funções com nome podem ser declaradas usando a palavra-chave `funcao` (ou `função`), seguida de um nome de função, uma lista de parâmetros dentro de parênteses, sendo cada elemento separado por vírgula (argumentos), e, por fim, um bloco de escopo para o corpo da função dentro das chaves de escopo:
 
 ```js
 funcao principal() {
@@ -18,7 +18,7 @@ Funções com nome são declaradas como variáveis e também vinculadas ao escop
 
 # Função anônima
 
-Delégua permite a criação de funções sem um nome especificado. São usadas normalmente como variáveis, em outras funções que peçam como argumento outra função.
+Delégua permite a criação de funções sem um nome especificado. São usadas normalmente como variáveis em outras funções que peçam como argumento outra função.
 
 Um exemplo disso é a função `mapear()`, função global de Delégua e Égua. O primeiro parâmetro é um vetor de números, e o segundo parâmetro é uma função que `mapear()` chama para cada elemento do vetor.
 
@@ -52,10 +52,10 @@ funcao principal() {
 }
 
 var dado = principal(); // `dado` recebe o valor retornado por `principal()`
-escreva(dado); // irá imprimir 1
+escreva(dado); // imprimirá 1
 ```
 
-`retorna` é uma construção especial, que além de definir qual o valor a ser retornado, também quebra a execução no momento em que é chamada.
+`retorna` é uma construção especial que, além de definir qual o valor a ser retornado, também quebra a execução no momento em que é chamada.
 
 ```js
 funcao principal() {
@@ -64,7 +64,7 @@ funcao principal() {
   escreva("b"); // nunca executa, pois `retorna` finaliza a execução da função, quebrando seu fluxo na linha em que é executada.
 }
 
-var dado = principal(); // `dado` recebe o valor `nulo`, devido a nada ter sido retornado.
+var dado = principal(); // `dado` recebe o valor `nulo` devido a nada ter sido retornado.
 escreva(dado); // Saída nula
 ```
 
