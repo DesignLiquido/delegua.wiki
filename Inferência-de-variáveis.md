@@ -1,4 +1,4 @@
-Inferência de tipos foi implementada pela primeira vez em Delégua na versão 0.6.1. Inferir o tipo de uma variável é um esforço de dedução do [tipo da estrutura de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados) da variável através do valor sendo atribuído a ela. Ocorre em declarações como:
+Inferência de tipos foi implementada pela primeira vez em Delégua na versão 0.6.1. Inferir o tipo de uma variável é um esforço de dedução do [tipo da estrutura de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados) da variável por meio do valor sendo atribuído a ela. Ocorre em declarações como:
 
 ```js
 var a = 1 // Infere o tipo como 'número'
