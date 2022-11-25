@@ -44,7 +44,7 @@ Esse dialeto segue a implementação da linguagem original da qual foi derivada,
 
 Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
 
-* Em Égua, ponto-e-vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto-e-vírgula é opcional;
+* Em Égua, ponto e vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto e vírgula é opcional;
 * Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
 * Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e EguaP;
 * Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
