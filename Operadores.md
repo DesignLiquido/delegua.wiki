@@ -1,54 +1,54 @@
-Delégua implementa todos os seguintes operadores também implementados em Égua:
+Delégua implementa todos os seguintes operadores, também implementados em Égua:
 
-- `=` - Atribuição
-- `**` - Exponenciação;
-- `*` - Multiplicação;
-- `/` - Divisão;
-- `+` - Adição;
-- `-` - Subtração;
-- `%` - Resto da divisão (módulo);
-- `<<` - Deslocamento bit a bit à esquerda;
-- `>>` - Deslocamento bit a bit à direita;
-- `&` - "E" bit a bit;
-- `^` - "Ou exclusivo" bit a bit (_xor_);
-- `|` - "Ou" bit a bit;
-- `>=` - Maior ou igual que;
-- `<=` - Menor ou igual que;
-- `>` - Maior que;
-- `<` - Menor que;
-- `==` - Igual a;
-- `!=` - Diferente de;
-- `em` - em;
-- `e` - "E" lógico;
-- `ou` - "Ou" lógico.
+* `=` – Atribuição;
+* `**` – Exponenciação;
+* `*` – Multiplicação;
+* `/` – Divisão;
+* `+` – Adição;
+* `-` – Subtração;
+* `%` – Resto da divisão (módulo);
+* `<<` – Deslocamento bit a bit à esquerda;
+* `>>` – Deslocamento bit a bit à direita;
+* `&` – "E" bit a bit;
+* `^` – "Ou exclusivo" bit a bit (_xor_);
+* `|` – "Ou" bit a bit;
+* `>=` – Maior ou igual que;
+* `<=` – Menor ou igual que;
+* `>` – Maior que;
+* `<` – Menor que;
+* `==` – Igual a;
+* `!=` – Diferente de;
+* `em` – em;
+* `e` – "E" lógico;
+* `ou` – "Ou" lógico.
 
 E alguns operadores adicionais:
 
-- `*=` - Multiplicação com atribuição;
-- `/=` - Divisão com atribuição;
-- `+=` - Adição com atribuição;
-- `-=` - Subtração com atribuição;
-- `%=` - Resto da divisão (módulo) com atribuição.
+* `*=` – Multiplicação com atribuição;
+* `/=` – Divisão com atribuição;
+* `+=` – Adição com atribuição;
+* `-=` – Subtração com atribuição;
+* `%=` – Resto da divisão (módulo) com atribuição.
 
 # Prioridade dos operadores
 
-Os operadores têm uma ordem clara de prioridade, semelhante à matemática, em as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
+Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na qual as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
 
-- `**`
-- `/`, `*` e `%`
-- `+` e `-`
-- `<<` e `>>`
-- `&`
-- `|` e `^`
-- `>` e `<`
-- `==` e `!=`
-- `em`, `e` e `ou`
+* `**`
+* `/`, `*` e `%`
+* `+` e `-`
+* `<<` e `>>`
+* `&`
+* `|` e `^`
+* `>` e `<`
+* `==` e `!=`
+* `em`, `e` e `ou`
 
 # Operador de atribuição
 
 Usado para atribuir valores a variáveis. É representado pelo símbolo `=`.
 
-O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática, etc.
+O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática etc.
 
 ```js
 var numero;
@@ -69,8 +69,8 @@ Também chamados de operadores aritméticos, implementam as operações básicas
 escreva(2 + 2); // 4
 ```
 
-- Se ambos os operandos são inteiros, o resultado será inteiro
-- Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
+* Se ambos os operandos são inteiros, o resultado será inteiro;
+* Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante.
 
 Também há a adição combinada com a atribuição:
 
@@ -86,8 +86,8 @@ a += 2; // `a` terá o valor 4
 escreva(10 - 3); // 7
 ```
 
-- Se ambos os operandos são inteiros, o resultado será inteiro
-- Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
+* Se ambos os operandos são inteiros, o resultado será inteiro;
+* Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante.
 
 Também há a subtração combinada com a atribuição:
 
@@ -102,8 +102,8 @@ b -= 3; // `b` terá o valor 7
 escreva(10 * 3); // 30
 ```
 
-- Se ambos os operandos são inteiros, o resultado será inteiro
-- Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante
+* Se ambos os operandos são inteiros, o resultado será inteiro;
+* Se um dos operandos é um número real (ponto flutuante), o resultado será em ponto flutuante.
 
 Também há a multiplicação combinada com a atribuição:
 
@@ -118,8 +118,8 @@ c *= 3; // `c` terá o valor 30
 escreva(100 / 5); // 20
 ```
 
-- Se o resto da divisão é zero, o valor retornado será inteiro
-- Caso contrário, o valor retornado será em ponto flutuante
+* Se o resto da divisão é zero, o valor retornado será inteiro;
+* Caso contrário, o valor retornado será em ponto flutuante.
 
 Também há a divisão combinada com a atribuição:
 
@@ -153,8 +153,8 @@ escreva(2 ** 5); // 32
 
 Delégua inclui as seguintes palavras-chave para operações lógicas:
 
-- `e` - Retorna verdadeiro se ambos os valores são verdadeiros. Retorna `falso` caso contrário.
-- `ou` - Retorna verdadeiro se um dos valores for verdadeiro. Retorna `falso` caso contrário.
+* `e` – Retorna verdadeiro se ambos os valores são verdadeiros. Caso contrário, retorna `falso`.
+* `ou` – Retorna verdadeiro se um dos valores for verdadeiro. Caso contrário, retorna `falso`.
 
 ```js
 verdadeiro e falso; // falso
@@ -172,15 +172,15 @@ Em Delégua, operadores de comparação retornam sempre `verdadeiro` ou `falso`.
 
 São operadores tolerantes com operandos de tipos diferentes:
 
-- `==` - Igual a;
-- `!=` - Diferente de;
+* `==` – Igual a;
+* `!=` – Diferente de.
 
-Os operadores a seguir não são tolerantes com operadores de tipos diferentes, e requerem ambos os operadores sendo números:
+Os operadores a seguir não são tolerantes com operandos de tipos diferentes e requerem que ambos os operandos sejam números:
 
-- `>=` - Maior ou igual que;
-- `<=` - Menor ou igual que;
-- `>` - Maior que;
-- `<` - Menor que;
+* `>=` – Maior ou igual que;
+* `<=` – Menor ou igual que;
+* `>` – Maior que;
+* `<` – Menor que.
 
 ## Igual a
 
@@ -247,9 +247,9 @@ falso // falso
 
 Delégua implementa o operador `em`, que funciona da seguinte forma:
 
-- Retorna `verdadeiro` se o valor da esquerda estiver incluído no valor da direita, se o valor da direita é um vetor. Retorna `falso` caso contrário.
-    - Por definição, variáveis e literais de texto são vetores.
-- Retorna `verdadeiro` se o valor da esquerda é uma chave dentro do valor da direita, se o valor da direita é um dicionário. Retorna `falso` caso contrário.
+* Retorna `verdadeiro` se o valor da esquerda estiver incluído no valor da direita, caso o valor da direita seja um vetor. Caso contrário, retorna `falso`.
+    * Por definição, variáveis e literais de texto são vetores.
+* Retorna `verdadeiro` se o valor da esquerda é uma chave dentro do valor da direita, caso o valor da direita seja um dicionário. Caso contrário, retorna `falso`.
 
 ```js
 'a' em ['b']; // falso
