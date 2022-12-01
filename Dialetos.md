@@ -50,7 +50,8 @@ Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e 
 * Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
 * Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
 * Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos;
-* Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol.
+* Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol;
+* Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
@@ -64,7 +65,7 @@ Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialeto
 
 Originalmente um dialeto de Égua [mas aparentemente abandonado pelo projeto original](https://github.com/eguatech/docs/commit/c1b6c17bc9b5d2df955e9586fc608ee0ae2f6dd7) e reimplementado em Delégua, EguaP é um dialeto que tenta juntar qualidades das linguagens Égua e [Python](https://www.python.org). 
 
-Python, assim como Égua, é uma linguagem de tipagem dinâmica ([Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não só deixa o código mais elegante e estruturado, como também é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
+Python, assim como Égua, é uma linguagem de tipagem dinâmica (_[Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)_), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não só deixa o código mais elegante e estruturado, como também é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
 
 As diferenças fundamentais entre Delégua e EguaP são:
 
