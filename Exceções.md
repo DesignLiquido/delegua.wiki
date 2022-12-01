@@ -21,3 +21,17 @@ tente {
   escreva("Ocorrendo exceção ou não, eu sempre executo");
 }
 ```
+
+Se você precisa saber qual foi o erro, pode usar `pegue` contendo um parâmetro como argumento:
+
+```js
+tente {  
+  1 > "2"; // Aqui ocorre uma exceção
+
+  escreva("sucesso");
+} pegue (erro) {
+  escreva(erro); // Este comando irá executar.
+}
+```
+
+Esse parâmetro em `pegue` não é suportado em Égua Clássico.
