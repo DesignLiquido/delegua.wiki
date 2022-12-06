@@ -52,6 +52,8 @@ Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e 
 * Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos;
 * Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol;
 * Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
+* Égua não aceita interpolação de variáveis em `escreva()`;
+* Égua não possui inferência de variáveis, portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua. 
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
