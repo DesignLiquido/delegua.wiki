@@ -53,7 +53,8 @@ Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e 
 * Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol;
 * Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
 * Égua não aceita interpolação de variáveis em `escreva()`;
-* Égua não possui inferência de variáveis, portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua. 
+* Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
+* Delégua e EguaP depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente.
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
