@@ -3,5 +3,5 @@ Delégua suporta a tradução de código em Delégua para outras linguagens. A p
 Para traduzir um arquivo, use:
 
 ```sh
-delegua --traduzir js maeu-arquivo.delegua
+delegua --traduzir js meu-arquivo.delegua
 ```
