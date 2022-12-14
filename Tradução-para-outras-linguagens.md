@@ -5,3 +5,5 @@ Para traduzir um arquivo, use:
 ```sh
 delegua --traduzir js meu-arquivo.delegua
 ```
+
+Ou, de uma forma mais resumida, pode alterar o `--traduzir` por `-t` também.
