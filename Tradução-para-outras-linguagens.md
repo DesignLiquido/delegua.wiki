@@ -6,4 +6,10 @@ Para traduzir um arquivo, use:
 delegua --traduzir js meu-arquivo.delegua
 ```
 
-Ou, de uma forma mais resumida, pode alterar o `--traduzir` por `-t` também.
+Ou, de uma forma resumida, pode alterar o `--traduzir` por `-t`.
+
+Para gerar um arquivo de saída com a tradução basta passar o parametro `--saida` ou `-s`.
+
+```sh
+delegua --traduzir js --saida meu-arquivo.delegua
+```
