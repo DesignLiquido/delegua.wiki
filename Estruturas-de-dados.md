@@ -53,6 +53,16 @@ var t = "um dois três"
 t.dividir(' ') // ['um','dois','três']
 ```
 
+##### `fatiar()`
+
+```js
+var t = "Um dois três quatro"
+t.fatiar() // "um dois três quatro", ou seja, não faz nada.
+t.fatiar(2, 7) // "dois"
+t.fatiar(8, 12) // "três"
+t.fatiar(8) // "três quatro", ou seja, seleciona tudo da posição 8 até o final do texto.
+```
+
 ##### `inclui()`
 
 ```js
@@ -89,6 +99,13 @@ var t = "Eu gosto de caju e de graviola"
 t.subtexto(3, 16) // Resultado será "gosto de caju"
 ```
 
+##### `tamanho()`
+
+```js
+var t = "Um dois três quatro"
+t.tamanho() // 19
+```
+
 ### Números
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
@@ -108,45 +125,65 @@ A declaração de um vetor é semelhante a uma variável simples, com a diferen�
 Vetores são declarados com `[]` e seus elementos são separados por `,`.
 
 ```js
-var vetor = [1, "2"];
-var vetorVazio = [];
+var vetor = [1, "2"]
+var vetorVazio = []
 
-escreva([1, "2"][0]); // retorna 1
-escreva(vetor[2]); // retorna erro por índice solicitado ser maior que o tamanho do vetor
+escreva([1, "2"][0]) // retorna 1
+escreva(vetor[2]) // retorna erro por índice solicitado ser maior que o tamanho do vetor
 ```
 
 Vetores podem ter valores de diferentes tipos:
 
 ```js
-var vetor = [1, "2"];
-vetor[1] = 3; 
-escreva(vetor); // retorna [1, 3]
+var vetor = [1, "2"]
+vetor[1] = 3
+escreva(vetor) // retorna [1, 3]
 ```
 
 Vetores aumentam de tamanho dinamicamente, se necessário:
 
 ```js
-var vetor = [1, "2"];
-vetor[2] = 3; 
-escreva(vetor); // retorna [1, 2, 3]
+var vetor = [1, "2"]
+vetor[2] = 3
+escreva(vetor) // retorna [1, 2, 3]
 ```
 
 Caso uma nova posição no vetor seja maior que o tamanho, todas as posições entre o último elemento anterior e o novo último elemento são preenchidas com `nulo`:
 
 ```js
-var vetor = [1, "2"];
-vetor[3] = 3; 
-escreva(vetor); // retorna [1, 2, nulo, 3]
+var vetor = [1, "2"]
+vetor[3] = 3
+escreva(vetor) // retorna [1, 2, nulo, 3]
 ```
 
 O índice usado para acessar um elemento de um vetor pode ser número inteiro zero, positivo ou negativo. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor.
 
 ```js
-var texto = "abc";
-var texto2 = 'abc';
+var texto = "abc"
+var texto2 = 'abc'
 
-escreva("abc"[0]); // a
-escreva(texto[-1]); // c
+escreva("abc"[0]) // a
+escreva(texto[-1]) // c
+```
+
+#### Métodos de vetor
+
+##### `empilhar()`
+
+```js
+var v = []
+v.empilhar(7)
+v.empilhar(5)
+v.empilhar(3)
+escreva(v) // [7, 5, 3]
+```
+
+##### `inclui()`
+
+```js
+var v = [1, 2, 3]
+v.inclui(2) // verdadeiro
+v.inclui(5) // falso
 ```
 
 ### Dicionários
