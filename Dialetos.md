@@ -76,7 +76,7 @@ As diferenças fundamentais entre Delégua e EguaP são:
 
 ```python
 var a = 1
-se (a > 0):
+se a > 0:
     escreva('variável `a` é maior que zero. Incrementando...')
     a = 10
 escreva(a)
@@ -95,6 +95,6 @@ escreva(a)
 
 # VisuAlg
 
-Portugol VisuAlg, ou simplesmente VisuAlg, é uma implementação feita pelo [Professor Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
+Portugol VisuAlg, ou simplesmente VisuAlg, é uma implementação feita pelos professores Cláudio Morgado de Souza e [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
 
 Delégua implementa parcialmente o dialeto VisuAlg, e tal esforço ainda está em andamento. A ideia é ter o mesmo suporte de depuração que o editor de VisuAlg tem, mas para qualquer sistema operacional e capacidade de execução em ambiente remoto. 
