@@ -93,6 +93,35 @@ se (a > 0) {
 escreva(a)
 ```
 
+* Componentes de classe: EguaP pede a palavras reservada `função` (ou `funcao`) para declarar funções. Em Delégua basta que o nome do componente que será função tenha os símbolos de abertura e fechamento de parênteses após o nome. Por exemplo, a classe abaixo em EguaP:
+
+```python
+classe Resposta:
+    funcao enviar(codigo):
+        isto.codigo = codigo
+        retorna(isto)
+
+    função status(statusHttp):
+        isto.statusHttp = statusHttp
+        retorna(isto)
+```
+
+É equivalente à classe em Delégua abaixo:
+
+```js
+classe Resposta {
+    enviar(codigo) {
+        isto.codigo = codigo
+        retorna(isto)
+    }
+
+    status(statusHttp) {
+        isto.statusHttp = statusHttp
+        retorna(isto)
+    }
+}
+```
+
 # VisuAlg
 
 Portugol VisuAlg, ou simplesmente VisuAlg, é uma implementação feita pelos professores Cláudio Morgado de Souza e [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
