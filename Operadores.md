@@ -24,6 +24,7 @@ Delégua implementa todos os seguintes operadores, também implementados em Égu
 
 E alguns operadores adicionais:
 
+* `\` - Divisão inteira;
 * `*=` – Multiplicação com atribuição;
 * `/=` – Divisão com atribuição;
 * `+=` – Adição com atribuição;
@@ -35,7 +36,7 @@ E alguns operadores adicionais:
 Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na qual as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
 
 * `**`
-* `/`, `*` e `%`
+* `\`, `/`, `*` e `%`
 * `+` e `-`
 * `<<` e `>>`
 * `&`
@@ -153,8 +154,8 @@ escreva(2 ** 5); // 32
 
 Delégua inclui as seguintes palavras-chave para operações lógicas:
 
-* `e` – Retorna verdadeiro se ambos os valores são verdadeiros. Caso contrário, retorna `falso`.
-* `ou` – Retorna verdadeiro se um dos valores for verdadeiro. Caso contrário, retorna `falso`.
+* `e` – Retorna `verdadeiro` se ambos os valores são verdadeiros. Caso contrário, retorna `falso`.
+* `ou` – Retorna `verdadeiro` se um dos valores for verdadeiro. Caso contrário, retorna `falso`.
 
 ```js
 verdadeiro e falso; // falso
