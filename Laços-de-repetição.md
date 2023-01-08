@@ -54,7 +54,9 @@ para (; verdadeiro; ) {
 
 # Interrupção de execução em laços de repetição
 
-Para todos os blocos de execução, é possível a interrupção da execução do bloco de escopo por meio da palavra reservada `sustar`. Por exemplo:
+## `sustar`
+
+Para todos os blocos de escopo de laços de repetição (ou seja, instruções `enquanto`, `fazer` e `para`), é possível a interrupção da execução do bloco de escopo por meio da palavra reservada `sustar`. Por exemplo:
 
 ```js
 var contador = 0;
@@ -68,3 +70,26 @@ enquanto (verdadeiro) {
 ```
 
 Por retrocompatibilidade, Delégua também aceita a palavra `pausa` como um sinônimo de `sustar`, mas isso pode mudar futuramente, [conforme explicado aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico). 
+
+## `continua`
+
+A palavra reservada `continua` permite a execução parcial de um bloco de escopo de um laço de repetição. Por exemplo:
+
+```js
+para (var i = 0; i < 5; i = i + 1) {
+    se (i == 3) {
+        continua
+    }
+    
+    escreva(i)
+}
+```
+
+O resultado será:
+
+```sh
+0
+1
+2
+4
+```
