@@ -52,10 +52,11 @@ escreva(lodash.get(a, 'b', 'f'));
 
 # Modos de execução
 
-Égua e Delégua possuem dois modos de execução:
+Égua e Delégua possuem três modos de execução:
 
 * LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop);
-* Execução de um arquivo fornecido como parâmetro.
+* Execução de um arquivo fornecido como parâmetro;
+* Execução de código fornecido como parâmetro.
 
 Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha (Égua requer a instrução `escreva()`).
 
@@ -71,6 +72,18 @@ delegua> 3**5
 
 delegua> 5 ** 4 ** 3 ** 2
 59604644775390620
+```
+
+Se a ideia é executar um arquivo, basta passar o nome do arquivo como último argumento.
+
+```sh
+delegua meu-arquivo.delegua
+```
+
+Se a ideia é executar um código como argumento, use o parâmetro `-c` ou `--codigo` seguido do código a ser executado.
+
+```sh
+delegua -c escreva(2+1)
 ```
 
 # Aderência à Língua Portuguesa
