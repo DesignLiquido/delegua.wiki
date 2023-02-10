@@ -18,12 +18,11 @@ Delégua começou tendo como base o código-fonte de Égua até a versão 1.2.0,
 
 Delégua tem os seguintes componentes internos:
 
-* Um importador, classe responsável por abrir um arquivo de fonte, analisá-lo e, caso o conteúdo esteja semanticamente correto, prover a lista de declarações para os demais componentes. Dentro do importador, vivem outros dois componentes:
-  - Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
-  - Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
+* Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
+* Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
 * Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático. 
 
-O dialeto Égua clássico possui um componente a mais que vive dentro do interpretador:
+O dialeto Égua Clássico possui um componente a mais que vive dentro do interpretador:
 
 * Resolvedor, que organiza a tabela de símbolos lógicos (literais, variáveis, funções, classes etc., por seus nomes) por distâncias de escopos. 
   - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
@@ -34,9 +33,9 @@ O dialeto Égua clássico possui um componente a mais que vive dentro do interpr
 
 ### Mecanismo de interpretação
 
-A interpretação e execução de código Delégua é feita usando Node.js, um motor bastante conhecido na indústria da Tecnologia de Informação, que interpreta JavaScript e é escrito em C/C++. 
+A interpretação e execução de código Delégua e demais dialetos é feita usando JavaScript, uma conhecida linguagem de programação usada pela indústria. Pela universalidade de sua implementação, temos a capacidade de executar código Delégua em qualquer navegador de internet ou em qualquer ambiente Node.js, em qualquer sistema operacional. 
 
-O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem usando [ts-node](https://typestrong.org/ts-node/). 
+O código fonte de Delégua é escrito em [TypeScript](https://www.typescriptlang.org/), um supergrupo de JavaScript, que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada (empacotamento). Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem usando [ts-node](https://typestrong.org/ts-node/). 
 
 # Aderência à Língua Portuguesa
 
