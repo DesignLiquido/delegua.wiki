@@ -8,7 +8,7 @@
 
 ## Delégua
 
-Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido – empresa brasileira sediada em Curitiba, Paraná, Brasil. Seu principal objetivo é uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades adicionais, como trabalhar com o ecossistema Node.js e a composição das bibliotecas, que não fazem parte do núcleo da linguagem.
+Delégua é uma variação da linguagem Égua patrocinada pela Design Líquido – empresa brasileira sediada em Curitiba, Paraná, Brasil. Seu principal objetivo começou sendo uma abordagem mais comercial em cima da linguagem Égua, com algumas capacidades adicionais, como trabalhar com o ecossistema Node.js e a composição das bibliotecas, que não fazem parte do núcleo da linguagem. Atualmente este repositório contém apenas o núcleo da linguagem, que é universal com qualquer modelo de JavaScript, seja no navegador de internet, seja em servidores. No entanto, a parte compatível com Node.js [é feita em outra biblioteca](https://github.com/DesignLiquido/delegua-node), que utiliza a implementação deste repositório como base.
 
 Mesmo com a abordagem mais comercial, a licença da linguagem é MIT, o que significa que a linguagem sempre foi e sempre será gratuita para qualquer uso. A ideia é apenas torná-la mais robusta, para o caso de aplicações grandes, escaláveis, com valor além do educacional. 
 
@@ -34,57 +34,9 @@ O dialeto Égua clássico possui um componente a mais que vive dentro do interpr
 
 ### Mecanismo de interpretação
 
-A interpretação é feita usando Node.js, um motor bastante conhecido na indústria da Tecnologia de Informação, que interpreta JavaScript e é escrito em C/C++. 
+A interpretação e execução de código Delégua é feita usando Node.js, um motor bastante conhecido na indústria da Tecnologia de Informação, que interpreta JavaScript e é escrito em C/C++. 
 
 O código fonte é em [TypeScript](https://www.typescriptlang.org/), que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada. Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem usando [ts-node](https://typestrong.org/ts-node/). 
-
-### Compatibilidade com bibliotecas do JavaScript
-
-Em teoria, Delégua suporta qualquer biblioteca Node.js no padrão do NPM. Por exemplo, se quisermos usar a biblioteca [Lodash](https://lodash.com/), uma conhecida biblioteca para tratamento de estruturas de dados, podemos usar o seguinte:
-
-```js
-// Para isso funcionar, a biblioteca `lodash` precisa estar instalada ou no projeto (diretório `node_modules`), ou globalmente.
-var lodash = importar('lodash');
-var a = { 'b': 'c' };
-escreva(lodash.get(a, 'b', 'f'));
-// Resultado: c
-```
-
-# Modos de execução
-
-Égua e Delégua possuem três modos de execução:
-
-* LAIR (Leia-Avalie-Imprima-Repita), conhecido em inglês como REPL (Read-Evaluate-Print-Loop);
-* Execução de um arquivo fornecido como parâmetro;
-* Execução de código fornecido como parâmetro.
-
-Inspirado em Python, o modo LAIR de Delégua funciona basicamente como uma calculadora. Não é preciso usar a instrução `escreva()` para saber o resultado de cada linha (Égua requer a instrução `escreva()`).
-
-```js
-delegua> 2+2
-4
-
-delegua> 3*5
-15
-
-delegua> 3**5
-243
-
-delegua> 5 ** 4 ** 3 ** 2
-59604644775390620
-```
-
-Se a ideia é executar um arquivo, basta passar o nome do arquivo como último argumento.
-
-```sh
-delegua meu-arquivo.delegua
-```
-
-Se a ideia é executar um código como argumento, use o parâmetro `-c` ou `--codigo` seguido do código a ser executado.
-
-```sh
-delegua -c escreva(2+1)
-```
 
 # Aderência à Língua Portuguesa
 
