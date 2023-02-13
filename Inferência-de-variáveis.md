@@ -13,3 +13,5 @@ delegua> var a = 1
 delegua> a
 {"valor":1,"tipo":"número"}
 ```
+
+Uma vez inferido, o tipo da variável não muda até o final da execução.
