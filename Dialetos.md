@@ -124,6 +124,12 @@ classe Resposta {
 
 # VisuAlg
 
-Portugol VisuAlg, ou simplesmente VisuAlg, é uma implementação feita pelos professores Cláudio Morgado de Souza e [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
+Portugol VisuAlg, ou simplesmente VisuAlg, é uma especificação criada pelo professor [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado, e implementada por Nicolodi e o professor Cláudio Morgado de Souza. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
 
 Delégua implementa parcialmente o dialeto VisuAlg, e tal esforço ainda está em andamento. A ideia é ter o mesmo suporte de depuração que o editor de VisuAlg tem, mas para qualquer sistema operacional e capacidade de execução em ambiente remoto. 
+
+# Portugol IPT
+
+Portugol IPT, ou simplesmente Portugol, é uma especificação de Portugol criada pelo professor António Manso e implementada por Manso, Eduardo Gomes e Paulo Santos num editor chamado Portugol IDE. Aparentemente recebeu manutenção até 2006. Portugol IDE não apenas interpreta código como também permite aos desenvolvedores criarem fluxogramas executáveis.
+
+Delégua implementa parcialmente o dialeto Portugol IPT, e tal esforço ainda está em andamento. 
