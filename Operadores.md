@@ -29,7 +29,9 @@ E alguns operadores adicionais:
 * `/=` – Divisão com atribuição;
 * `+=` – Adição com atribuição;
 * `-=` – Subtração com atribuição;
-* `%=` – Resto da divisão (módulo) com atribuição.
+* `%=` – Resto da divisão (módulo) com atribuição;
+* `++` - Incremento de literal ou variável;
+* `--` - Decremento de literal ou variável.
 
 # Prioridade dos operadores
 
@@ -44,6 +46,37 @@ Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na 
 * `>` e `<`
 * `==` e `!=`
 * `em`, `e` e `ou`
+
+## Prioridade de operadores de incremento/decremento
+
+Operadores de incremento e decremento são um caso especial. Por serem operadores unários, podem aparecer antes da variável ou literal:
+
+```js
+var a = 2
+escreva(++a) // Escreve 3
+```
+
+Mas também podem aparecer depois:
+
+```js
+var a = 2
+escreva(a++) // Escreve 2
+escreva(a) // Escreve 3
+```
+
+Em resumo, quando o operador aparece antes da variável, o incremento/decremento é feito antes de o valor da variável ou literal ser resolvido. Quando aparece depois, o valor é resolvido primeiro e o incremento ocorre depois.
+
+Por isso, especificamente para literais, a construção abaixo não existe:
+
+```js
+var b = 3++
+```
+
+Mas a construção abaixo é válida:
+
+```js
+var b = ++3
+```
 
 # Operador de atribuição
 
