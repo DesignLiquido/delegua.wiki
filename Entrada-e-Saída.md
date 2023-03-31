@@ -42,6 +42,10 @@ var teste = leia()
 escreva('Resultado: ' + teste)
 ```
 
+O retorno de `leia()` é um literal do tipo texto. Se precisar converter em outro tipo, [use uma das funções nativas da nossa biblioteca padrão](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 
+
+Se executando dentro do [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode), a interface exibe um prompt que recebe dados. 
+
 Se executando num ambiente Node.js, Delégua usa o próprio console para obter dados do usuário. Em ambientes Web, a entrada precisa ser customizada. Na [Demonstração Web de Delégua](https://designliquido.github.io/delegua-web), por exemplo, a entrada do usuário é colhida através da chamada de `window.prompt`. [Essa implementação pode ser melhor entendida aqui](https://github.com/DesignLiquido/delegua-web/blob/principal/index.ts#L47). 
 
 Este recurso não é suportado em Égua Clássico.
