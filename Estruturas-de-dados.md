@@ -20,7 +20,7 @@ escreva(a); // escreve 2 na saída
 
 Constantes também armazenam um valor em memória, mas este valor não pode ser modificado até a finalização da execução.
 
-São declaradas com `constante`, `fixo` ou `const`.
+São declaradas com `constante`, `fixo` ou simplesmente `const`.
 
 ```js
 const a = "1";
