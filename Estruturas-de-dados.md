@@ -2,10 +2,10 @@
 
 Variáveis são as primeiras estruturas de dados que todo programador aprende. São caracterizadas por ter um nome e armazenar um valor em memória.
 
-São declaradas com `var`.
+São declaradas com `variavel`, `variável` ou simplesmente `var`.
 
 ```js
-var variavel = "1"; // Aqui declaro uma variável chamada `variável`, um texto, cujo valor é "1".
+variavel variavel1 = "1"; // Aqui declaro uma variável chamada `variavel1`, um texto, cujo valor é "1".
 ```
 
 Variáveis podem ter seus valores alterados a qualquer momento do código.
@@ -14,6 +14,17 @@ Variáveis podem ter seus valores alterados a qualquer momento do código.
 var a = "1";
 a = "2";
 escreva(a); // escreve 2 na saída
+```
+
+# Constantes
+
+Constantes também armazenam um valor em memória, mas este valor não pode ser modificado até a finalização da execução.
+
+São declaradas com `constante` ou simplesmente `const`.
+
+```js
+const a = "1";
+a = "2"; // Erro
 ```
 
 ## Tipos de dados
