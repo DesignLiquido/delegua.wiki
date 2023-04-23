@@ -189,6 +189,18 @@ v.empilhar(3)
 escreva(v) // [7, 5, 3]
 ```
 
+##### `filtrarPor()`
+
+```js
+var listaDeIdades = [91, 32, 15, 44, 12, 18, 101];
+
+funcao checarIdade(idade) {
+  return idade >= 18;
+}
+
+escreva(listaDeIdades.filtrarPor(checarIdade)) // [ 91, 32, 44, 18]
+```
+
 ##### `inclui()`
 
 ```js
