@@ -198,7 +198,7 @@ funcao checarIdade(idade) {
   return idade >= 18;
 }
 
-escreva(listaDeIdades.filtrarPor(checarIdade)) // [ 91, 32, 44, 18]
+escreva(filtrarPor(listaDeIdades, checarIdade)) // [ 91, 32, 44, 18]
 ```
 
 ##### `inclui()`
