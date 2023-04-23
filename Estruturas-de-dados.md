@@ -195,7 +195,7 @@ escreva(v) // [7, 5, 3]
 var listaDeIdades = [91, 32, 15, 44, 12, 18, 101];
 
 funcao checarIdade(idade) {
-  return idade >= 18;
+  retorna(idade >= 18);
 }
 
 escreva(filtrarPor(listaDeIdades, checarIdade)) // [ 91, 32, 44, 18]
