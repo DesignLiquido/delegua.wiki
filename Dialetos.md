@@ -126,10 +126,16 @@ classe Resposta {
 
 Portugol VisuAlg, ou simplesmente VisuAlg, é uma especificação criada pelo professor [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado, e implementada por Nicolodi e o professor Cláudio Morgado de Souza. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
 
-Delégua implementa parcialmente o dialeto VisuAlg, e tal esforço ainda está em andamento. A ideia é ter o mesmo suporte de depuração que o editor de VisuAlg tem, mas para qualquer sistema operacional e capacidade de execução em ambiente remoto. 
+Delégua implementa integralmente o dialeto VisuAlg. A ideia é ter o mesmo suporte de depuração que o editor de VisuAlg tem, mas para qualquer sistema operacional e capacidade de execução em ambiente remoto. Um ambiente de execução em que isso pode ser visto funcionando é o [Visual Studio Code](https://code.visualstudio.com/download). A extensão da Design Líquido, que traz este suporte, pode ser obtida [aqui](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode&ssr=false#overview) ou [aqui](https://open-vsx.org/extension/designliquido/designliquido-vscode). 
 
 # Portugol IPT
 
 Portugol IPT, ou simplesmente Portugol, é uma especificação de Portugol criada pelo professor António Manso e implementada por Manso, Eduardo Gomes e Paulo Santos num editor chamado Portugol IDE. Aparentemente recebeu manutenção até 2006. Portugol IDE não apenas interpreta código como também permite aos desenvolvedores criarem fluxogramas executáveis.
 
-Delégua implementa parcialmente o dialeto Portugol IPT, e tal esforço ainda está em andamento. 
+Delégua implementa parcialmente o dialeto Portugol IPT, e tal esforço ainda está em andamento.  
+
+# Portugol Studio
+
+Portugol Studio, ou Portugol Webstudio, é uma especificação de Portugol criada pelo [LITE - Laboratório de Inovação Tecnológica na Educação](http://lite.acad.univali.br/pt/) da UNIVALI - Universidade do Vale do Itajaí. Possui dois editores: um _desktop_ (instalável) [e outro Web](https://dgadelha.github.io/Portugol-Webstudio/). A gramática da linguagem é a mesma para ambos os editores, mas as biliotecas não. 
+
+Delégua implementa parcialmente o dialeto Portugol Studio, e tal esforço ainda está em andamento. 
