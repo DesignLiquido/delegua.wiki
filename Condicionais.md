@@ -46,7 +46,7 @@ Se nenhum `caso` for executado, o bloco de escopo `padrao` será executado, se f
 
 ```js
 // Escreve como resultado "correspondente à opção 2"
-escolha (1) {
+escolha 1 {
   caso "1":
     escreva("correspondente à opção 1");
   caso 1:
@@ -56,7 +56,7 @@ escolha (1) {
 }
 
 // Escreve como resultado "Sem opção correspondente"
-escolha (2) {
+escolha 2 {
   caso "1":
     escreva("correspondente à opção 1");
   caso 1:
@@ -69,7 +69,7 @@ escolha (2) {
 Dois ou mais casos podem ser o mesmo bloco:
 
 ```js
-escolha (variavel) {
+escolha variavel {
     caso 1:
     caso 2:
         escreva("correspondente à opção 1 ou 2"); 
@@ -81,7 +81,7 @@ escolha (variavel) {
 Cada caso pode ter mais de uma instrução:
 
 ```js
-escolha (2) {
+escolha 2 {
     caso "1":
         escreva("correspondente à opção 1");
         escreva("escreva de novo 1");
