@@ -1,11 +1,11 @@
-- [Estruturas de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados);
-- [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda);
-- [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores);
-- [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais);
-- [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o);
-- [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es);
-- [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas);
-- [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos);
-- [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es);
-- [Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis);
-- [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos).
+- [Estruturas de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados)
+- [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda)
+- [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores)
+- [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais)
+- [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o)
+- [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es)
+- [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas)
+- [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos)
+- [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
+- [Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis)
+- [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
