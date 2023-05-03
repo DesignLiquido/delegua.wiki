@@ -27,7 +27,19 @@ const a = "1";
 a = "2"; // Erro
 ```
 
+# Literais
+
+Literais são todas e quaisquer construções que representam valores fixos no código. Por exemplo, números e textos são literais. Há outros exemplos, como vetores e dicionários, mencionados em suas respectivas seções.
+
 ## Tipos de dados
+
+Delégua trabalha com os seguintes tipos de dados:
+
+- Texto;
+- Número;
+- Vetor;
+- Dicionário.
+
 ### Texto
 
 Variáveis do tipo texto são expressas com `" "` ou `' '`.
@@ -37,12 +49,14 @@ var texto = "abc";
 var texto2 = 'abc';
 ```
 
-Por definição, variáveis e literais do tipo texto são [[vetores|Estruturas-de-dados#vetores]], ou seja, podem ter seus elementos acessados por um índice:
+Por definição, variáveis e literais do tipo texto são [[vetores|Estruturas-de-dados#vetores]], ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro):
 
 ```js
 escreva("abc"[0]); // a
 escreva(texto[-1]); // c
 ```
+
+Caso a posição não exista, a linguagem devolverá um erro de execução.
 
 #### Interpolação de texto
 
@@ -56,6 +70,8 @@ escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 ```
 
 #### Métodos de texto
+
+Todos os métodos de texto podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
 
 ##### `dividir()`
 
