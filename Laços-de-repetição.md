@@ -4,7 +4,7 @@ As declarações `enquanto` de Delégua operam de maneira semelhante à maioria 
 
 ```js
 // Laço de repetição infinito
-enquanto (verdadeiro) {
+enquanto verdadeiro {
   escreva("sim");
 }
 ```
@@ -26,7 +26,7 @@ var i = 0;
 fazer {
   escreva(i);
   i = i + 1;
-} enquanto (i < 5)
+} enquanto i < 5
 ```
 
 # Para
@@ -40,13 +40,14 @@ A instrução `para` obtém o inicializador, a condição de parada e a etapa en
 ```js
 // Escreva os números inteiros de 0-4
 // Exemplo com inicializador, condição e etapa
-para (var i = 0; i < 5; i = i + 1) {
+para var i = 0; i < 5; i = i + 1 {
   // bloco de escopo
   escreva(i);
 }
 
 // Exemplo com inicializador e etapa após bloco omitidos.
 // Executa infinitamente devido à condição ser sempre verdadeira.
+// Parênteses são opcionais, e neste caso eles aumentam a legibilidade do código.
 para (; verdadeiro; ) {
   escreva("sim");
 }
@@ -60,10 +61,10 @@ Para todos os blocos de escopo de laços de repetição (ou seja, instruções `
 
 ```js
 var contador = 0;
-enquanto (verdadeiro) {
+enquanto verdadeiro {
     escreva(contador);
     contador += 1;
-    se (contador >= 10) {
+    se contador >= 10 {
         sustar;
     }
 }
@@ -76,8 +77,8 @@ Por retrocompatibilidade, Delégua também aceita a palavra `pausa` como um sin�
 A palavra reservada `continua` permite a execução parcial de um bloco de escopo de um laço de repetição. Por exemplo:
 
 ```js
-para (var i = 0; i < 5; i = i + 1) {
-    se (i == 3) {
+para var i = 0; i < 5; i = i + 1 {
+    se i == 3 {
         continua
     }
     
