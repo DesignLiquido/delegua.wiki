@@ -43,3 +43,47 @@ Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com
 
 - `padrão` e `padrao`;
 - `senão` e `senao`.
+
+# Primeiros passos
+
+A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web/). Não é preciso instalar nada. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
+
+Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com/). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
+
+Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-node#readme). 
+
+## "Olá Mundo" em Delégua
+
+Um programa "Olá Mundo" é escrito da seguinte forma em Delégua:
+
+```js
+escreva("Olá Mundo")
+```
+
+Isso escreve na saída padrão do ambiente o texto "Olá Mundo". Em Delégua Web, a saída padrão é o painel ao lado direito:
+
+![image](https://user-images.githubusercontent.com/53848829/236051837-15ec9386-206e-4936-9377-356ef04af082.png)
+
+No Visual Studio Code, a saída padrão é uma aba do painel inferior chamada "Console de Depuração".
+
+![image](https://user-images.githubusercontent.com/53848829/236052291-b6844c6a-ce62-46f4-910c-a2c3c9ba7517.png)
+
+Em um terminal ou _prompt_, a saída padrão é o próprio terminal.
+
+![image](https://user-images.githubusercontent.com/53848829/236052618-61daa73e-09c3-409f-bc42-8b02871f5e9d.png)
+
+## Próximos Passos
+
+A seguir, temos uma sugestão de quais tópicos seguir para um aprendizado sequencial da linguagem:
+
+- [Estruturas de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados);
+- [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda);
+- [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores);
+- [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais);
+- [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o);
+- [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es);
+- [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas);
+- [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos);
+- [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es);
+- [Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis);
+- [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos).
