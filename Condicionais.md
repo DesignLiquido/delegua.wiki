@@ -3,7 +3,7 @@
 Delégua fornece instruções `se`, `senão se` e `senão` para um fluxo condicional. 
 
 ```js
-se (verdadeiro) {
+se verdadeiro {
   escreva('sim'); // Escreva "sim"
 }
 ```
@@ -17,9 +17,9 @@ Se a instrução `se` não for executada e nenhuma instrução `senão se` tamb�
 ```js
 // Escreva "correspondente 2"
 var a = 2;
-se (a == 1) {
+se a == 1 {
   escreva('correspondente 1');
-} senao se (a == 2) {
+} senao se a == 2 {
   escreva('correspondente 2');
 } senao {
   escreva('sem valor correspondente');
@@ -27,9 +27,9 @@ se (a == 1) {
 
 // Escreva "sem comparação"
 var a = 3;
-se (a == 1) {
+se a == 1 {
   escreva('correspondente 1');
-} senao se (a == 2) {
+} senao se a == 2 {
   escreva('correspondente 2');
 } senao {
   escreva('Sem valor correspondente');
