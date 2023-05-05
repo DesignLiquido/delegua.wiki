@@ -63,18 +63,29 @@ escreva("123" + texto(testeNumero));
 
 # Funções para vetores
 
+## `concatenar`
+
+Concatena um vetor com outro.
+
+```js
+var vetor = [1, 2, 3];
+
+escreva(vetor.concatenar([4, 5, 6]));
+// [1, 2, 3, 4, 5, 6]
+```
+
 ## `mapear`
 
 Percorre um vetor executando uma função para cada item desse mesmo vetor.
 
 ```js
-var array = [1, 2, 3];
+var vetor = [1, 2, 3];
 
 var fn = funcao(valor){
   retorna valor * 2;
 };
 
-escreva(mapear(array, fn));
+escreva(mapear(vetor, fn));
 // [2, 4, 6]
 ```
 
