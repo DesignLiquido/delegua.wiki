@@ -133,7 +133,7 @@ var t = "Um dois três quatro"
 t.tamanho() // 19
 ```
 
-##### `remover()`
+##### `remover(elemento)`
 
 ```js
 var vetor= [1,2,3]
