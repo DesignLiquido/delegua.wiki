@@ -133,14 +133,6 @@ var t = "Um dois três quatro"
 t.tamanho() // 19
 ```
 
-##### `remover(elemento)`
-
-```js
-var vetor= [1,2,3]
-vetor.remover(2)
-escreva(vetor) // 1, 3
-```
-
 ### Números
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
@@ -231,6 +223,14 @@ escreva(filtrarPor(listaDeIdades, checarIdade)) // [91, 32, 44, 18, 101]
 var v = [1, 2, 3]
 v.inclui(2) // verdadeiro
 v.inclui(5) // falso
+```
+
+##### `remover(elemento)`
+
+```js
+var vetor= [1,2,3]
+vetor.remover(2)
+escreva(vetor) // 1, 3
 ```
 
 ### Dicionários
