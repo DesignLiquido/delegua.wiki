@@ -133,6 +133,14 @@ var t = "Um dois três quatro"
 t.tamanho() // 19
 ```
 
+##### `remover()`
+
+```js
+var vetor= [1,2,3]
+vetor.remover(2)
+escreva(vetor) // 1, 3
+```
+
 ### Números
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
