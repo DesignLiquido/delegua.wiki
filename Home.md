@@ -19,8 +19,10 @@ Delégua começou tendo como base o código-fonte de Égua até a versão 1.2.0,
 Delégua tem os seguintes componentes internos:
 
 * Um lexador, ou analisador léxico, que obtém todos os lexemas (ou [radicais](https://pt.wikipedia.org/wiki/Radical_(lingu%C3%ADstica))) do código e os transforma em _tokens_ (ou símbolos), que são unidades de categorização de função linguística, como literais, variáveis, funções, classes etc.
-* Um _parser_, ou analisador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
+* Um _parser_, ou avaliador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
 * Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático. 
+* Um analisador semântico, que analisa a cadência do código após a avaliação sintática para sugerir ao usuário correções que podem ser feitas antes da execução do código;
+* Uma série de tradutores de linguagens para Delégua e de Delégua para linguagens.
 
 O dialeto Égua Clássico possui um componente a mais que vive dentro do interpretador:
 
@@ -39,16 +41,16 @@ O código fonte de Delégua é escrito em [TypeScript](https://www.typescriptlan
 
 # Aderência à Língua Portuguesa
 
-Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com.br/) quanto a lexemas acentuados, mas também permite lexemas não acentuados por uma questão de acessibilidade. Certos equipamentos eletrônicos não permitem acentuação por uma série de motivos, e Delégua considera palavras reservadas com ou sem acentos equivalentes. Exemplos:
+Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com.br) quanto a lexemas acentuados, mas também permite lexemas não acentuados por uma questão de acessibilidade. Certos equipamentos eletrônicos não permitem acentuação por uma série de motivos, e Delégua considera palavras reservadas com ou sem acentos equivalentes. Exemplos:
 
 - `padrão` e `padrao`;
 - `senão` e `senao`.
 
 # Primeiros passos
 
-A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web/). Não é preciso instalar nada. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
+A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web). Não é preciso instalar nada. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
 
-Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com/). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
+Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
 
 Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-node#readme). 
 
