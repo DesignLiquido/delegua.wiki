@@ -31,7 +31,7 @@ a = "2"; // Erro
 
 Literais são todas e quaisquer construções que representam valores fixos no código. Por exemplo, números e textos são literais. Há outros exemplos, como vetores e dicionários, mencionados em suas respectivas seções.
 
-## Tipos de dados
+# Tipos de dados
 
 Delégua trabalha com os seguintes tipos de dados:
 
@@ -40,7 +40,7 @@ Delégua trabalha com os seguintes tipos de dados:
 - Vetor;
 - Dicionário.
 
-### Texto
+## Texto
 
 Variáveis do tipo texto são expressas com `" "` ou `' '`.
 
@@ -58,7 +58,7 @@ escreva(texto[-1]); // c
 
 Caso a posição não exista, a linguagem devolverá um erro de execução.
 
-#### Interpolação de texto
+### Interpolação de texto
 
 Delégua suporta interpolação de texto, ou seja, quando um texto possui em seu conteúdo algo como `${minha_variavel}`, e se `minha_variável` foi definida anteriormente, o novo texto terá o valor de `minha_variavel`.
 
@@ -69,18 +69,18 @@ var minha_variavel = "Strogonoff"
 escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 ```
 
-#### Métodos de texto
+### Métodos de texto
 
 Todos os métodos de texto podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
 
-##### `dividir()`
+#### `dividir()`
 
 ```js
 var t = "um dois três"
 t.dividir(' ') // ['um','dois','três']
 ```
 
-##### `fatiar()`
+#### `fatiar()`
 
 ```js
 var t = "Um dois três quatro"
@@ -90,7 +90,7 @@ t.fatiar(8, 12) // "três"
 t.fatiar(8) // "três quatro", ou seja, seleciona tudo da posição 8 até o final do texto.
 ```
 
-##### `inclui()`
+#### `inclui()`
 
 ```js
 var t = "um dois três"
@@ -98,42 +98,42 @@ t.inclui("dois") // verdadeiro
 t.inclui("quatro") // falso
 ```
 
-##### `maiusculo()`
+#### `maiusculo()`
 
 ```js
 var t = "tudo em minúsculo"
 escreva(t.maiusculo()) // Imprimirá "TUDO EM MINÚSCULO"
 ```
 
-##### `minusculo()`
+#### `minusculo()`
 
 ```js
 var t = "TUDO EM MAIÚSCULO"
 escreva(t.minusculo()) // Imprimirá "tudo em maiúsculo"
 ```
 
-##### `substituir()`
+#### `substituir()`
 
 ```js
 var t = "Eu gosto de caju"
 t.substituir("caju", "graviola") // Resultado será "Eu gosto de graviola"
 ```
 
-##### `subtexto()`
+#### `subtexto()`
 
 ```js
 var t = "Eu gosto de caju e de graviola"
 t.subtexto(3, 16) // Resultado será "gosto de caju"
 ```
 
-##### `tamanho()`
+#### `tamanho()`
 
 ```js
 var t = "Um dois três quatro"
 t.tamanho() // 19
 ```
 
-### Números
+## Números
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
 
@@ -143,7 +143,7 @@ var numeroInteiro = 3;
 var numeroFlutuante = 8.5;
 ```
 
-### Vetores
+## Vetores
 
 Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
 
@@ -193,9 +193,9 @@ escreva("abc"[0]) // a
 escreva(texto[-1]) // c
 ```
 
-#### Métodos de vetor
+### Métodos de vetor
 
-##### `empilhar()`
+#### `empilhar()`
 
 ```js
 var v = []
@@ -205,7 +205,7 @@ v.empilhar(3)
 escreva(v) // [7, 5, 3]
 ```
 
-##### `filtrarPor()`
+#### `filtrarPor()`
 
 ```js
 var listaDeIdades = [91, 32, 15, 44, 12, 18, 101];
@@ -217,7 +217,7 @@ funcao checarIdade(idade) {
 escreva(filtrarPor(listaDeIdades, checarIdade)) // [91, 32, 44, 18, 101]
 ```
 
-##### `inclui()`
+#### `inclui()`
 
 ```js
 var v = [1, 2, 3]
@@ -225,7 +225,7 @@ v.inclui(2) // verdadeiro
 v.inclui(5) // falso
 ```
 
-##### `remover(elemento)`
+#### `remover(elemento)`
 
 ```js
 var vetor= [1,2,3]
@@ -233,7 +233,7 @@ vetor.remover(2)
 escreva(vetor) // 1, 3
 ```
 
-### Dicionários
+## Dicionários
 
 Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
 
@@ -250,7 +250,7 @@ dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
 escreva(dicionario['a']); // retorna 2
 ```
 
-### Nulo
+## Nulo
 
 Estrutura de dados vazia.
 
@@ -261,7 +261,7 @@ escreva(variavel); // retorna `nulo`, pois `variavel` não possui valor
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
 ```
 
-### Lógicas, Binárias ou Booleanas
+## Lógicas, Binárias ou Booleanas
 
 Tipo de variável que pode conter apenas dois valores: `verdadeiro` ou `falso`.
 
