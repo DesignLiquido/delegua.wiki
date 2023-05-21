@@ -38,7 +38,7 @@ Literais são todas e quaisquer construções que representam valores fixos no c
 Delégua trabalha com os seguintes tipos de dados:
 
 - [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto);
-- [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#número);
+- [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#números);
 - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
 - [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
