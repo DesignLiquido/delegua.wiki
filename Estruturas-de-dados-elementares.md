@@ -37,10 +37,10 @@ Literais são todas e quaisquer construções que representam valores fixos no c
 
 Delégua trabalha com os seguintes tipos de dados:
 
-- [[Texto|Estruturas-de-dados#texto]];
-- [[Número|Estruturas-de-dados#número]];
-- [[Vetor|Estruturas-de-dados#vetores]];
-- [[Dicionário|Estruturas-de-dados#dicionários]].
+- [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto);
+- [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#número);
+- [Vetor|Estruturas-de-dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
+- [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
 ## Texto
 
@@ -51,7 +51,7 @@ var texto = "abc";
 var texto2 = 'abc';
 ```
 
-Por definição, variáveis e literais do tipo texto são [[vetores|Estruturas-de-dados#vetores]], ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro):
+Por definição, variáveis e literais do tipo texto são [vetores]((https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores)), ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro):
 
 ```js
 escreva("abc"[0]); // a
