@@ -78,7 +78,7 @@ Em um terminal ou _prompt_, a saída padrão é o próprio terminal.
 
 A seguir, temos uma sugestão de quais tópicos seguir para um aprendizado sequencial da linguagem:
 
-- [Estruturas de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados);
+- [Estruturas de dados elementares](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares);
 - [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda);
 - [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores);
 - [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais);
