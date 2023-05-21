@@ -35,10 +35,10 @@ Literais são todas e quaisquer construções que representam valores fixos no c
 
 Delégua trabalha com os seguintes tipos de dados:
 
-- Texto;
-- Número;
-- Vetor;
-- Dicionário.
+- [[Texto|Estruturas-de-dados#texto]];
+- [[Número|Estruturas-de-dados#número]];
+- [[Vetor|Estruturas-de-dados#vetores]];
+- [[Dicionário|Estruturas-de-dados#dicionários]].
 
 ## Texto
 
@@ -72,6 +72,35 @@ escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 ### Métodos de texto
 
 Todos os métodos de texto podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
+
+#### `aparar()`
+
+```js
+var t = "   meu texto com espaços no início e no fim       "
+escreva("|" + t.aparar() + "|") // "|meu texto com espaços no início e no fim|"
+```
+
+#### `apararFim()`
+
+```js
+var t = "   meu texto com espaços no início e no fim       "
+escreva("|" + t.apararFim() + "|") // "|   meu texto com espaços no início e no fim|"
+```
+
+#### `apararInicio()`
+
+```js
+var t = "   meu texto com espaços no início e no fim       "
+escreva("|" + t.apararInicio() + "|") // "|meu texto com espaços no início e no fim       |"
+```
+
+#### `concatenar()`
+
+```js
+var t1 = "um" 
+var t2 = "dois três"
+escreva(t1.concatenar(t2)) // "umdois três"
+```
 
 #### `dividir()`
 
