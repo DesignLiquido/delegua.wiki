@@ -113,7 +113,7 @@ t.dividir(' ') // ['um','dois','três']
 
 ```js
 var t = "Um dois três quatro"
-t.fatiar() // "um dois três quatro", ou seja, não faz nada.
+t.fatiar() // "um dois três quatro", ou seja, não faz coisa alguma.
 t.fatiar(2, 7) // "dois"
 t.fatiar(8, 12) // "três"
 t.fatiar(8) // "três quatro", ou seja, seleciona tudo da posição 8 até o final do texto.
@@ -224,6 +224,23 @@ escreva(texto[-1]) // c
 
 ### Métodos de vetor
 
+#### `adicionar()`
+
+```js
+var v = []
+v.adicionar(7)
+v.adicionar(5)
+v.adicionar(3)
+escreva(v) // [7, 5, 3]
+```
+
+#### `concatenar()`
+
+```js
+var v = [7, 5, 3]
+escreva(v.concatenar([1, 2, 4])) // [7, 5, 3, 1, 2, 4]
+```
+
 #### `empilhar()`
 
 ```js
@@ -232,6 +249,15 @@ v.empilhar(7)
 v.empilhar(5)
 v.empilhar(3)
 escreva(v) // [7, 5, 3]
+```
+
+#### `fatiar()`
+
+```js
+var v = [1, 2, 3, 4, 5]
+escreva(v.fatiar()) // "[1, 2, 3, 4, 5]", ou seja, não faz coisa alguma.
+escreva(v.fatiar(2, 4)) // "[3, 4]"
+escreva(v.fatiar(2)) // "[3, 4, 5]", ou seja, seleciona tudo da posição 3 até o final do vetor.
 ```
 
 #### `filtrarPor()`
@@ -250,16 +276,83 @@ escreva(filtrarPor(listaDeIdades, checarIdade)) // [91, 32, 44, 18, 101]
 
 ```js
 var v = [1, 2, 3]
-v.inclui(2) // verdadeiro
-v.inclui(5) // falso
+escreva(v.inclui(2)) // verdadeiro
+escreva(v.inclui(4)) // falso
+```
+
+#### `inverter()`
+
+```js
+var v = [1, 2, 3]
+escreva(v.inverter()) // [3, 2, 1]
+```
+
+#### `ordenar()`
+
+A ordenação padrão é ascendente, ou seja, para o caso de números, a ordem fica do menor para o maior.
+
+```js
+var v = [4, 2, 12, 5]
+escreva(v.ordenar()) // [2, 4, 5, 12]
+```
+
+Para o caso de textos, a ordenação é feita em ordem alfabética, caractere a caractere.
+
+```js
+var v = ["aaa", "a", "aba", "abb", "abc"]
+escreva(v.ordenar()) // ["a", "aaa", "aba", "abb", "abc"]
+```
+
+`ordenar()` também aceita um argumento que descreve como a ordenação deve ser feita, através de uma função que retorna inteiros. O algoritmo é a ordenação bolha. Se o inteiro for maior que zero, os elementos devem ser trocados de lugar. 
+
+```js
+var numeros = [4, 2, 12, 8];
+
+numeros.ordenar(funcao(a, b) {
+     retorna b - a;
+});
+
+escreva(numeros); // [12, 8, 4, 2]
 ```
 
 #### `remover(elemento)`
 
 ```js
-var vetor= [1,2,3]
+var vetor = [1, 2, 3]
 vetor.remover(2)
-escreva(vetor) // 1, 3
+escreva(vetor) // [1, 3]
+```
+
+#### `removerPrimeiro()`
+
+```js
+var vetor = [1, 2, 3]
+var primeiroElemento = vetor.removerPrimeiro()
+escreva(primeiroElemento) // 1
+escreva(vetor) // [2, 3]
+```
+
+#### `removerUltimo()`
+
+```js
+var vetor = [1, 2, 3]
+var ultimoElemento = vetor.removerUltimo()
+escreva(ultimoElemento) // 3
+escreva(vetor) // [1, 2]
+```
+
+#### `somar()`
+
+```js
+var vetor = [1, 2, 3, 4, 5]
+escreva(vetor.somar()) // 15
+```
+
+#### `tamanho()`
+
+```js
+var vetor = [0, 1, 2, 3, 4]
+escreva(vetor.tamanho()) // 5
 ```
 
 ## Dicionários
