@@ -39,6 +39,8 @@ Delégua trabalha com os seguintes tipos de dados:
 
 - [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto);
 - [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#números);
+- [Nulo](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#nulo);
+- [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gicas-bin%C3%A1rias-ou-booleanas);
 - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
 - [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
