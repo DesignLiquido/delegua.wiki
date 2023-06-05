@@ -7,5 +7,5 @@
 - [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas)
 - [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos)
 - [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
-- [Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis)
+- [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis)
 - [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
