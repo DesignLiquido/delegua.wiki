@@ -15,3 +15,13 @@ delegua> a
 ```
 
 Uma vez inferido, o tipo da variável não muda até o final da execução.
+
+## `tipo de`
+
+Para obter o tipo de uma variável, podemos usar a expressão `tipo de`.
+
+```js
+var a = 1
+escreva(tipo de a) // "número"
+```
+```
