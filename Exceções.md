@@ -35,3 +35,11 @@ tente {
 ```
 
 Esse parâmetro em `pegue` não é suportado em Égua Clássico.
+
+## `falhar`
+
+Se por algum motivo o código precisa provocar uma exceção, temos o comando `falhar`, que cria uma exceção no ponto onde é executado, interrompendo a execução:
+
+```js
+falhar "Um erro econteceu aqui."
+```
