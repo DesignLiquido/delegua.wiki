@@ -1,29 +1,35 @@
-Delégua suporta a tradução de código em Delégua para outras linguagens, e de outras linguagens para Delégua (tradução reversa). A primeira tradução disponível é de Delégua para JavaScript puro. 
-
-Para traduzir um arquivo, use:
+Delégua suporta a tradução de código em Delégua para outras linguagens, e de outras linguagens para Delégua (tradução reversa).
 
 ```sh
-delegua --traduzir js meu-arquivo.delegua
+delegua --traduzir {linguagem-origem}-para-{linguagem-destino} meu-arquivo.{extensão}
 ```
 
+exemplos:
+
+```sh
+delegua --traduzir delegua-para-javascript meu-arquivo.delegua
+```
 ou
-
 ```sh
-delegua --traduzir javascript meu-arquivo.delegua
+delegua --traduzir javascript-para-delegua meu-arquivo.js
 ```
 
-Ou, de uma forma resumida, pode alterar o `--traduzir` por `-t`.
-
-Para gerar um arquivo de saída com a tradução basta passar o parametro `--saida` ou `-s`.
+De uma forma resumida, pode alterar o `--traduzir` por `-t` assim como para gerar um arquivo de saída basta passar o parâmetro `--saida` ou `-s`.
 
 ```sh
-delegua --traduzir js --saida meu-arquivo.delegua
+delegua --traduzir delegua-para-javascript --saida meu-arquivo.delegua
 ```
 
-# Traduções reversas
+# Traduções suportadas até o momento:
+ 
+- delegua-para-javascript
+- delegua-para-js
+- delegua-para-python
+- delegua-para-py
+- delegua-para-visualg
+- delegua-para-alg
 
-Código em JavaScript puro pode ser traduzido para Delégua através do comando:
-
-```sh
-delegua -t delegua -s meu-arquivo.js
-```
+- javascript-para-delegua
+- js-para-delegua
+- python-para-delegua
+- visualg-para-delegua
