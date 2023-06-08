@@ -20,7 +20,7 @@ De uma forma resumida, pode alterar o `--traduzir` por `-t` assim como para gera
 delegua --traduzir delegua-para-javascript --saida meu-arquivo.delegua
 ```
 
-# Traduções suportadas até o momento:
+Traduções suportadas até o momento:
  
 - delegua-para-javascript
 - delegua-para-js
