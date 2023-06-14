@@ -29,6 +29,20 @@ const a = "1";
 a = "2"; // Erro
 ```
 
+# Variáveis e Constantes na mesma linha
+
+A quantidade de identificadores a esquerda tem que ser igual a quantidade de valores à direita, caso contrário é gerado erro na declaração das variáveis.
+
+```js
+var a, b, c = "1", 2, "Olá Mundo";
+escreva(a, b, c); // escreve na saída -> 1 2 Olá Mundo
+```
+
+```js
+const g, h, i = 10, "Olá Mundo", 15;
+escreva(g, h, i); // escreve na saída -> 10 Olá Mundo 15
+```
+
 # Literais
 
 Literais são todas e quaisquer construções que representam valores fixos no código. Por exemplo, números e textos são literais. Há outros exemplos, como vetores e dicionários, mencionados em suas respectivas seções.
