@@ -1,6 +1,4 @@
-Também chamadas de primitivas. São as estruturas mais básicas de Delégua. 
-
-[Toda primitiva possui um tipo](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis).
+Também chamadas de primitivas. São as estruturas mais básicas de Delégua.
 
 # Variáveis
 
@@ -31,12 +29,16 @@ const a = "1";
 a = "2"; // Erro
 ```
 
-# Variáveis e Constantes na mesma linha
+# Atribuição múltipla
+
+Delégua suporta atribuição múltipla de variáveis, ou seja, várias variáveis podem ser declaradas na mesma linha:
 
 ```js
 var a, b, c = "1", 2, "Olá Mundo";
 escreva(a, b, c); // escreve na saída -> 1 2 Olá Mundo
 ```
+
+O mesmo suporte existe para constantes.
 
 ```js
 const g, h, i = 10, "Olá Mundo", 15;
@@ -60,6 +62,12 @@ Delégua trabalha com os seguintes tipos de dados:
 - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
 - [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
+Normalmente Delégua infere o tipo de uma variável ou constante, mas o tipo pode ser também explicitamente informado se assim for necessário:
+
+```
+var t: texto = "Variável com tipo"
+```
+
 ## Texto
 
 Variáveis do tipo texto são expressas com `" "` ou `' '`.
@@ -67,6 +75,7 @@ Variáveis do tipo texto são expressas com `" "` ou `' '`.
 ```js
 var texto = "abc";
 var texto2 = 'abc';
+var texto3: texto = 'abc';
 ```
 
 Por definição, variáveis e literais do tipo texto são [vetores]((https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores)), ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro):
