@@ -1,5 +1,7 @@
 Também chamadas de primitivas. São as estruturas mais básicas de Delégua. 
 
+[Toda primitiva possui um tipo](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis).
+
 # Variáveis
 
 Variáveis são as primeiras estruturas de dados que todo programador aprende. São caracterizadas por ter um nome e armazenar um valor em memória.
