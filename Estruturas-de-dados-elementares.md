@@ -64,9 +64,11 @@ Delégua trabalha com os seguintes tipos de dados:
 
 Normalmente Delégua infere o tipo de uma variável ou constante, mas o tipo pode ser também explicitamente informado se assim for necessário:
 
-```
+```js
 var t: texto = "Variável com tipo"
 ```
+
+O suporte a tipos explícitos foi implementado na versão 0.22.0.
 
 ## Texto
 
