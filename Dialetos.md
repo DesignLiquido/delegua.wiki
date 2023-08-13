@@ -1,4 +1,4 @@
-Delégua possui um dialeto próprio, um pouco diferente de Égua, e implementa mais um dialeto que era parte de Égua, mas foi removido, o EguaP. Por isso, temos suporte a vários dialetos. 
+Delégua possui um dialeto próprio e implementa outros dialetos de linguagens também baseadas em português, como Égua, Pituguês, VisuAlg, Portugol Studio, Mapler e Potigol.
 
 Ao executar o pacote sem parâmetros, o dialeto-padrão é iniciado:
 
@@ -22,57 +22,57 @@ Especifica o dialeto original de Égua (também chamado de Égua Clássico). Pod
 delegua --dialeto egua ./meu-arquivo.egua
 ```
 
-Para EguaP:
+Para Pituguês:
 
 ```bash
-delegua --dialeto eguap
+delegua --dialeto pitugues
 ```
 
 A extensão do arquivo também define automaticamente o dialeto:
 
 ```bash
-delegua ./meu-arquivo.eguap
+delegua ./meu-arquivo.pitugues
 ```
 
 # A arquitetura de dialetos de Delégua
 
-Delégua foi estruturada para ter seus componentes trabalhando de maneira independente. Isso possibilita aos desenvolvedores não apenas desenvolver seus próprios dialetos, como também reutilizar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto EguaP utiliza o mesmo interpretador do dialeto-padrão de Delégua. 
+Delégua foi estruturada para ter seus componentes trabalhando de maneira independente. Isso possibilita aos desenvolvedores não apenas desenvolver seus próprios dialetos, como também reutilizar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto Pituguês utiliza o mesmo interpretador do dialeto-padrão de Delégua. 
 
-# Égua Clássico
+# Égua (ou Égua Clássico)
 
-Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.tech/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
+Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.dev/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
 
 Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
 
 * Em Égua, ponto e vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto e vírgula é opcional;
 * Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
-* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e EguaP;
+* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e Pituguês;
 * Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
 * Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
-* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e EguaP, `escreva()` aceita N argumentos;
-* Égua não possui o comando `leia()`, implementado em Delégua, EguaP e dialetos de Portugol;
+* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e Pituguês, `escreva()` aceita N argumentos;
+* Égua não possui o comando `leia()`, implementado em Delégua, Pituguêse dialetos de Portugol;
 * Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
 * Égua não aceita interpolação de variáveis em `escreva()`;
 * Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
-* Delégua e EguaP depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente.
+* Delégua e Pituguês depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente.
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
-* Égua Clássico não possui um importador. Com isso, o procedimento de importação de outros arquivos-fonte pós arquivo principal fica a cargo do interpretador de Égua Clássico + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória etc.). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento repete-se para cada arquivo importado;
-* Em Delégua e EguaP, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
+* Égua não possui um importador. Com isso, o procedimento de importação de outros arquivos-fonte pós arquivo principal fica a cargo do interpretador de Égua + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória etc.). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento repete-se para cada arquivo importado;
+* Em Delégua e Pituguês, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
 * Em Égua, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor e chama-a antes de iniciar o processo de interpretação.
 * A implementação do dialeto Égua Clássico em Delégua usa o Resolvedor dentro do interpretador, e não como etapa em separado;
-* Em Delégua, EguaP e dialetos de Portugol não existe um Resolvedor (removido na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em O(n) no pior caso. Como a pesquisa de variável, mesmo com uma implementação de Resolver, é O(n) também no pior caso, entendemos que o Resolvedor pode ser completamente descartado. 
+* Em Delégua, Pituguês e dialetos de Portugol não existe um Resolvedor (removido na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em O(n) no pior caso. Como a pesquisa de variável, mesmo com uma implementação de Resolver, é O(n) também no pior caso, entendemos que o Resolvedor pode ser completamente descartado. 
 
-# EguaP
+# Pituguês
 
-Originalmente um dialeto de Égua [mas aparentemente abandonado pelo projeto original](https://github.com/eguatech/docs/commit/c1b6c17bc9b5d2df955e9586fc608ee0ae2f6dd7) e reimplementado em Delégua, EguaP é um dialeto que tenta juntar qualidades das linguagens Égua e [Python](https://www.python.org). 
+Originalmente um dialeto de Égua chamado EguaP, [mas aparentemente abandonado pelo projeto original](https://github.com/eguatech/docs/commit/c1b6c17bc9b5d2df955e9586fc608ee0ae2f6dd7) e reimplementado em Delégua, Pituguês é um dialeto que tenta juntar qualidades das linguagens Delégua e [Python](https://www.python.org). 
 
-Python, assim como Égua, é uma linguagem de tipagem dinâmica (_[Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)_), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não só deixa o código mais elegante e estruturado, como também é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
+Python, assim como Delégua, é uma linguagem de tipagem dinâmica (_[Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)_), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não só deixa o código mais elegante e estruturado, como também é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
 
-As diferenças fundamentais entre Delégua e EguaP são:
+As diferenças fundamentais entre Delégua e Pituguês são:
 
-* Abertura de escopo: em Delégua, são utilizadas chaves para abertura e fechamento de escopo. Em EguaP, a abertura de escopo é feita pelo sinal de dois-pontos e não há um símbolo de fechamento de escopo: ele é finalizado quando a indentação muda. Por exemplo:
+* Abertura de escopo: em Delégua, são utilizadas chaves para abertura e fechamento de escopo. Em Pituguês, a abertura de escopo é feita pelo sinal de dois-pontos e não há um símbolo de fechamento de escopo: ele é finalizado quando a indentação muda. Por exemplo:
 
 ```python
 var a = 1
@@ -93,7 +93,7 @@ se (a > 0) {
 escreva(a)
 ```
 
-* Componentes de classe: EguaP pede a palavras reservada `função` (ou `funcao`) para declarar funções. Em Delégua basta que o nome do componente que será função tenha os símbolos de abertura e fechamento de parênteses após o nome. Por exemplo, a classe abaixo em EguaP:
+* Componentes de classe: Pituguês pede a palavras reservada `função` (ou `funcao`) para declarar funções. Em Delégua basta que o nome do componente que será função tenha os símbolos de abertura e fechamento de parênteses após o nome. Por exemplo, a classe abaixo em Pituguês:
 
 ```python
 classe Resposta:
@@ -139,3 +139,9 @@ Delégua implementa parcialmente o dialeto Portugol IPT, e tal esforço ainda es
 Portugol Studio, ou Portugol Webstudio, é uma especificação de Portugol criada pelo [LITE - Laboratório de Inovação Tecnológica na Educação](http://lite.acad.univali.br/pt/) da UNIVALI - Universidade do Vale do Itajaí. Possui dois editores: um _desktop_ (instalável) [e outro Web](https://dgadelha.github.io/Portugol-Webstudio/). A gramática da linguagem é a mesma para ambos os editores, mas as biliotecas não. 
 
 Delégua implementa parcialmente o dialeto Portugol Studio, e tal esforço ainda está em andamento. 
+
+# Mapler
+
+Mapler é um dialeto de Portugol implementado por alunos da [Universidade Federal do Maranhão](https://portugol.sourceforge.io/sobre.html), no Brasil. Possui editor desktop próprio e capacidades de tradução para outras linguagens de mercado, como Pascal, C, C++, Python e Java. 
+
+Delégua implementa Mapler integralmente. 
