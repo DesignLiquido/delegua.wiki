@@ -9,3 +9,4 @@
 - [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
 - [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis)
 - [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
+- [Dialetos suportados em Delégua](https://github.com/DesignLiquido/delegua/wiki/Dialetos)
