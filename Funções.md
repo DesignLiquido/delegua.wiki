@@ -80,12 +80,12 @@ Também pode ser usada quantas vezes for necessária dentro de uma função. Por
 
 ```js
 funcao fibonacci(n) {
-  se (n == 0) {
-    retorna(0);
+  se n == 0 {
+    retorna 0
   }
     
-  se(n == 1) {
-    retorna(1);
+  se n == 1 {
+    retorna 1;
   }
 
   var n1 = n - 1;
