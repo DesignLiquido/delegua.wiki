@@ -18,8 +18,8 @@ Diferentemente de instruções `enquanto`, o teste da condição para decidir se
 ```js
 // 'sim' é escrito uma vez
 fazer {
-  escreva("sim");
-} enquanto (falso)
+  escreva("sim")
+} enquanto falso
 
 // Escreve números de 0-4
 var i = 0;
