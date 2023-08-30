@@ -8,10 +8,10 @@ Funções com nome podem ser declaradas usando a palavra-chave `funcao` (ou `fun
 
 ```js
 funcao principal() {
-  escreva("sim!");
+  escreva("sim!")
 }
 
-escreva(principal); // saídas <função principal>
+escreva(principal) // saídas <função principal>
 ```
 
 Funções com nome são declaradas como variáveis e também vinculadas ao escopo local, como qualquer outra variável.
@@ -24,10 +24,10 @@ Um exemplo disso é a função `mapear()`, função global de Delégua e Égua. 
 
 ```js
 var funcaoParaMapear = funcao(a) { 
-  retorna a * 2; 
+  retorna a * 2
 };
 
-escreva(mapear([5, 3], funcaoParaMapear));
+escreva(mapear([5, 3], funcaoParaMapear))
 ```
 
 # Chamada de função
@@ -36,10 +36,10 @@ Uma função que retorna dados como resultado.
 
 ```js
 var multiplicacaoPorDois = funcao(a) { 
-  retorna a * 2; 
+  retorna a * 2
 };
 
-multiplicacaoPorDois(3); // retorna 6
+multiplicacaoPorDois(3) // retorna 6
 ```
 
 ## Retorno
@@ -48,31 +48,31 @@ Uma função pode ou não retornar valores do dado processado.
 
 ```js
 funcao principal() {
-  retorna 1;
+  retorna 1
 }
 
-var dado = principal(); // `dado` recebe o valor retornado por `principal()`
-escreva(dado); // imprimirá 1
+var dado = principal() // `dado` recebe o valor retornado por `principal()`
+escreva(dado) // imprimirá 1
 ```
 
 `retorna` é uma construção especial que, além de definir qual o valor a ser retornado, também quebra a execução no momento em que é chamada.
 
 ```js
 funcao principal() {
-  escreva("a"); // saída a
-  retorna;
-  escreva("b"); // nunca executa, pois `retorna` finaliza a execução da função, quebrando seu fluxo na linha em que é executada.
+  escreva("a") // saída a
+  retorna
+  escreva("b") // nunca executa, pois `retorna` finaliza a execução da função, quebrando seu fluxo na linha em que é executada.
 }
 
-var dado = principal(); // `dado` recebe o valor `nulo` devido a nada ter sido retornado.
-escreva(dado); // Saída nula
+var dado = principal() // `dado` recebe o valor `nulo` devido a nada ter sido retornado.
+escreva(dado) // Saída nula
 ```
 
 `retorna` pode utilizar parênteses:
 
 ```js
 funcao principal() {
-  retorna(1);
+  retorna(1)
 }
 ```
 
@@ -85,13 +85,15 @@ funcao fibonacci(n) {
   }
     
   se n == 1 {
-    retorna 1;
+    retorna 1
   }
 
-  var n1 = n - 1;
-  var n2 = n - 2;
-  var f1 = fibonacci(n1);
-  var f2 = fibonacci(n2);
-  retorna(f1 + f2);
+  var n1 = n - 1
+  var n2 = n - 2
+  var f1 = fibonacci(n1)
+  var f2 = fibonacci(n2)
+  retorna f1 + f2
 }
+
+escreva(fibonacci(6)) // Escreve '8'.
 ```
