@@ -12,13 +12,13 @@ Exceções são bastante comuns em qualquer código de qualquer linguagem. Em De
 
 ```js
 tente {  
-  1 > "2"; // Aqui ocorre uma exceção
+  1 > "2" // Aqui ocorre uma exceção
 
-  escreva("sucesso");
+  escreva("sucesso")
 } pegue {
-  escreva("Ocorreu uma exceção.");
+  escreva("Ocorreu uma exceção.")
 } finalmente {
-  escreva("Ocorrendo exceção ou não, eu sempre executo");
+  escreva("Ocorrendo exceção ou não, eu sempre executo")
 }
 ```
 
@@ -26,11 +26,11 @@ Se você precisa saber qual foi o erro, pode usar `pegue` contendo um parâmetro
 
 ```js
 tente {  
-  1 > "2"; // Aqui ocorre uma exceção
+  1 > "2" // Aqui ocorre uma exceção
 
-  escreva("sucesso");
+  escreva("sucesso")
 } pegue (erro) {
-  escreva(erro); // Este comando irá executar.
+  escreva(erro) // Este comando irá executar, escrevendo o erro na saída padrão.
 }
 ```
 
@@ -42,4 +42,16 @@ Se por algum motivo o código precisa provocar uma exceção, temos o comando `f
 
 ```js
 falhar "Um erro econteceu aqui."
+```
+
+Ou seja:
+
+```js
+tente {  
+  falhar "Um erro econteceu aqui."
+
+  escreva("sucesso") // Não escreve, como nos exemplos anteriores.
+} pegue (erro) {
+  escreva(erro) // Escreve "Um erro econteceu aqui."
+}
 ```
