@@ -24,4 +24,3 @@ Para obter o tipo de uma variável, podemos usar a expressão `tipo de`.
 var a = 1
 escreva(tipo de a) // "número"
 ```
-```
