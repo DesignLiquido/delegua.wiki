@@ -146,7 +146,7 @@ classe B herda A {
 var a = B("13/12/1981");
 ```
 
-Para chamar o construtor da classe ancestral, use:
+A partir da versão 0.27.0, para chamar o construtor da classe ancestral, use:
 
 ```js
 classe B herda A {
