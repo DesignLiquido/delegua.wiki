@@ -108,6 +108,9 @@ Delégua suporta desestruturação para objetos e dicionários. Em outras palavr
 var d = { "a": 1, "b": 2, "c": 3 }
 var { a, b, c } = d // Note que os nomes das variáveis à esquerda precisam corresponder às chaves do dicionário à direita.
                     // Caso contrário, teremos erro.
+escreva(a) // Imprime 1
+escreva(b) // Imprime 2
+escreva(c) // Imprime 3
 ```
 
 # Operadores matemáticos
