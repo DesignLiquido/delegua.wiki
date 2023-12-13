@@ -102,7 +102,7 @@ a, b, c = '3', 4 + 5, leia('Digite c:')
 
 ## Desestruturação
 
-Delégua suporta desestruturação para objetos e dicionários. Em outras palavras, desestruturação é uma operação que atribui a diferentes variáveis valores de métodos e propriedades de um dicionário ou objeto. Por exemplo:
+Delégua suporta desestruturação para objetos e dicionários. Em outras palavras, desestruturação é uma operação que atribui a diferentes variáveis ou constantes valores de métodos e propriedades de um dicionário ou objeto. Por exemplo:
 
 ```js
 var d = { "a": 1, "b": 2, "c": 3 }
@@ -111,6 +111,8 @@ var { a, b, c } = d // Note que os nomes das variáveis à esquerda precisam cor
 escreva(a) // Imprime 1
 escreva(b) // Imprime 2
 escreva(c) // Imprime 3
+var d1 = { "a1": 1, "b1": 2, "c1": 3 }
+const { a1, b1, c1 } = d1 // Mesmo exemplo, só que com constantes.
 ```
 
 # Operadores matemáticos
