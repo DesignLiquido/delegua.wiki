@@ -82,7 +82,7 @@ var b = ++3
 
 Usado para atribuir valores a variáveis. É representado pelo símbolo `=`.
 
-O operando do valor esquerdo precisa ser uma variável. O operando do lado direito pode ser um literal, uma variável, uma chamada de função, uma operação matemática etc.
+Os operandos do lado esquerdo precisam ser variáveis. Os operandos do lado direito podem ser literais, variáveis, chamadas de função, operações matemáticas, etc.
 
 ```js
 var numero;
@@ -91,6 +91,13 @@ numero = 1;
 escreva(numero); // 1
 numero = numero + 1;
 escreva(numero); // 2
+```
+
+Para atribuir múltiplos valores na mesma linha, separe os valores por vírgula.
+
+```js
+var a, b, c = 1, 2, 3
+a, b, c = '3', 4 + 5, leia('Digite c:')
 ```
 
 # Operadores matemáticos
