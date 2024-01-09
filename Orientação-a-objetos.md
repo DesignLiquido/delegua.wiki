@@ -73,9 +73,35 @@ var teste = Teste();
 teste.testeFuncao(); // escreve "olá"
 ```
 
+## Propriedades
+
+Uma propriedade (ou estado, em Égua) é uma variável dentro de uma classe. Toda propriedade usada por uma classe _precisa_ ser declarada com algum tipo (especialmente a partir da versão 0.29.0), [podendo ser um tipo elementar de Delégua](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados) ou uma outra classe previamente declarada no seu código.
+
+```js
+classe Teste {
+  a: número
+}
+```
+
+O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
+
+```js
+classe Teste {
+  a: número
+
+  testeFuncao() {
+    isto.a = 100
+    escreva(isto.a) // escreve "100"
+  }
+}
+
+var teste = Teste();
+teste.testeFuncao();
+```
+
 ## Isto
 
-Dentro de cada instância de método, existe a palavra reservada `isto`, que representa a instância da classe, ou o objeto propriamente dito. Ela é autodeclarativa.
+Dentro de cada instância de método, existe a palavra reservada `isto`, que representa a própria instância da classe, ou o objeto propriamente dito. 
 
 ```js
 classe Teste {
@@ -87,21 +113,6 @@ classe Teste {
 var teste = Teste(); // escreve "<Teste instância>"
 ```
 
-## Propriedade
-
-Uma propriedade (ou estado, em Égua) é uma variável dentro de uma classe. O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
-
-```js
-classe Teste {
-  testeFuncao() {
-    isto.a = 100;
-    escreva(isto.a); // escreve "100"
-  }
-}
-
-var teste = Teste();
-teste.testeFuncao();
-```
 
 ## Herança
 
