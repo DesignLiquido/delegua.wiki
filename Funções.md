@@ -82,9 +82,9 @@ var multiplicacaoPorDois = funcao(a) {
 multiplicacaoPorDois(3) // retorna 6
 ```
 
-## Retorno
+## Retornos de função e `retorna`
 
-Uma função pode ou não retornar valores do dado processado.
+Uma função pode ou não retornar valores de dados processados dentro de funções.
 
 ```js
 funcao principal() {
@@ -108,7 +108,7 @@ var dado = principal() // `dado` recebe o valor `nulo` devido a nada ter sido re
 escreva(dado) // Saída nula
 ```
 
-`retorna` pode utilizar parênteses:
+`retorna` pode opcionalmente utilizar parênteses:
 
 ```js
 funcao principal() {
@@ -116,7 +116,7 @@ funcao principal() {
 }
 ```
 
-Também pode ser usada quantas vezes for necessária dentro de uma função. Por exemplo, uma implementação do cálculo da [sequência de Fibonacci](https://pt.wikipedia.org/wiki/Sequ%C3%AAncia_de_Fibonacci) pode ser implementada da seguinte forma:
+Também pode ser usada quantas vezes for necessário dentro de uma função. Por exemplo, uma implementação do cálculo da [sequência de Fibonacci](https://pt.wikipedia.org/wiki/Sequ%C3%AAncia_de_Fibonacci) pode ser implementada da seguinte forma:
 
 ```js
 funcao fibonacci(n) {
