@@ -53,6 +53,32 @@ para (; verdadeiro; ) {
 }
 ```
 
+## `para cada`
+
+`para cada` é uma variação da instrução `para` que visita cada elemento de um vetor e, para cada elemento visitado, executa o laço de repetição com este elemento definido em uma variável. Por exemplo:
+
+```js
+var a = [1, 2, 3]
+para cada elemento de a {
+    escreva(elemento) // Saída:
+                      // 1
+                      // 2
+                      // 3
+}
+```
+
+Ou então:
+
+```js
+var a = [1, 2, 3]
+para cada elemento em a {
+    escreva(elemento) // Saída:
+                      // 1
+                      // 2
+                      // 3
+}
+```
+
 # Interrupção de execução em laços de repetição
 
 ## `sustar`
