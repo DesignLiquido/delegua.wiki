@@ -205,7 +205,7 @@ var numeroFlutuante = 8.5;
 
 ### Métodos de número
 
-Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
+Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de número. 
 
 #### `arredondarParaBaixo()`
 
