@@ -63,13 +63,53 @@ escreva("123" + texto(testeNumero));
 
 # Funções para vetores
 
-## `concatenar`
+## `mapear`
 
-Concatena um vetor com outro.
+Percorre um vetor executando uma função para cada item desse mesmo vetor.
 
 ```js
 var vetor = [1, 2, 3];
 
-escreva(vetor.concatenar([4, 5, 6]));
-// [1, 2, 3, 4, 5, 6]
+var fn = funcao(valor){
+  retorna valor * 2;
+};
+
+escreva(mapear(vetor, fn));
+// [2, 4, 6]
+```
+
+## `ordenar`
+
+Delégua, assim como Égua, fornece a função `ordenar()` para realizar a ordenação dos valores em ordem crescente. Esta função só aceita vetores.
+
+```js
+// Vetor de strings
+var vetorNomes = ["Lucas", "Heictor", "Julio", "Brennus", "Arleson"];
+
+// Vetor de números
+var vetorNumeros = [1, 2, 6, 7, 3, 4];
+
+vetorNomes = ordenar(vetorNomes);
+escreva(vetorNomes);
+// Saída: Arleson, Brennus, Heictor, Julio, Lucas
+
+vetorNumeros = ordenar(vetorNumeros);
+escreva(vetorNumeros);
+// Saída: 1, 2, 3, 4, 6, 7
+```
+
+## `tamanho`
+
+Retorna o número de elementos que compõem um vetor.
+
+```js
+// Vetor de strings
+var vetorNomes = ["Lucas", "Heictor", "Julio", "Brennus", "Arleson"];
+var texto = "Egua";
+
+escreva(tamanho(vetorNomes));
+// 5
+
+escreva(tamanho(texto));
+// 4
 ```
