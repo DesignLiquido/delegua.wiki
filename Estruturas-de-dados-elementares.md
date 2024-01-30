@@ -203,6 +203,24 @@ var numeroInteiro = 3;
 var numeroFlutuante = 8.5;
 ```
 
+### Métodos de número
+
+Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
+
+#### `arredondarParaBaixo()`
+
+```js
+var valor = 5.7
+escreva(valor.arredondarParaBaixo()) // 5
+```
+
+#### `arredondarParaCima()`
+
+```js
+var valor = 2.5
+escreva(valor.arredondarParaCima()) // 3
+```
+
 ## Vetores
 
 Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
