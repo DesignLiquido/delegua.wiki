@@ -272,7 +272,6 @@ var v = [7, 5, 3]
 escreva(v.concatenar([1, 2, 4])) // [7, 5, 3, 1, 2, 4]
 ```
 
-
 #### `empilhar()`
 
 ```js
