@@ -60,6 +60,7 @@ Delégua trabalha com os seguintes tipos de dados:
 - [Nulo](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#nulo);
 - [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gicas-bin%C3%A1rias-ou-booleanas);
 - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
+- [Tupla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores)
 - [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
 Normalmente Delégua infere o tipo de uma variável ou constante, mas o tipo pode ser também explicitamente informado se assim for necessário:
@@ -419,6 +420,15 @@ dicionario['a'] = 'b'; // retorna novo dicionário {'a':'b'}
 var dicionario = {'a': 1};
 dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
 escreva(dicionario['a']); // retorna 2
+```
+
+## Tuplas
+
+A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0) foi adicionado o tipo de dado Tupla, que são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
+
+```js
+var t = [(1, 2)];
+escreva(t[0]); // 1
 ```
 
 ## Nulo
