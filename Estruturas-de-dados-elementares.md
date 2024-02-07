@@ -60,7 +60,7 @@ Delégua trabalha com os seguintes tipos de dados:
 - [Nulo](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#nulo);
 - [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gicas-bin%C3%A1rias-ou-booleanas);
 - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
-- [Tupla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores)
+- [Tupla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tuplas)
 - [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
 
 Normalmente Delégua infere o tipo de uma variável ou constante, mas o tipo pode ser também explicitamente informado se assim for necessário:
