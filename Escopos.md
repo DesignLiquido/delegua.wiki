@@ -15,6 +15,8 @@ se (a = "1") { // Este bloco de escopo pertence à instrução `se`, e é execut
 }
 ```
 
+Se a variável não for um objeto de classe, ou se não tiver um método `finalizar()` declarado, a variável é simplesmente descartada com o restante do escopo.
+
 Blocos de escopo são declarados entre chaves, `{` e `}`. 
 
 Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo-padrão, também chamado de escopo global, implicitamente declarado. É nele que ficam variáveis e funções globais.
