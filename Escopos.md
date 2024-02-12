@@ -50,3 +50,16 @@ var a = "1";
 
 escreva(a); // escreve 1
 ```
+
+# Variáveis controladas por escopos e a declaração `tendo ... como`
+
+A partir da [versão 0.33.0](https://github.com/DesignLiquido/delegua/releases/tag/0.33.0), Delégua possui a declaração `tendo ... como`, que cuida do ciclo de vida da variável até o final do seu bloco de escopo. Ao finalizá-lo, se a variável é um objeto e possui um método chamado `finalizar()`, o método é chamado para executar lógicas adicionais necessárias ao descarte da variável. Por exemplo, se a variável é uma classe que manipula arquivos, pode ser interessante descartar buffers, fechar ponteiros de fluxo e descartar porções de memória que não serão mais utilizadas.
+
+O exemplo a seguir ocorre ao utilizarmos funções da biblioteca [`delegua-arquivos`](https://github.com/DesignLiquido/delegua-arquivos):
+
+```js
+const arquivos = importar('arquivos')
+tendo arquivos.abrir('meu-arquivo.txt') como a {
+    a.escrever('123')
+} // Ao executar o fechamento de escopo, o arquivo é fechado para escrita e a variável `a` descartada.
+```
