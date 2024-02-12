@@ -10,7 +10,7 @@ Blocos de escopo normalmente são usados para definir funções, métodos e clas
 
 escreva(a); // sinaliza erro, porque `a` foi declarada dentro de um bloco de escopo que já finalizou sua execução.
 
-se (a = "1") { // Este bloco de escopo pertence à instrução `se`, e é executado quando a é igual ao literal "1", um texto.
+se a = "1" { // Este bloco de escopo pertence à instrução `se`, e é executado quando a é igual ao literal "1", um texto.
   escreva("A variável `a` tem o valor '1'.")
 }
 ```
@@ -65,3 +65,5 @@ tendo arquivos.abrir('meu-arquivo.txt') como a {
     a.escrever('123')
 } // Ao executar o fechamento de escopo, o arquivo é fechado para escrita e a variável `a` descartada.
 ```
+
+Se a variável não é um objeto de classe, ou se não possui um método `finalizar()` implementado, a variável é simplesmente descartada juntamente com o escopo.
