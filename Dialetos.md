@@ -122,7 +122,7 @@ Delégua implementa Mapler integralmente.
 
 # Potigol
 
-Potigol é uma linguagem de programação funcional criada pelo professor [Leonardo Lucena](https://www.linkedin.com/in/leonardo-lucena), do [Instituto Federal do Rio Grande do Norte](https://portal.ifrn.edu.br/). Possui [um editor de código próprio](https://github.com/potigol/EditorPotigol), mas a linguagem pode ser executada sem o uso de um editor, por linha de comando. 
+Potigol é uma linguagem de programação funcional criada pelo professor [Leonardo Lucena](https://www.linkedin.com/in/leonardo-lucena), do [Instituto Federal do Rio Grande do Norte](https://portal.ifrn.edu.br/). Possui [um editor de código próprio](https://github.com/potigol/EditorPotigol), mas a linguagem pode ser executada sem o uso de um editor, por linha de comando. A estrutura da linguagem é parecida com a linguagem Scala.
 
 Delégua implementa parcialmente o dialeto Potigol, e tal esforço ainda está em andamento.
 
