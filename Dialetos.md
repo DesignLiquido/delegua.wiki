@@ -38,32 +38,6 @@ delegua ./meu-arquivo.pitugues
 
 Delégua foi estruturada para ter seus componentes trabalhando de maneira independente. Isso possibilita aos desenvolvedores não apenas desenvolver seus próprios dialetos, como também reutilizar estruturas que não requerem uma implementação própria para o dialeto. Por exemplo, o dialeto Pituguês utiliza o mesmo interpretador do dialeto-padrão de Delégua. 
 
-# Égua (ou Égua Clássico)
-
-Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.dev/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
-
-Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
-
-* Em Égua, ponto e vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto e vírgula é opcional;
-* Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
-* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e Pituguês;
-* Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
-* Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
-* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e Pituguês, `escreva()` aceita N argumentos;
-* Égua não possui o comando `leia()`, implementado em Delégua, Pituguês e dialetos de Portugol;
-* Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
-* Égua não aceita interpolação de variáveis em `escreva()`;
-* Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
-* Delégua e Pituguês depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente.
-
-Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
-
-* Égua não possui um importador. Com isso, o procedimento de importação de outros arquivos-fonte pós arquivo principal fica a cargo do interpretador de Égua + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória etc.). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento repete-se para cada arquivo importado;
-* Em Delégua e Pituguês, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
-* Em Égua, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor e chama-a antes de iniciar o processo de interpretação.
-* A implementação do dialeto Égua Clássico em Delégua usa o Resolvedor dentro do interpretador, e não como etapa em separado;
-* Em Delégua, Pituguês e dialetos de Portugol não existe um Resolvedor (removido na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em O(n) no pior caso. Como a pesquisa de variável, mesmo com uma implementação de Resolver, é O(n) também no pior caso, entendemos que o Resolvedor pode ser completamente descartado. 
-
 # Pituguês
 
 Originalmente um dialeto de Égua chamado EguaP, [mas aparentemente abandonado pelo projeto original](https://github.com/eguatech/docs/commit/c1b6c17bc9b5d2df955e9586fc608ee0ae2f6dd7) e reimplementado em Delégua, Pituguês é um dialeto que tenta juntar qualidades das linguagens Delégua e [Python](https://www.python.org). 
@@ -151,3 +125,29 @@ Delégua implementa Mapler integralmente.
 Potigol é uma linguagem de programação funcional criada pelo professor [Leonardo Lucena](https://www.linkedin.com/in/leonardo-lucena), do [Instituto Federal do Rio Grande do Norte](https://portal.ifrn.edu.br/). Possui [um editor de código próprio](https://github.com/potigol/EditorPotigol), mas a linguagem pode ser executada sem o uso de um editor, por linha de comando. 
 
 Delégua implementa parcialmente o dialeto Potigol, e tal esforço ainda está em andamento.
+
+# Égua (ou Égua Clássico)
+
+Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.dev/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
+
+Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e Delégua:
+
+* Em Égua, ponto e vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto e vírgula é opcional;
+* Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
+* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e Pituguês;
+* Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
+* Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
+* Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e Pituguês, `escreva()` aceita N argumentos;
+* Égua não possui o comando `leia()`, implementado em Delégua, Pituguês e dialetos de Portugol;
+* Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
+* Égua não aceita interpolação de variáveis em `escreva()`;
+* Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
+* Delégua e Pituguês depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente.
+
+Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
+
+* Égua não possui um importador. Com isso, o procedimento de importação de outros arquivos-fonte pós arquivo principal fica a cargo do interpretador de Égua + uma instância em separado da linguagem, o que consome mais recursos de máquina (ciclos de processamento, memória etc.). O resultado da execução do procedimento de importação pelo interpretador, quando feito com sucesso, tem como sequência o interpretador chamador importando todas as declarações dessa instância em separado. O procedimento repete-se para cada arquivo importado;
+* Em Delégua e Pituguês, como todo arquivo aberto na execução da linguagem passa pelo importador, o interpretador não precisa instanciar o núcleo da linguagem inteira para cada arquivo importado: apenas um interpretador é utilizado para toda a execução;
+* Em Égua, o resolvedor faz parte da instância da linguagem, e não do interpretador. O interpretador conhece a instância do resolvedor e chama-a antes de iniciar o processo de interpretação.
+* A implementação do dialeto Égua Clássico em Delégua usa o Resolvedor dentro do interpretador, e não como etapa em separado;
+* Em Delégua, Pituguês e dialetos de Portugol não existe um Resolvedor (removido na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em O(n) no pior caso. Como a pesquisa de variável, mesmo com uma implementação de Resolver, é O(n) também no pior caso, entendemos que o Resolvedor pode ser completamente descartado. 
