@@ -50,7 +50,7 @@ Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e 
 * Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
 * Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
 * Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e Pituguês, `escreva()` aceita N argumentos;
-* Égua não possui o comando `leia()`, implementado em Delégua, Pituguêse dialetos de Portugol;
+* Égua não possui o comando `leia()`, implementado em Delégua, Pituguês e dialetos de Portugol;
 * Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`.
 * Égua não aceita interpolação de variáveis em `escreva()`;
 * Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
@@ -145,3 +145,9 @@ Delégua implementa parcialmente o dialeto Portugol Studio, e tal esforço ainda
 Mapler é um dialeto de Portugol implementado por alunos da [Universidade Federal do Maranhão](https://portugol.sourceforge.io/sobre.html), no Brasil. Possui editor desktop próprio e capacidades de tradução para outras linguagens de mercado, como Pascal, C, C++, Python e Java. 
 
 Delégua implementa Mapler integralmente. 
+
+# Potigol
+
+Potigol é uma linguagem de programação funcional criada pelo professor [Leonardo Lucena](https://www.linkedin.com/in/leonardo-lucena), do [Instituto Federal do Rio Grande do Norte](https://portal.ifrn.edu.br/). Possui [um editor de código próprio](https://github.com/potigol/EditorPotigol), mas a linguagem pode ser executada sem o uso de um editor, por linha de comando. 
+
+Delégua implementa parcialmente o dialeto Potigol, e tal esforço ainda está em andamento.
