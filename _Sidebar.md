@@ -12,3 +12,4 @@
 - [Decoradores](https://github.com/DesignLiquido/delegua/wiki/Decoradores)
 - [Tradução para outras linguagens](https://github.com/DesignLiquido/delegua/wiki/Tradu%C3%A7%C3%A3o-para-outras-linguagens)
 - [Dialetos suportados em Delégua](https://github.com/DesignLiquido/delegua/wiki/Dialetos)
+- [Implementando Delégua na sua aplicação](https://github.com/DesignLiquido/delegua/wiki/Implementando-Del%C3%A9gua-na-sua-aplica%C3%A7%C3%A3o)
