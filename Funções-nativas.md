@@ -113,3 +113,11 @@ escreva(tamanho(vetorNomes));
 escreva(tamanho(texto));
 // 4
 ```
+
+## `tupla`
+
+Transforma um vetor em uma tupla. Vetor deve ter entre 2 e 10 elementos.
+
+```js
+escreva(tupla([1, 2, 3, 4])) // Saída: {"primeiro":1,"segundo":2,"terceiro":3,"quarto":4}
+```
