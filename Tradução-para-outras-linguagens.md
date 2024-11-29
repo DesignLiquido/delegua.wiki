@@ -1,34 +1,18 @@
 Delégua suporta a tradução de código em Delégua para outras linguagens, e de outras linguagens para Delégua (tradução reversa).
 
-```sh
-delegua --traduzir {linguagem-origem}-para-{linguagem-destino} meu-arquivo.{extensão}
-```
+As traduções oficialmente suportadas para tradução são:
 
-Exemplos:
+- Delégua para JavaScript;
+- Delégua para Python;
+- Delégua para AssemblyScript.
 
-```sh
-delegua --traduzir delegua-para-javascript meu-arquivo.delegua
-```
-ou
+Linguagens com mecanismo de tradução reversa são:
 
-```sh
-delegua --traduzir javascript-para-delegua meu-arquivo.js
-```
+- JavaScript para Delégua;
+- Python para Delégua.
 
-De uma forma resumida, podemos alterar o `--traduzir` para `-t`, assim como para gerar um arquivo de saída basta passar o parâmetro `--saida` ou `-s`:
+Há três formas de executar traduções de código:
 
-```sh
-delegua --traduzir delegua-para-javascript --saida meu-arquivo.delegua
-```
-
-Traduções suportadas até o momento:
- 
-- Delégua para JavaScript (`delegua-para-javascript` ou `delegua-para-js`)
-- Delégua para Python (`delegua-para-python` ou `delegua-para-py`)
-- Delégua para VisuAlg (`delegua-para-visualg` ou `delegua-para-alg`)
-
-Traduções reversas suportadas até o momento:
-
-- JavaScript para Delégua (`javascript-para-delegua` ou `js-para-delegua`)
-- Python para Delégua (`python-para-delegua`)
-- VisuAlg para Delégua (`visualg-para-delegua`)
+- [Por nossa demonstração Web](https://designliquido.github.io/delegua-web/), clicando no botão de tradução (topo superior direito da tela);
+- [Por nossa extensão para Visual Studio Code](https://github.com/DesignLiquido/vscode), pressionando Ctrl/Cmd + Shift + P e digitando a palavra "traduzir";
+- [Por linha de comando](https://github.com/DesignLiquido/delegua-completo/blob/principal/README.md#tradu%C3%A7%C3%A3o-para-outras-linguagens), usando nossa solução completa.
