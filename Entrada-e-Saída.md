@@ -20,7 +20,18 @@ escreva(a, 1, 2, 3) // Escreverá 'Texto' 1 2 3
 
 Em Égua Clássico, `escreva()` aceita apenas um argumento.
 
-Por padrão, `escreva()` chama `console.log()` do JavaScript, mas outro método pode ser passado na inicialização de Delégua para ser usado. Por exemplo, numa página web, você pode querer escrever diretamente no HTML usando uma função customizada do JavaScript. 
+A saída-padrão depende do ambiente em que estamos executando código:
+
+- Se for nossa [Demonstração Web](https://designliquido.github.io/delegua-web), a saída-padrão é o painel à direita ou abaixo do painel de código. Nos exemplos abaixo, onde fica a mensagem "Olá Mundo":
+
+![image](https://github.com/user-attachments/assets/ed26b00e-c353-4da5-b858-6b7223200ec4)
+![image](https://github.com/user-attachments/assets/b22087e5-6e3a-46dc-84a1-63802fcd4ab6)
+
+- Se for dentro do Visual Studio Code, por meio [da nossa extensão para VSCode](https://github.com/DesignLiquido/vscode), a saída-padrão fica no painel "Entrada e Saída":
+
+![image](https://github.com/user-attachments/assets/28787e16-6322-4a99-b11e-b5d12ab9248d)
+
+- Se for por linha de comando, a saída-padrão é a própria janela de linha de comando.
 
 ## Interpolação de variáveis em `escreva()`
 
@@ -30,8 +41,6 @@ Em Delégua, `escreva()` suporta interpolação de variáveis. Por exemplo:
 var comidaFavorita = 'strogonoff'
 escreva("Minha comida favorita é ${comidaFavorita}")
 ```
-
-Este recurso não é suportado em Égua Clássico.
 
 # `leia()`
 
@@ -44,8 +53,10 @@ escreva('Resultado: ' + teste)
 
 O retorno de `leia()` é um literal do tipo texto. Se precisar converter em outro tipo, [use uma das funções nativas da nossa biblioteca padrão](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 
 
-Se executando dentro do [Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode), a interface exibe um prompt que recebe dados. 
+Se executando dentro do [Visual Studio Code](https://github.com/DesignLiquido/vscode), a leitura é feita digitando dados no painel de "Entrada e Saída", pressionando Enter para finalizar a entrada.
 
-Se executando num ambiente Node.js, Delégua usa o próprio console para obter dados do usuário. Em ambientes Web, a entrada precisa ser customizada. Na [Demonstração Web de Delégua](https://designliquido.github.io/delegua-web), por exemplo, a entrada do usuário é colhida através da chamada de `window.prompt`. [Essa implementação pode ser melhor entendida aqui](https://github.com/DesignLiquido/delegua-web/blob/principal/index.ts#L47). 
+![image](https://github.com/user-attachments/assets/587ae762-483c-4bb3-918b-ce79ccb91f2d)
 
-Este recurso não é suportado em Égua Clássico.
+Se executando num ambiente por linha de comando (Node.js), Delégua usa o próprio _console_ para obter dados do usuário. 
+
+![image](https://github.com/user-attachments/assets/8364da35-3ee8-4e60-a085-94e6e3c507cd)
