@@ -52,7 +52,7 @@ A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://
 
 Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
 
-Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-node#readme). 
+Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-completo/blob/principal/README.md#usando-como-lair-leia-avalie-imprima-repita-em-console). 
 
 ## "Olá Mundo" em Delégua
 
