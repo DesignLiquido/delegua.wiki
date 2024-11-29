@@ -70,7 +70,7 @@ No Visual Studio Code, a saída padrão é uma aba do painel inferior chamada "E
 
 ![image](https://github.com/user-attachments/assets/28787e16-6322-4a99-b11e-b5d12ab9248d)
 
-Em um terminal ou _prompt_, a saída padrão é o próprio terminal.
+Em um terminal ou _prompt_, a saída padrão é o próprio terminal. Para executar código desta forma, você precisará da [solução completa Delégua](https://github.com/DesignLiquido/delegua-completo). 
 
 ![image](https://user-images.githubusercontent.com/53848829/236052618-61daa73e-09c3-409f-bc42-8b02871f5e9d.png)
 
