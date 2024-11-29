@@ -77,15 +77,3 @@ Em um terminal ou _prompt_, a saída padrão é o próprio terminal. Para execut
 ## Próximos Passos
 
 A seguir, temos uma sugestão de quais tópicos seguir para um aprendizado sequencial da linguagem:
-
-- [Estruturas de dados elementares](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares);
-- [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda);
-- [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores);
-- [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais);
-- [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o);
-- [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es);
-- [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas);
-- [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos);
-- [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es);
-- [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis);
-- [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos).
