@@ -66,9 +66,9 @@ Isso escreve na saída padrão do ambiente o texto "Olá Mundo". Em Delégua Web
 
 ![image](https://user-images.githubusercontent.com/53848829/236051837-15ec9386-206e-4936-9377-356ef04af082.png)
 
-No Visual Studio Code, a saída padrão é uma aba do painel inferior chamada "Console de Depuração".
+No Visual Studio Code, a saída padrão é uma aba do painel inferior chamada "Entrada e Saída".
 
-![image](https://user-images.githubusercontent.com/53848829/236052291-b6844c6a-ce62-46f4-910c-a2c3c9ba7517.png)
+![image](https://github.com/user-attachments/assets/28787e16-6322-4a99-b11e-b5d12ab9248d)
 
 Em um terminal ou _prompt_, a saída padrão é o próprio terminal.
 
