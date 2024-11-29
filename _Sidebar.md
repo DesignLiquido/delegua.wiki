@@ -11,5 +11,6 @@
 - [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
 - [Decoradores](https://github.com/DesignLiquido/delegua/wiki/Decoradores)
 - [Tradução para outras linguagens](https://github.com/DesignLiquido/delegua/wiki/Tradu%C3%A7%C3%A3o-para-outras-linguagens)
+- [Compilação para código de máquina](https://github.com/DesignLiquido/delegua/wiki/Compila%C3%A7%C3%A3o-para-c%C3%B3digo-de-m%C3%A1quina)
 - [Dialetos suportados em Delégua](https://github.com/DesignLiquido/delegua/wiki/Dialetos)
 - [Implementando Delégua na sua aplicação](https://github.com/DesignLiquido/delegua/wiki/Implementando-Del%C3%A9gua-na-sua-aplica%C3%A7%C3%A3o)
