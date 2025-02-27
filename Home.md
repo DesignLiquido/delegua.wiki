@@ -48,6 +48,8 @@ Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com
 
 # Primeiros passos
 
+A forma mais fácil de aprender programação usando Delégua é pelo jogo StarDust, disponível em https://www.stardust-app.com.br. 
+
 A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web). Não é preciso instalar nada. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
 
 Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
