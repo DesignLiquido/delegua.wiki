@@ -422,9 +422,16 @@ dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
 escreva(dicionario['a']); // retorna 2
 ```
 
+A partir da versão 0.39.1, apenas os seguintes tipos elementares são aceitos como chaves de dicionários:
+
+- Número
+- Texto
+- Lógico
+- Tupla
+
 ## Tuplas
 
-A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0) foi adicionado o tipo de dado tupla. Tuplas são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
+A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0), foi adicionado o tipo de dado tupla. Tuplas são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
 
 ```js
 var t = [(1, 2)]
