@@ -204,6 +204,8 @@ var numeroInteiro = 3;
 var numeroFlutuante = 8.5;
 ```
 
+Normalmente, números carregam o tipo `número`, mas podem carregar também o tipo `inteiro` quando convertidos explicitamente para inteiro. O tipo `inteiro` é um subtipo de `número`.
+
 ### Métodos de número
 
 Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de número. 
