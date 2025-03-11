@@ -56,12 +56,12 @@ Literais são todas e quaisquer construções que representam valores fixos no c
 Delégua trabalha com os seguintes tipos de dados:
 
 - [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto);
-- [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#números);
+- [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#número);
 - [Nulo](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#nulo);
-- [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gicas-bin%C3%A1rias-ou-booleanas);
-- [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores);
-- [Tupla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tuplas)
-- [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionários).
+- [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gico);
+- [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetor);
+- [Tupla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tupla)
+- [Dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionário).
 
 Normalmente Delégua infere o tipo de uma variável ou constante, mas o tipo pode ser também explicitamente informado se assim for necessário:
 
@@ -194,7 +194,7 @@ var t = "Um dois três quatro"
 t.tamanho() // 19
 ```
 
-## Números
+## Número
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
 
@@ -224,7 +224,16 @@ var valor = 2.5
 escreva(valor.arredondarParaCima()) // 3
 ```
 
-## Vetores
+## Lógico
+
+Tipo de variável que pode conter apenas dois valores: `verdadeiro` ou `falso`.
+
+```js
+var variavel1 = verdadeiro;
+var variavel0 = falso;
+```
+
+## Vetor
 
 Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
 
@@ -407,7 +416,7 @@ var vetor = [0, 1, 2, 3, 4]
 escreva(vetor.tamanho()) // 5
 ```
 
-## Dicionários
+## Dicionário
 
 Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
 
@@ -431,9 +440,25 @@ A partir da versão 0.39.1, apenas os seguintes tipos elementares são aceitos c
 - Lógico
 - Tupla
 
-## Tuplas
+### Métodos de dicionário
 
-A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0), foi adicionado o tipo de dado tupla. Tuplas são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
+#### `chaves()`
+
+```js
+var dici = { 'a': 1, 'b': 2}
+escreva(dici.chaves()) // ['a', 'b']
+```
+
+#### `valores()`
+
+```js
+var dici = { 'a': 1, 'b': 2}
+escreva(dici.valores()) // [1, 2]
+```
+
+## Tupla
+
+A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0), Delégua passou a contar com o tipo de dado tupla. Tuplas são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
 
 ```js
 var t = [(1, 2)]
@@ -450,15 +475,6 @@ var variavel;
 escreva(variavel); // retorna `nulo`, pois `variavel` não possui valor
 
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
-```
-
-## Lógicas, Binárias ou Booleanas
-
-Tipo de variável que pode conter apenas dois valores: `verdadeiro` ou `falso`.
-
-```js
-var variavel1 = verdadeiro;
-var variavel0 = falso;
 ```
 
 ## Comparação de igualdade
