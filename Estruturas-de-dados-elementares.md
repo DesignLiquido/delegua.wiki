@@ -166,6 +166,17 @@ var t = "tudo em minúsculo"
 escreva(t.maiusculo()) // Imprimirá "TUDO EM MINÚSCULO"
 ```
 
+#### `mapear()`
+
+O primeiro argumento deve ser uma função, que será executada para cada elemento do vetor.
+
+```js
+var funcaoParaMapear = função(a) {
+  retorna a * 2;
+};
+escreva([5, 3].mapear(funcaoParaMapear)); // [10, 6]
+```
+
 #### `minusculo()`
 
 ```js
