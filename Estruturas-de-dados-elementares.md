@@ -348,6 +348,15 @@ var v = [1, 2, 3]
 escreva(v.inverter()) // [3, 2, 1]
 ```
 
+#### `juntar()`
+
+O argumento do método é o separador de elementos.
+
+```js
+var v = [1, 2, 3]
+escreva(v.juntar(':')) // "1:2:3", um texto.
+```
+
 #### `ordenar()`
 
 A ordenação padrão é ascendente, ou seja, para o caso de números, a ordem fica do menor para o maior.
