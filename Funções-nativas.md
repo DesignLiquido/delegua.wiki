@@ -1,10 +1,12 @@
+As funções a seguir existem nos dialetos Delégua e Pituguês, e são utilizadas com a mesma sintaxe.
+
 # Aleatoriedade
 
 Delégua possui duas funções para geração de variáveis aleatórias.
 
 ## `aleatorio`
 
-Retorna um número real aleatório entre 0 e 1.
+Retorna um número aleatório entre 0 e 1.
 
 ```js
 var numeroAleatorio = aleatorio();
@@ -16,7 +18,7 @@ escreva(numeroAleatorio);
 ## `aleatorioEntre`
 
 Retorna um número inteiro aleatório entre os valores passados para a função. O primeiro parâmetro é o número `mínimo` e o segundo é o `máximo`.
-O valor gerado aleatoriamente nunca será igual ao número máximo passado para a função: sempre será um a menos que o máximo.
+O valor gerado aleatoriamente nunca será igual ao número máximo passado para a função: sempre será uma unidade a menos que o máximo.
 
 ```js
 var numeroAleatorio = aleatorioEntre(1, 9);
@@ -27,7 +29,7 @@ escreva(numeroAleatorio); // Retornará um valor entre 1 e 8.
 
 ## `inteiro`
 
-Converte um número flutuante ou texto, que não apresente letras, em um número inteiro.
+Converte um número com parte decimal, ou texto que não apresente letras, em um número inteiro.
 
 ```js
 // Variável para teste
@@ -112,6 +114,19 @@ escreva(tamanho(vetorNomes));
 
 escreva(tamanho(texto));
 // 4
+```
+
+## `todosEmCondicao`
+
+Retorna verdadeiro se todos os elementos do primeiro parâmetro, um vetor, retornam verdadeiro ao serem aplicados como argumentos da função passada como segundo parâmetro. Retorna falso em caso contrário.
+
+```js
+var meuVetor = [1, 2, 3, 4, 5, 6]
+var f1 = funcao(x) { retorna(x < 10) }
+escreva(todosEmCondicao(meuVetor, f1)) // verdadeiro
+
+var f2 = funcao(x) { retorna(x % 2 == 0) }
+escreva(todosEmCondicao(meuVetor, f2)) // falso, pois `f2` retorna `falso` para 1, 3, e 5
 ```
 
 ## `tupla`
