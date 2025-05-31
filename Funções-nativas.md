@@ -63,7 +63,7 @@ escreva(0.01 + real(testeTexto)) // 504.7
 
 ## `texto`
 
-Transforma números flutuantes ou inteiros em texto.
+Transforma valores quaisquer, seja qual for o tipo deles, em texto.
 
 ```js
 // Variável para teste
