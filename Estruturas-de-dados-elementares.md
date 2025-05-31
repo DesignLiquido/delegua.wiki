@@ -71,6 +71,8 @@ var t: texto = "Variável com tipo"
 
 O suporte a tipos explícitos foi implementado na versão 0.22.0.
 
+Para converter variáveis ou constantes em outros tipos de dados, [veja aqui as funções disponíveis](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 
+
 ## Texto
 
 Variáveis do tipo texto são expressas com `" "` ou `' '`.
