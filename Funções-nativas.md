@@ -39,16 +39,26 @@ escreva(111 + inteiro(testeTexto));
 // 222
 ```
 
-## `real`
+## `numero`, ou `número`
 
-Converte um número inteiro ou texto, que não apresente letras, em um número flutuante.
+Converte um número inteiro, ou texto que não apresente letras, em um número, seja ele com parte decimal ou não.
 
 ```js
 // Variável para teste
-var testeTexto = "504.69";
+var testeTexto = "504.69"
 
-escreva(0.01 + real(testeTexto));
-// 504.7
+escreva(numero(testeTexto)); // 504.69
+```
+
+## `real`
+
+Converte um número inteiro ou texto, que não apresente letras, em um número de ponto flutuante (ou seja, com parte decimal).
+
+```js
+// Variável para teste
+var testeTexto = "504.69"
+
+escreva(0.01 + real(testeTexto)) // 504.7
 ```
 
 ## `texto`
