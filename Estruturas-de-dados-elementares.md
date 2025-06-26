@@ -440,19 +440,21 @@ escreva(vetor.tamanho()) // 5
 
 ## Dicionário
 
-Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor.
+Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor. Chaves podem ser acessadas ou por literais de texto entre colchetes (`dicionario['chave']`) ou por ponto seguido pelo nome da chave (`dicionario.chave`).
 
 ```js
 var dicionario = {}; // declarando dicionário vazio
 dicionario = {'a':'b'}; // atribuindo um dicionário à variável
-escreva(dicionario['a']); // retorna 'b'
+escreva(dicionario['a']); // 'b'
+escreva(dicionario.a); // também escreve 'b'
 
 var dicionario = {};
 dicionario['a'] = 'b'; // retorna novo dicionário {'a':'b'}
 
 var dicionario = {'a': 1};
 dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
-escreva(dicionario['a']); // retorna 2
+escreva(dicionario['a']); // 2
+escreva(dicionario.a); // também escreve 2
 ```
 
 A partir da versão 0.39.1, apenas os seguintes tipos elementares são aceitos como chaves de dicionários:
