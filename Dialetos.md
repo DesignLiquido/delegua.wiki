@@ -50,6 +50,8 @@ Originalmente um dialeto de Égua chamado EguaP, [mas aparentemente abandonado p
 
 Python, assim como Delégua, é uma linguagem de tipagem dinâmica (_[Duck Typing](https://en.wikipedia.org/wiki/Duck_typing)_), orientada a objetos e de propósito geral. Uma das características é o que chamamos de indentação significativa: a indentação não só deixa o código mais elegante e estruturado, como também é algo que a linguagem força por design para funcionar corretamente. O resultado é uma melhor legibilidade e organização do código. 
 
+[Pituguês é fartamente documentada em outro repositório](https://github.com/DesignLiquido/pitugues-docs/wiki).
+
 As diferenças fundamentais entre Delégua e Pituguês são:
 
 * Abertura de escopo: em Delégua, são utilizadas chaves para abertura e fechamento de escopo. Em Pituguês, a abertura de escopo é feita pelo sinal de dois-pontos e não há um símbolo de fechamento de escopo: ele é finalizado quando a indentação muda. Por exemplo:
