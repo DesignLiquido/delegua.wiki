@@ -1,4 +1,4 @@
-Delégua possui um dialeto próprio e implementa outros dialetos de linguagens também baseadas em português, como Égua, Pituguês, VisuAlg, Portugol Studio, Mapler e Potigol.
+Delégua possui um dialeto próprio e implementa outros dialetos de linguagens também baseadas em português, como Égua, Pituguês, VisuAlg, Portugol Studio, Mapler, Potigol e Tenda.
 
 # Dialetos por linha de comando
 
@@ -36,7 +36,7 @@ A extensão do arquivo também define automaticamente o dialeto:
 delegua ./meu-arquivo.pitugues
 ```
 
-# Dialetos no Visual Studio Code
+# Dialetos no [Visual Studio Code](https://github.com/DesignLiquido/vscode)
 
 Para utilizar qualquer um dos dialetos implementados em cima de Delégua, basta salvar um arquivo com a extensão do dialeto correspondente. A extensão saberá qual dialeto executar.
 
@@ -134,6 +134,12 @@ Potigol é uma linguagem de programação funcional criada pelo professor [Leona
 
 Delégua implementa parcialmente o dialeto Potigol, e tal esforço ainda está em andamento.
 
+## Tenda
+
+Tenda é uma linguagem de programação em português criada pelo [Gabriel Bruno](https://gabrielbruno.com.br/), cujo núcleo é baseado em Rust. Possui sintaxe inspirada no Portugol, mas adiciona alguns recursos e operadores que se aproximam da linguagem natural. Possui [um editor de código próprio](https://tenda.dev/playground) e [uma extensão para Visual Studio Code](https://github.com/pduarte-dev/suporte-linguagem-tenda). 
+
+Delégua implementa neste núcleo funcionalidades e bibliotecas globais que não requerem acesso a arquivos ou funções do sistema operacional. As demais funcionalidades estão implementadas em [`delegua-node`](https://github.com/DesignLiquido/delegua-node). 
+
 ## Égua (ou Égua Clássico)
 
 Esse dialeto segue a implementação da linguagem original da qual foi derivada, Égua, quanto ao comportamento de interpretação e, parcialmente, de lexação e análise sintática. Sua documentação [pode ser lida aqui](https://egua.dev/docs/) e [sua implementação, aqui](https://github.com/eguatech/egua). 
@@ -159,3 +165,4 @@ Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialeto
 * Em Delégua e Pituguês, a importação é feita em tempo de avaliação sintática: erros são notados antes mesmo de o código executar.
 * Em Égua, existe uma fase adicional de avaliação do código chamada _resolução_, feita por um resolvedor (_resolver_). Sua função é dar dicas de escopos ao interpretador sobre onde determinadas variáveis podem ser encontradas;
 * Em Delégua, Pituguês e dialetos de Portugol, não existe um Resolvedor (removido do núcleo de Delégua na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em `O(n)` no pior caso. Como a pesquisa de variável, mesmo com uma implementação de um resolvedor, é `O(n)` também no pior caso, entendemos que o resolvedor pode ser completamente descartado sem grandes prejuízos de desempenho na execução de código Delégua ou de dialetos derivados.
+
