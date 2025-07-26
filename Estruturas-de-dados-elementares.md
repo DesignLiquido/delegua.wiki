@@ -479,8 +479,8 @@ escreva(dici.chaves()) // ['a', 'b']
 var dici = {'a': 1, 'b': 2}
 escreva(dici.contém('a')) // verdadeiro
 escreva(dici.contem('a')) // verdadeiro
-escreva(dici.contém('b')) // falso
-escreva(dici.contem('b')) // falso
+escreva(dici.contém('f')) // falso
+escreva(dici.contem('f')) // falso
 ```
 
 #### `remover()`
