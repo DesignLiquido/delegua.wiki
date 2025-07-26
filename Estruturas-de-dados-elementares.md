@@ -469,8 +469,26 @@ A partir da versão 0.39.1, apenas os seguintes tipos elementares são aceitos c
 #### `chaves()`
 
 ```js
-var dici = { 'a': 1, 'b': 2}
+var dici = {'a': 1, 'b': 2}
 escreva(dici.chaves()) // ['a', 'b']
+```
+
+#### `contém()` ou `contem()`
+
+```js
+var dici = {'a': 1, 'b': 2}
+escreva(dici.contém('a')) // verdadeiro
+escreva(dici.contem('a')) // verdadeiro
+escreva(dici.contém('b')) // falso
+escreva(dici.contem('b')) // falso
+```
+
+#### `remover()`
+
+```js
+var dici = {'a': 1, 'b': 2}
+dici.remover('a')
+escreva(dici) // {'b': 2}
 ```
 
 #### `valores()`
