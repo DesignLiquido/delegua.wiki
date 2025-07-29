@@ -53,6 +53,28 @@ var a = "1";
 escreva(a); // escreve 1
 ```
 
+# Referências e estrutura montão
+
+Determinados tipos são armazenados no escopo com seus respectivos valores. Já tipos mais complexos, como dicionários, não são armazenados no escopo, mas sim em uma estrutura controlada pelo interpretador chamada montão.
+
+Diferentemente da pilha de escopos, em que todas as estruturas de dados estão ordenadas e seguem a cadência da execução do programa, o montão contém uma série de objetos e seus endereços. A pilha de escopos guarda, para determinadas variáveis e constantes, apenas uma referência ao montão, com o respectivo endereço onde a estrutura de dados vive no montão. Quando necessário, o valor é recuperado, seja para ser lido ou modificado. O final do escopo descarta todas as estruturas de dados no montão com endereços registrados. 
+
+Para ilustrar a necessidade de tal estrutura, suponha o seguinte código:
+
+```js
+var meuDicionario = {
+    "um": "dois",
+    "tres": {
+        "quatro": 5
+    }
+}
+var meuSegundoDicionario = meuDicionario['tres']
+meuSegundoDicionario['quatro'] = 7
+escreva(meuDicionario['tres'])
+```
+
+Antes da versão 0.47.0, a primeira versão de Delégua que implementa o montão, a última linha imprimiria `{'quatro': 5}` na saída padrão. Isto porque toda passagem de dados para variáveis era por valor. Já a partir da versão 0.47.0 de Delégua, o valor impresso para `escreva(meuDicionario['tres'])` será `{'quatro': 7}`, assim como `escreva(meuSegundoDicionario)`. 
+
 # Variáveis controladas por escopos e a declaração `tendo ... como`
 
 A partir da [versão 0.33.0](https://github.com/DesignLiquido/delegua/releases/tag/0.33.0), Delégua possui a declaração `tendo ... como`, que cuida do ciclo de vida da variável até o final do seu bloco de escopo. Ao finalizá-lo, se a variável é um objeto e possui um método chamado `finalizar()`, o método é chamado para executar lógicas adicionais necessárias ao descarte da variável. Por exemplo, se a variável é uma classe que manipula arquivos, pode ser interessante descartar buffers, fechar ponteiros de fluxo e descartar porções de memória que não serão mais utilizadas.
