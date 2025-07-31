@@ -79,6 +79,30 @@ para cada elemento em a {
 }
 ```
 
+Listas e dicionários são iteráveis em Delégua. Para dicionários, a variável de iteração recebe uma dupla cujo primeiro elemento é uma chave e o segundo elemento é o valor.
+
+```js
+para cada elemento em {"a": 1, "b": 2, "c": 3} {
+    escreva('${elemento.primeiro}: ${elemento.segundo}')
+}
+// Resultado:
+// a: 1
+// b: 2
+// c: 3
+```
+
+Adicionalmente, `para cada` pode desestruturar chave e valor da iteração com dicionário da seguinte forma:
+
+```js
+para cada {chave, valor} em {"a": 1, "b": 2, "c": 3} {
+    escreva('${chave}: ${valor}')
+}
+// Resultado:
+// a: 1
+// b: 2
+// c: 3
+```
+
 # Interrupção de execução em laços de repetição
 
 ## `sustar`
