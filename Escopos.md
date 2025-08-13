@@ -1,6 +1,6 @@
-Escopos são momentos na execução de um programa em que certos elementos existem ou não, tais como variáveis, funções, objetos, etc., e são definidos por blocos de escopo.
+Escopos são momentos na execução de um programa em que uma porção do código é isolada do restante do programa, e certos elementos existem ou não, tais como variáveis, funções, objetos, etc. Escopos são definidos por blocos de escopo. Um bloco de escopo começa com uma chave esquerda (`{`) e termina com uma chave direita (`}`).
 
-Blocos de escopo normalmente são usados para definir funções, métodos e classes, mas Delégua suporta blocos de escopo órfãos, como no exemplo abaixo:
+Blocos de escopo normalmente são usados para definir o funcionamento de funções, métodos e classes, mas Delégua suporta blocos de escopo órfãos, como no exemplo abaixo:
 
 ```js
 { // Isso é um bloco de escopo órfão, ou seja, não pertence a qualquer estrutura da linguagem, 
@@ -17,11 +17,9 @@ se a = "1" { // Este bloco de escopo pertence à instrução `se`, e é executad
 
 Se a variável não for um objeto de classe, ou se não tiver um método `finalizar()` declarado, a variável é simplesmente descartada com o restante do escopo.
 
-Blocos de escopo são declarados entre chaves, `{` e `}`. 
+Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo-padrão, também chamado de escopo global, implicitamente declarado (ou seja, ele existe sem precisar de qualquer declaração). É nele que ficam variáveis e funções globais.
 
-Toda execução de Delégua, seja pelo modo LAIR, seja pela execução de um programa, possui um escopo-padrão, também chamado de escopo global, implicitamente declarado. É nele que ficam variáveis e funções globais.
-
-Variáveis declaradas no escopo global podem ser acessadas por um escopo mais interno, mas o contrário não é possível (como no exemplo anterior do escopo órfão). O exemplo a seguir demonstra como é possível acessar uma variável definida no escopo global por um bloco de escopo órfão.
+Variáveis declaradas no escopo global podem ser acessadas por um escopo mais interno, mas o contrário não é possível, como no exemplo anterior do escopo órfão. O exemplo a seguir demonstra como é possível acessar uma variável definida no escopo global por um bloco de escopo órfão.
 
 ```js
 var a = "1";
@@ -53,11 +51,18 @@ var a = "1";
 escreva(a); // escreve 1
 ```
 
+A funcionalidade de escopos é implementada por uma pilha, comumente chamada de *pilha de escopos*. Cada elemento da pilha de escopos armazena:
+
+- As declarações daquele escopo;
+- As variáveis e constantes declaradas naquele escopo;
+- A declaração atual sendo executada;
+- As referências a estruturas de dados mais complexas, que existem no montão (ver mais abaixo).
+
 # Referências e estrutura montão
 
-Determinados tipos são armazenados no escopo com seus respectivos valores. Já tipos mais complexos, como dicionários, não são armazenados no escopo, mas sim em uma estrutura controlada pelo interpretador chamada montão.
+Determinados tipos são armazenados no escopo com seus respectivos valores, como números, textos e valores lógicos. Já tipos mais complexos, como dicionários, não são armazenados no escopo, mas sim em uma estrutura controlada pelo interpretador chamada montão.
 
-Diferentemente da pilha de escopos, em que todas as estruturas de dados estão ordenadas e seguem a cadência da execução do programa, o montão contém uma série de objetos e seus endereços. A pilha de escopos guarda, para determinadas variáveis e constantes, apenas uma referência ao montão, com o respectivo endereço onde a estrutura de dados vive no montão. Quando necessário, o valor é recuperado, seja para ser lido ou modificado. O final do escopo descarta todas as estruturas de dados no montão com endereços registrados. 
+Diferentemente da pilha de escopos, em que todas as estruturas de dados estão ordenadas e seguem a cadência da execução do programa, o montão contém uma série de objetos e seus endereços. A pilha de escopos guarda, para determinadas variáveis e constantes, apenas uma referência ao montão, com o respectivo endereço onde a estrutura de dados vive no montão. Quando necessário, o valor é recuperado, seja para ser lido ou modificado. Quando um elemento da pilha de escopos é descartado, também são descartadas todas as estruturas de dados no montão com endereços registrados no elemento de escopo descartado da pilha. 
 
 Para ilustrar a necessidade de tal estrutura, suponha o seguinte código:
 
