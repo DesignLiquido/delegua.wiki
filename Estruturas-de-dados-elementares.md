@@ -217,7 +217,7 @@ var numeroInteiro = 3;
 var numeroFlutuante = 8.5;
 ```
 
-Normalmente, números carregam o tipo `número`, mas podem carregar também o tipo `inteiro` quando convertidos explicitamente para inteiro. O tipo `inteiro` é um subtipo de `número`.
+Normalmente, números carregam o tipo `número`, mas podem carregar também ou o tipo `inteiro`, quando convertidos explicitamente para inteiro, ou `decimal`. O tipo `inteiro` é um subtipo de `número`, e `decimal` é um sinônimo, normalmente usado em compiladores de Delégua.
 
 ### Métodos de número
 
@@ -235,6 +235,14 @@ escreva(valor.arredondarParaBaixo()) // 5
 ```js
 var valor = 2.5
 escreva(valor.arredondarParaCima()) // 3
+```
+
+#### `formatar()`
+
+```js
+var n = 1234.56
+escreva(n.formatar()) // 1.234,56
+escreva(n.formatar({ minimoCasasDecimais: 2, maximoCasasDecimais: 3 })) // 1.234,568
 ```
 
 ## Lógico
