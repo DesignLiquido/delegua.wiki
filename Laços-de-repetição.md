@@ -9,6 +9,17 @@ enquanto verdadeiro {
 }
 ```
 
+A partir da versão 0.53.0, `enquanto` pode ser usada para retornar um vetor de resultados. Por exemplo:
+
+```js
+var a = 0
+var teste = enquanto a <= 5 {
+    a++
+    retorna a * 6
+}
+escreva(teste) // Escreve "[6, 12, 18, 24, 30, 36]"
+```
+
 # Fazer ... enquanto
 
 Em Delégua, a instrução `fazer ... enquanto` atua de maneira semelhante à maioria de outras linguagens de programação: a palavra-chave `fazer` é declarada, seguida por um bloco de escopo com as instruções a serem repetidas, uma palavra-chave `enquanto` e, em seguida, uma condição entre parênteses. 
@@ -27,6 +38,17 @@ fazer {
   escreva(i);
   i = i + 1;
 } enquanto i < 5
+```
+
+A partir da versão 0.53.0, `fazer ... enquanto` pode ser usada para retornar um vetor de resultados. Por exemplo:
+
+```js
+var a = 0
+var teste = fazer {
+    ++a
+    retorna a * 7
+} enquanto a <= 5
+escreva(teste) // Escreve "[7, 14, 21, 28, 35, 42]"
 ```
 
 # Para
@@ -51,6 +73,16 @@ para var i = 0; i < 5; i = i + 1 {
 para (; verdadeiro; ) {
   escreva("sim");
 }
+```
+
+A partir da versão 0.53.0, `para` pode ser usada para retornar um vetor de resultados. Por exemplo:
+
+```js
+var teste = para (var i = 0; i < 10; i = i + 1) {
+    se (i == 5) { sustar; }
+    retorna i ** i
+}
+escreva(teste) // Escreve "[1, 1, 4, 27, 256]"
 ```
 
 ## `para cada`
@@ -101,6 +133,15 @@ para cada {chave, valor} em {"a": 1, "b": 2, "c": 3} {
 // a: 1
 // b: 2
 // c: 3
+```
+
+A partir da versão 0.53.0, `para cada` pode ser usada para retornar um vetor de resultados. Por exemplo:
+
+```js
+var teste = para cada elemento em [1, 2, 3] {
+    retorna elemento * 4
+}
+escreva(teste) // Escreve "[4, 8, 12]"
 ```
 
 # Interrupção de execução em laços de repetição
