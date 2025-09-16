@@ -1,6 +1,6 @@
 Te damos as boas vindas à documentação Wiki de Delégua, uma linguagem de programação 100% em português, que você pode usar para escrever programas, jogos, páginas de internet e aplicações embarcadas. 
 
-# Não li e nem lerei
+# Não li e nem lerei, muito longo
 
 Se você quer apenas experimentar a linguagem, colocamos aqui alguns recursos para começar rapidamente:
 
