@@ -75,14 +75,30 @@ escreva("123" + texto(testeNumero));
 
 # Funções para vetores
 
+## `filtrar`
+
+
+Percorre um vetor executando uma função para cada item desse mesmo vetor. Se o valor retornado pela função é verdadeiro, o valor testado é acumulado em um novo vetor.
+
+```js
+var vetor = [1, 2, 3, 4, 5, 6];
+
+var fn = funcao(valor) {
+  retorna valor % 2 == 0;
+};
+
+escreva(filtrar(vetor, fn));
+// [2, 4, 6]
+```
+
 ## `mapear`
 
-Percorre um vetor executando uma função para cada item desse mesmo vetor.
+Percorre um vetor executando uma função para cada item desse mesmo vetor. O retorno da execução da função é acumulado em um novo vetor.
 
 ```js
 var vetor = [1, 2, 3];
 
-var fn = funcao(valor){
+var fn = funcao(valor) {
   retorna valor * 2;
 };
 
@@ -92,7 +108,7 @@ escreva(mapear(vetor, fn));
 
 ## `ordenar`
 
-Delégua, assim como Égua, fornece a função `ordenar()` para realizar a ordenação dos valores em ordem crescente. Esta função só aceita vetores.
+Realiza a ordenação dos valores em ordem crescente. Esta função só aceita vetores.
 
 ```js
 // Vetor de strings
@@ -108,6 +124,23 @@ escreva(vetorNomes);
 vetorNumeros = ordenar(vetorNumeros);
 escreva(vetorNumeros);
 // Saída: 1, 2, 3, 4, 6, 7
+```
+
+## `paraCada`
+
+Percorre um vetor executando uma função para cada item desse mesmo vetor. Diferentemente de `filtrar` e `mapear`, o retorno da função não é observado.
+
+```js
+var vetor = [1, 2, 3];
+
+var fn = funcao(valor) {
+  escreva(valor * 2);
+};
+
+paraCada(vetor, fn);
+// 2
+// 4
+// 6
 ```
 
 ## `tamanho`
