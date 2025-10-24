@@ -32,11 +32,14 @@ E alguns operadores adicionais:
 * `%=` – Resto da divisão (módulo) com atribuição;
 * `++` - Incremento de literal ou variável;
 * `--` - Decremento de literal ou variável.
+* `?:` - Operador de coalescência de nulo (operador Elvis)
 
 # Prioridade dos operadores
 
 Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na qual as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
 
+* Unários (incremento, decremento, negativo) 
+* `?:`
 * `**`
 * `\`, `/`, `*` e `%`
 * `+` e `-`
@@ -297,6 +300,15 @@ verdadeiro // verdadeiro
 1 == '1' // falso, devido à disparidade de tipos
 nulo // falso
 falso // falso
+```
+
+# Operadores de coalescência de nulo
+
+Mais conhecido como operador Elvis, presente em outras linguagens como Groovy e Kotlin, e presente a partir da versão 0.56.0 de Delégua, avalia dois operandos. Se o operando esquerdo for nulo, devolve o operando direito. Caso contrário, devolve o operando esquerdo.
+
+```js
+var a = nulo ?: 10
+escreva(a) // 10
 ```
 
 # Operadores de pertencimento
