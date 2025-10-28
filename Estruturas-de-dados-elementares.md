@@ -333,6 +333,36 @@ v.empilhar(3)
 escreva(v) // [7, 5, 3]
 ```
 
+#### `encaixar()`
+
+Método usado para encaixar um vetor em uma determinada posição de outro vetor. Também pode ser usado para excluir elementos de um vetor. É equivalente ao método `splice()` para _arrays_ em JavaScript.
+
+Se usamos `encaixar` com apenas um parâmetro, este parâmetro é usado para indicar a nova posição inicial do vetor, devolvendo os ítens removidos antes dessa posição inicial:
+
+```js
+var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
+var alimentos = frutas.encaixar(1)
+escreva(alimentos) // ['maçã']
+escreva(frutas) // ["banana", "morango", "laranja", "uva"]
+```
+
+Se usamos `encaixar` com dois parâmetros, o primeiro parâmetro indica a posição inicial em que a operação de exclusão deve ocorrer, e o segundo parâmetro indica quantos ítens são excluídos:
+
+```js
+var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
+var alimentos = frutas.encaixar(0, 3)
+escreva(alimentos) // ['maçã', 'banana', 'morango', 'uva']
+```
+
+Se usamos `encaixar` com três ou mais parâmetros, o primeiro parâmetro indica a posição inicial em que a operaçãodeve ocorrer, o segundo parâmetro indica quantos ítens são excluídos a partir da posição inicial, e os demais parâmetros indicam quais elementos devem ser inseridos no lugar da posição inicial.
+
+```js
+var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
+var alimentos = frutas.encaixar(3, 1, "abacate", "caqui")
+escreva(frutas) // ["laranja"]
+escreva(alimentos) // ['maçã', 'banana', 'morango', 'abacate', 'caqui', 'uva']
+```
+
 #### `fatiar()`
 
 ```js
