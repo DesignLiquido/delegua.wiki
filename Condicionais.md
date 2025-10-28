@@ -1,4 +1,4 @@
-## Se – Senão se – Senão 
+## `se ... senão se ... senão`
 
 Delégua fornece instruções `se`, `senão se` e `senão` para um fluxo condicional. 
 
@@ -37,6 +37,16 @@ se a == 1 {
 ```
 
 Em Delégua, `senao` e `senão` são equivalentes. Como alguns dispositivos não acentuam corretamente (por exemplo, Raspberry Pis), Delégua permite elementos sem acentuação.
+
+## `se` ternário
+
+Delégua também possui uma forma mais sucinta de teste de condicional chamada `se` ternário. Basicamente, uma condição é testada. Se for verdadeira, devolve o resultado da primeira expressão. Senão, devolve o resultado da segunda expressão. A sintaxe é condição, o símbolo de interrogação (`?`), a expressão para condição com resultado verdadeiro, o símbolo de dois-pontos (`:`), e por fim, a expressão para condição com resultado falso.
+
+```js
+var idade = 20
+var categoria = idade < 18 ? "menor" : "adulto"
+escreva(categoria) // "adulto"
+```
 
 ## `escolha` e `caso` 
 
