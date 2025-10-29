@@ -225,12 +225,16 @@ Todos os métodos de número podem ser acessados colocando um ponto ao final da 
 
 #### `arredondarParaBaixo()`
 
+Arredonda um número para baixo, ou seja, descarta sua parte decimal. 
+
 ```js
 var valor = 5.7
 escreva(valor.arredondarParaBaixo()) // 5
 ```
 
 #### `arredondarParaCima()`
+
+Arredonda um número para cima, ou seja, descarta sua parte decimal a adiciona 1 à parte inteira.
 
 ```js
 var valor = 2.5
@@ -239,8 +243,10 @@ escreva(valor.arredondarParaCima()) // 3
 
 #### `formatar()`
 
+Formata um número com separadores de decimal e separadores de milhar. O número de casas decimais pode ser especificado.
+
 ```js
-var n = 1234.56
+var n = 1234.5689
 escreva(n.formatar()) // 1.234,56
 escreva(n.formatar({ minimoCasasDecimais: 2, maximoCasasDecimais: 3 })) // 1.234,568
 ```
@@ -257,8 +263,6 @@ var variavel0 = falso;
 ## Vetor
 
 Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
-
-A declaração de um vetor é semelhante a uma variável simples, com a diferença de que um número de valores deve ser informado entre colchetes, após o nome da variável.
 
 Vetores são declarados com `[]` e seus elementos são separados por `,`.
 
@@ -278,6 +282,13 @@ vetor[1] = 3
 escreva(vetor) // retorna [1, 3]
 ```
 
+Se necessário, podem ser inicializados com tipos. O tipo é o nome da estrutura de dados elementar, seguido por `[]`:
+
+```js
+var vetor1: qualquer[] = [1, "2"]
+var vetor2: número[] = [5, 4, 3, 2, 1]
+```
+
 Vetores aumentam de tamanho dinamicamente, se necessário:
 
 ```js
@@ -294,7 +305,9 @@ vetor[3] = 3
 escreva(vetor) // retorna [1, 2, nulo, 3]
 ```
 
-O índice usado para acessar um elemento de um vetor pode ser número inteiro zero, positivo ou negativo. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor.
+O índice usado para acessar um elemento de um vetor é um número inteiro. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor.
+
+Textos são também vetores de caracteres. Portanto, podem ser acessados usando índices:
 
 ```js
 var texto = "abc"
@@ -308,6 +321,8 @@ escreva(texto[-1]) // c
 
 #### `adicionar()`
 
+Adiciona um elemento ao final do vetor.
+
 ```js
 var v = []
 v.adicionar(7)
@@ -318,12 +333,16 @@ escreva(v) // [7, 5, 3]
 
 #### `concatenar()`
 
+Concatena dois vetores, ou seja, junta os elementos de dois vetores, gerando um terceiro vetor com os elementos dos dois vetores.
+
 ```js
 var v = [7, 5, 3]
 escreva(v.concatenar([1, 2, 4])) // [7, 5, 3, 1, 2, 4]
 ```
 
 #### `empilhar()`
+
+Assim como `adicionar()`, adiciona um elemento ao final do vetor. Se o vetor fosse visto na vertical, como uma pilha de elementos, estaríamos empilhando o elemento no topo da pilha.
 
 ```js
 var v = []
@@ -365,14 +384,18 @@ escreva(alimentos) // ['maçã', 'banana', 'morango', 'abacate', 'caqui', 'uva']
 
 #### `fatiar()`
 
+Extrai trechos (fatias) do vetor, devolvendo a parte fatiada. O vetor cuja fatia foi extraída não é modificado.
+
 ```js
 var v = [1, 2, 3, 4, 5]
 escreva(v.fatiar()) // "[1, 2, 3, 4, 5]", ou seja, não faz coisa alguma.
 escreva(v.fatiar(2, 4)) // "[3, 4]"
-escreva(v.fatiar(2)) // "[3, 4, 5]", ou seja, seleciona tudo da posição 3 até o final do vetor.
+escreva(v.fatiar(2)) // "[3, 4, 5]", ou seja, extrai trecho da 3ª posição até o final do vetor.
 ```
 
 #### `filtrarPor()`
+
+Devolve todos os elementos de um vetor cujo resultado da execução de uma função, passada por parâmetro, seja verdadeiro.
 
 ```js
 var listaDeIdades = [91, 32, 15, 44, 12, 18, 101];
@@ -386,6 +409,8 @@ escreva(filtrarPor(listaDeIdades, checarIdade)) // [91, 32, 44, 18, 101]
 
 #### `inclui()`
 
+Verifica se o elemento existe no vetor.
+
 ```js
 var v = [1, 2, 3]
 escreva(v.inclui(2)) // verdadeiro
@@ -394,6 +419,8 @@ escreva(v.inclui(4)) // falso
 
 #### `inverter()`
 
+Devolve um vetor cujo resultado é o vetor original, com os elementos invertidos.
+
 ```js
 var v = [1, 2, 3]
 escreva(v.inverter()) // [3, 2, 1]
@@ -401,11 +428,18 @@ escreva(v.inverter()) // [3, 2, 1]
 
 #### `juntar()`
 
-O argumento do método é o separador de elementos.
+Junta os elementos de um vetor em um texto. O argumento do método é o separador de elementos.
 
 ```js
 var v = [1, 2, 3]
 escreva(v.juntar(':')) // "1:2:3", um texto.
+```
+
+Se não for fornecido um argumento, vírgula é considerado como o separador padrão.
+
+```js
+var v = [1, 2, 3]
+escreva(v.juntar()) // "1,2,3"
 ```
 
 #### `ordenar()`
