@@ -373,7 +373,7 @@ var alimentos = frutas.encaixar(0, 3)
 escreva(alimentos) // ['maçã', 'banana', 'morango', 'uva']
 ```
 
-Se usamos `encaixar` com três ou mais parâmetros, o primeiro parâmetro indica a posição inicial em que a operaçãodeve ocorrer, o segundo parâmetro indica quantos ítens são excluídos a partir da posição inicial, e os demais parâmetros indicam quais elementos devem ser inseridos no lugar da posição inicial.
+Se usamos `encaixar` com três ou mais parâmetros, o primeiro parâmetro indica a posição inicial em que a operação deve ocorrer, o segundo parâmetro indica quantos ítens são excluídos a partir da posição inicial, e os demais parâmetros indicam quais elementos devem ser inseridos no lugar da posição inicial.
 
 ```js
 var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
@@ -409,7 +409,7 @@ escreva(filtrarPor(listaDeIdades, checarIdade)) // [91, 32, 44, 18, 101]
 
 #### `inclui()`
 
-Verifica se o elemento existe no vetor.
+Verifica se o elemento passado por parâmetro existe no vetor.
 
 ```js
 var v = [1, 2, 3]
@@ -419,7 +419,7 @@ escreva(v.inclui(4)) // falso
 
 #### `inverter()`
 
-Devolve um vetor cujo resultado é o vetor original, com os elementos invertidos.
+Devolve um vetor cujo resultado contém os elementos invertidos do vetor original.
 
 ```js
 var v = [1, 2, 3]
@@ -451,26 +451,28 @@ var v = [4, 2, 12, 5]
 escreva(v.ordenar()) // [2, 4, 5, 12]
 ```
 
-Para o caso de textos, a ordenação é feita em ordem alfabética, caractere a caractere.
+Para o caso de textos, a ordenação é feita em ordem lexicográfica (alfabética, caractere a caractere).
 
 ```js
 var v = ["aaa", "a", "aba", "abb", "abc"]
 escreva(v.ordenar()) // ["a", "aaa", "aba", "abb", "abc"]
 ```
 
-`ordenar()` também aceita um argumento que descreve como a ordenação deve ser feita, através de uma função que retorna inteiros. O algoritmo é a ordenação bolha. Se o inteiro for maior que zero, os elementos devem ser trocados de lugar. 
+`ordenar()` também aceita um argumento que descreve como a ordenação deve ser feita, através de uma função que retorna inteiros. O algoritmo é a ordenação bolha. Se o inteiro for maior que zero, os elementos devem ser trocados de lugar:
 
 ```js
-var numeros = [4, 2, 12, 8];
-
+var numeros = [4, 2, 12, 8]
 numeros.ordenar(funcao(a, b) {
-     retorna b - a;
-});
-
-escreva(numeros); // [12, 8, 4, 2]
+    retorna b - a
+})
+escreva(numeros) // [12, 8, 4, 2]
 ```
 
+`ordenar()` modifica o vetor original.
+
 #### `remover(elemento)`
+
+Remove o elemento de um vetor, se existir.
 
 ```js
 var vetor = [1, 2, 3]
@@ -479,6 +481,8 @@ escreva(vetor) // [1, 3]
 ```
 
 #### `removerPrimeiro()`
+
+Remove o primeiro elemento de um vetor, se existir.
 
 ```js
 var vetor = [1, 2, 3]
@@ -489,6 +493,8 @@ escreva(vetor) // [2, 3]
 
 #### `removerUltimo()`
 
+Remove o último elemento de um vetor, se existir.
+
 ```js
 var vetor = [1, 2, 3]
 var ultimoElemento = vetor.removerUltimo()
@@ -498,12 +504,16 @@ escreva(vetor) // [1, 2]
 
 #### `somar()`
 
+Soma os elementos de um vetor. Os elementos precisam ser números.
+
 ```js
 var vetor = [1, 2, 3, 4, 5]
 escreva(vetor.somar()) // 15
 ```
 
 #### `tamanho()`
+
+Devolve o número de elementos de um vetor.
 
 ```js
 var vetor = [0, 1, 2, 3, 4]
