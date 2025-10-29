@@ -153,6 +153,23 @@ var t = "um dois três"
 t.dividir(' ') // ['um','dois','três']
 ```
 
+#### `encontrar()`
+
+Retorna o índice inicial de um subtexto passado como primeiro parâmetro. Retorna -1 caso não encontre.
+
+```js
+var t = "um dois três"
+escreva(t.encontrar("dois")) // 3
+escreva(t.encontrar("quatro")) // -1
+```
+
+Este método também aceita um segundo parâmetro, para indicar a posição inicial de pesquisa no texto.
+
+```js
+var t = "um dois três"
+escreva(t.encontrar("dois", 4)) // -1
+```
+
 #### `fatiar()`
 
 Extrai trechos (fatias) do texto, devolvendo a parte fatiada. O texto cuja fatia foi extraída não é modificado.
@@ -218,6 +235,28 @@ Devolve o número de caracteres de um texto.
 ```js
 var t = "Um dois três quatro"
 escreva(t.tamanho()) // 19
+```
+
+#### `tudoMaiusculo()`
+
+Devolve verdadeiro se todos os caracteres alfabéticos do texto estão em maiúsculo, e falso em caso contrário.
+
+```js
+var t1 = "TUDO EM MAIÚSCULO"
+var t2 = "Tudo em Maiúsculo"
+escreva(t1.tudoMaiusculo()) // verdadeiro
+escreva(t2.tudoMaiusculo()) // falso
+```
+
+#### `tudoMinusculo()`
+
+Devolve verdadeiro se todos os caracteres alfabéticos do texto estão em minúsculo, e falso em caso contrário.
+
+```js
+var t1 = "tudo em minúsculo"
+var t2 = "Tudo em Minúsculo"
+escreva(t1.tudoMinusculo()) // verdadeiro
+escreva(t2.tudoMinusculo()) // falso
 ```
 
 ## Número
