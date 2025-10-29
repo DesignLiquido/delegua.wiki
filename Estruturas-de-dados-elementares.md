@@ -109,12 +109,16 @@ Todos os métodos de texto podem ser acessados colocando um ponto ao final da va
 
 #### `aparar()`
 
+Remove espaços em branco do início e do final de um texto.
+
 ```js
 var t = "   meu texto com espaços no início e no fim       "
 escreva("|" + t.aparar() + "|") // "|meu texto com espaços no início e no fim|"
 ```
 
 #### `apararFim()`
+
+Remove espaços em branco apenas do final de um texto.
 
 ```js
 var t = "   meu texto com espaços no início e no fim       "
@@ -123,12 +127,16 @@ escreva("|" + t.apararFim() + "|") // "|   meu texto com espaços no início e n
 
 #### `apararInicio()`
 
+Remove espaços em branco apenas do início de um texto.
+
 ```js
 var t = "   meu texto com espaços no início e no fim       "
 escreva("|" + t.apararInicio() + "|") // "|meu texto com espaços no início e no fim       |"
 ```
 
 #### `concatenar()`
+
+Junta dois textos, retornando como resultado um terceiro texto com o resultado da junção dos dois textos.
 
 ```js
 var t1 = "um" 
@@ -138,12 +146,16 @@ escreva(t1.concatenar(t2)) // "umdois três"
 
 #### `dividir()`
 
+Transforma um texto em um vetor de outros textos, separando cada parte do texto pelo delimitador passado como parâmetro.
+
 ```js
 var t = "um dois três"
 t.dividir(' ') // ['um','dois','três']
 ```
 
 #### `fatiar()`
+
+Extrai trechos (fatias) do texto, devolvendo a parte fatiada. O texto cuja fatia foi extraída não é modificado.
 
 ```js
 var t = "Um dois três quatro"
@@ -155,31 +167,26 @@ t.fatiar(8) // "três quatro", ou seja, seleciona tudo da posição 8 até o fin
 
 #### `inclui()`
 
+Verifica se o texto contém outro texto, passado como parâmetro.
+
 ```js
 var t = "um dois três"
-t.inclui("dois") // verdadeiro
-t.inclui("quatro") // falso
+escreva(t.inclui("dois")) // verdadeiro
+escreva(t.inclui("quatro")) // falso
 ```
 
 #### `maiusculo()`
+
+Devolve um texto com todos os caracteres do texto de origem em maiúsculo.
 
 ```js
 var t = "tudo em minúsculo"
 escreva(t.maiusculo()) // Imprimirá "TUDO EM MINÚSCULO"
 ```
 
-#### `mapear()`
-
-O primeiro argumento deve ser uma função, que será executada para cada elemento do vetor.
-
-```js
-var funcaoParaMapear = função(a) {
-  retorna a * 2;
-};
-escreva([5, 3].mapear(funcaoParaMapear)); // [10, 6]
-```
-
 #### `minusculo()`
+
+Devolve um texto com todos os caracteres do texto de origem em minúsculo.
 
 ```js
 var t = "TUDO EM MAIÚSCULO"
@@ -188,12 +195,16 @@ escreva(t.minusculo()) // Imprimirá "tudo em maiúsculo"
 
 #### `substituir()`
 
+Substitui uma porção de um texto, se a porção do texto procurada existir. O primeiro parâmetro é a porção a ser procurada, e o segundo parâmetro é a nova porção.
+
 ```js
 var t = "Eu gosto de caju"
-t.substituir("caju", "graviola") // Resultado será "Eu gosto de graviola"
+escreva(t.substituir("caju", "graviola")) // Resultado será "Eu gosto de graviola"
 ```
 
 #### `subtexto()`
+
+Sinônimo de `fatiar()`: Extrai um subtexto do texto, devolvendo esse subtexto. O texto cujo subtexto foi extraído não é modificado.
 
 ```js
 var t = "Eu gosto de caju e de graviola"
@@ -202,9 +213,11 @@ t.subtexto(3, 16) // Resultado será "gosto de caju"
 
 #### `tamanho()`
 
+Devolve o número de caracteres de um texto.
+
 ```js
 var t = "Um dois três quatro"
-t.tamanho() // 19
+escreva(t.tamanho()) // 19
 ```
 
 ## Número
