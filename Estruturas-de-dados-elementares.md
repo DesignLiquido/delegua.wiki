@@ -236,6 +236,15 @@ Normalmente, números carregam o tipo `número`, mas podem carregar também ou o
 
 Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de número. 
 
+#### `absoluto()`
+
+Retorna a versão absoluta de um número, ou seja, seu valor sem sinal.
+
+```js
+var n = -5
+escreva(n.absoluto()) // 5
+```
+
 #### `arredondarParaBaixo()`
 
 Arredonda um número para baixo, ou seja, descarta sua parte decimal. 
