@@ -442,6 +442,16 @@ var v = [1, 2, 3]
 escreva(v.juntar()) // "1,2,3"
 ```
 
+#### `mapear()`
+
+Para cada elemento do vetor, executa uma função passada por parâmetro. O resultado da execução dessa função é adicionado ao retorno.
+
+```js
+var v = [1, 2, 3, 4, 5]
+var funcaoPotenciasDeDois = funcao (n) { retorna n ** 2 }
+escreva(v.mapear(funcaoPotenciasDeDois)) // [1, 4, 9, 16, 25]
+```
+
 #### `ordenar()`
 
 A ordenação padrão é ascendente, ou seja, para o caso de números, a ordem fica do menor para o maior.
