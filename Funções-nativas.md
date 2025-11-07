@@ -24,6 +24,144 @@ O valor gerado aleatoriamente nunca será igual ao número máximo passado para 
 var numeroAleatorio = aleatorioEntre(1, 9);
 escreva(numeroAleatorio); // Retornará um valor entre 1 e 8.
 ```
+# Cópias de variáveis ou constantes
+
+## `clonar`
+
+A função `clonar()` cria uma cópia profunda de uma variável ou constante em Delégua. Diferente de uma atribuição simples, a clonagem profunda garante que modificações na cópia não afetem o valor original, mesmo quando se trata de estruturas de dados aninhadas como vetores, dicionários ou objetos.
+
+Cada tipo de dados é clonado de acordo com as regras abaixo:
+
+- **Valores primitivos** (números, textos, lógicos, `nulo`): São copiados diretamente.
+- **Vetores**: Cada elemento do vetor é clonado recursivamente, incluindo vetores aninhados.
+- **Dicionários**: Todas as propriedades são clonadas recursivamente, incluindo dicionários aninhados.
+- **Tuplas**: Os valores da tupla são clonados e uma nova tupla é criada.
+- **Objetos de Delégua**: As propriedades do objeto são clonadas, mas a classe em si não é clonada.
+- **Funções**: Funções não são clonadas profundamente; a cópia mantém referência à mesma definição.
+- **Referências circulares**: A função detecta e evita loops infinitos causados por referências circulares.
+
+### Exemplos
+
+#### Clonar Valores Primitivos
+
+```js
+var original = 42
+var copia = clonar(original)
+copia = 100
+escreva(original)  // Imprime: 42
+var original = "Olá"
+var copia = clonar(original)
+copia = "Mundo"
+escreva(original)  // Imprime: Olá
+```
+
+#### Clonar Vetores
+
+```js
+var original = [1, 2, 3]
+var copia = clonar(original)
+copia[0] = 99
+escreva(original[0])  // Imprime: 1
+escreva(copia[0])     // Imprime: 99
+```
+
+#### Clonar Vetores Aninhados
+
+```js
+var original = [1, [2, 3], 4]
+var copia = clonar(original)
+var subVetor = copia[1]
+subVetor[0] = 99
+escreva(original[1][0])  // Imprime: 2
+escreva(copia[1][0])     // Imprime: 99
+```
+
+### Clonar Dicionários
+
+```js
+var original = {'nome': 'João', 'idade': 30}
+var copia = clonar(original)
+copia['idade'] = 25
+escreva(original['idade'])  // Imprime: 30
+escreva(copia['idade'])     // Imprime: 25
+```
+
+#### Clonar Dicionários Aninhados
+
+```js
+var original = {
+    'pessoa': {
+        'nome': 'Maria',
+        'endereco': {
+            'cidade': 'São Paulo'
+        }
+    }
+}
+var copia = clonar(original)
+var enderecoCopia = copia['pessoa']['endereco']
+enderecoCopia['cidade'] = 'Rio de Janeiro'
+escreva(original['pessoa']['endereco']['cidade'])  // Imprime: São Paulo
+escreva(copia['pessoa']['endereco']['cidade'])      // Imprime: Rio de Janeiro
+```
+
+#### Clonar Vetores com Objetos
+
+```js
+var original = [{'x': 1}, {'y': 2}]
+var copia = clonar(original)
+var primeiro = copia[0]
+primeiro['x'] = 99
+escreva(original[0]['x'])  // Imprime: 1
+escreva(copia[0]['x'])     // Imprime: 99
+```
+
+#### Clonar Tuplas
+
+```js
+var original = tupla([1, 2])
+var copia = clonar(original)
+escreva(copia.primeiro)   // Imprime: 1
+escreva(copia.segundo)    // Imprime: 2
+```
+
+#### Clonar Estruturas Complexas
+
+```js
+var original = [
+    {
+        'dados': [1, 2, 3],
+        'nome': 'Lista A'
+    },
+    {
+        'dados': [4, 5],
+        'nome': 'Lista B'
+    }
+]
+var copia = clonar(original)
+var primeiro = copia[0]
+var dadosCopia = primeiro['dados']
+dadosCopia[0] = 99
+escreva(original[0]['dados'][0])  // Imprime: 1
+escreva(copia[0]['dados'][0])     // Imprime: 99
+```
+
+#### Clonar Valores Nulos
+
+```js
+var original = nulo
+var copia = clonar(original)
+escreva(copia == nulo)  // Imprime: verdadeiro
+```
+
+#### Clonar Vetores Vazios
+
+```js
+var original = []
+var copia = clonar(original)
+copia[0] = 1
+escreva(tamanho(original))  // Imprime: 0
+escreva(tamanho(copia))     // Imprime: 1
+```
 
 # Conversões de tipos
 
