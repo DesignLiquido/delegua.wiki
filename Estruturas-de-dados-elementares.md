@@ -323,7 +323,7 @@ var variavel0 = falso;
 
 ## Vetor
 
-Vetores são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
+Vetores, ou listas, são variáveis com capacidade de armazenar 0 ou mais valores. São úteis em ocasiões em que é necessário executar uma lógica com múltiplos valores.
 
 Vetores são declarados com `[]` e seus elementos são separados por `,`.
 
@@ -589,6 +589,30 @@ Devolve o número de elementos de um vetor.
 ```js
 var vetor = [0, 1, 2, 3, 4]
 escreva(vetor.tamanho()) // 5
+```
+
+### Compreensão de listas
+
+Delégua possui capacidade para compreensão de listas (ou compreensão de vetores). Dado um vetor, é possível gerar outro, usando dentro de colchetes uma notação especial usando `para cada`:
+
+```js
+var lista = [1, 2, 3, 4, 5]
+var minhaListaCompreensao = [x para cada x em lista se x % 2 == 0] // Compreensão de listas para números pares
+escreva(minhaListaCompreensao) // [2. 4]
+```
+
+Neste exemplo, começamos com uma expressão que dirá o valor final de cada elemento do novo vetor ou lista. Para fins de simplicidade, utilizamos apenas `x`, ou seja, adicionamos no novo vetor uma cópia simples de cada elemento do vetor original. A expressão é seguida de `para cada`, e o que é esperado depois de `para cada` é o nome do identificador que pode ser usado na expressão inicial, ou seja, `x`. Nosso vetor `lista` tem 5 elementos, que, ao ser iterado, definirá uma variável `x` que terá os valores, 1, 2, 3, 4 e 5. 
+
+Após o nome da variável de iteração, usamos a palavra reservada `em`, e logo após, é esperado o identificador de um vetor. No nosso exemplo, `lista`. 
+
+Opcionalmente, podemos filtrar valores do vetor resultante, usando `se` e uma expressão que deve retornar verdadeiro para o elemento ser adicionado ao vetor resultante.
+
+Como a compreensão de listas pode começar por uma expressão, nada nos impede de fazer algo assim:
+
+```js
+var lista = [1, 2, 3, 4, 5]
+var minhaListaCompreensao = [x * 4 para cada x em lista se x % 2 == 0]
+escreva(minhaListaCompreensao) // [8, 16]
 ```
 
 ## Dicionário
