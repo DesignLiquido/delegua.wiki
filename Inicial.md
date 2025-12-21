@@ -14,22 +14,22 @@ Delégua tem os seguintes componentes internos:
 * Um _parser_, ou avaliador sintático, que confere todos os símbolos definidos pelo lexador e transforma-os em estruturas de alto nível, que serão usadas para a execução lógica do código.
 * Um interpretador, que efetivamente executa a lógica do código, visitando as estruturas de alto nível criadas pelo analisador sintático. 
 * Um analisador semântico, que analisa a cadência do código após a avaliação sintática para sugerir ao usuário correções que podem ser feitas antes da execução do código;
-* Uma série de tradutores de linguagens para Delégua e de Delégua para linguagens.
+* Uma série de tradutores e compiladores de linguagens para Delégua e de Delégua para linguagens e binários.
 
-O dialeto Égua Clássico possui um componente a mais que vive dentro do interpretador:
+Alguns dialetos, como Égua Clássico e [Mapler](https://github.com/DesignLiquido/mapler), possuem um componente a mais que vive dentro do interpretador:
 
-* Resolvedor, que organiza a tabela de símbolos lógicos (literais, variáveis, funções, classes etc., por seus nomes) por distâncias de escopos. 
+* Resolvedor, que organiza e resolver determinados elementos, como literais, variáveis, funções, classes etc., no escopo de execução. 
   - Por exemplo, as variáveis de uma classe podem ser acessadas por seus métodos, mas as variáveis declaradas dentro de métodos não podem ser acessadas por outros métodos da mesma classe. Em outras palavras, o escopo dos métodos é mais restritivo que o escopo da classe à qual pertencem.
-  - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor.
-  - Delégua e EguaP abandonaram o resolvedor na versão 0.6.0 [conforme explicado aqui](https://github.com/DesignLiquido/delegua/pull/90).
+  - Todas as referências usadas pelo código, como acesso a objetos, métodos e variáveis, são intermediadas (ou resolvidas) pelo resolvedor. No caso de Mapler, mais especificamente, algumas referências são mencionadas antes da sua declaração.
+  - Delégua e Pituguês abandonaram o resolvedor na versão 0.6.0 [conforme explicado aqui](https://github.com/DesignLiquido/delegua/pull/90), mas nada impede que seja reintroduzido mais futuramente.
 
 [Mais detalhes podem ser encontrados aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico).
 
 ## Mecanismo de interpretação
 
-A interpretação e execução de código Delégua e demais dialetos é feita usando JavaScript, uma conhecida linguagem de programação usada pela indústria. Pela universalidade de sua implementação, temos a capacidade de executar código Delégua em qualquer navegador de internet ou em qualquer ambiente Node.js, em qualquer sistema operacional. 
+A interpretação e execução de código Delégua e demais dialetos, se feita por este núcleo, é executada usando JavaScript, uma conhecida linguagem de programação usada pela indústria. Pela universalidade de sua implementação, temos a capacidade de executar código Delégua em qualquer navegador de internet ou em qualquer ambiente Node.js, em qualquer sistema operacional. 
 
-O código fonte de Delégua é escrito em [TypeScript](https://www.typescriptlang.org/), um supergrupo de JavaScript, que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada (empacotamento). Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem usando [ts-node](https://typestrong.org/ts-node/). 
+O código fonte de Delégua é escrito em [TypeScript](https://www.typescriptlang.org/), um supergrupo de JavaScript, que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada (empacotamento). Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/) ou qualquer outra tecnologia que execute TypeScript diretamente.
 
 # Aderência à Língua Portuguesa
 
@@ -42,9 +42,9 @@ Delégua adere à [norma culta da Língua Portuguesa](https://www.normaculta.com
 
 A forma mais fácil de aprender programação usando Delégua é pelo jogo StarDust, disponível em https://www.stardust-app.com.br. 
 
-A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web). Não é preciso instalar nada. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
+A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://designliquido.github.io/delegua-web), ou pelas versões online do Visual Studio Code, disponíveis em https://vscode.dev e https://github.dev. Não é preciso instalar nada em Delégua Web. No entanto, Delégua Web só executa um arquivo de cada vez, e o suporte a bibliotecas é reduzido. 
 
-Uma forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com). [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. 
+A forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com) seja instalado no seu computador, seja nas versões Web. [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. Ao abrir qualquer arquivo `.delegua`, se a extensão ainda não está instalada, o próprio Visual Studio Code aponta a extensão recomendada.
 
 Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-completo/blob/principal/README.md#usando-como-lair-leia-avalie-imprima-repita-em-console). 
 
