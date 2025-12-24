@@ -39,7 +39,6 @@ E alguns operadores adicionais:
 Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na qual as operações são realizadas em uma ordem específica (ordenadas de cima para baixo com a maior precedência no topo). A resolução de prioridade é implementada no avaliador sintático:
 
 * Unários (incremento, decremento, negativo) 
-* `?:`
 * `**`
 * `\`, `/`, `*` e `%`
 * `+` e `-`
@@ -49,6 +48,7 @@ Os operadores têm uma ordem clara de prioridade, semelhante à matemática, na 
 * `>` e `<`
 * `==` e `!=`
 * `em`, `e` e `ou`
+* `?:`
 
 ## Prioridade de operadores de incremento/decremento
 
@@ -69,7 +69,7 @@ escreva(a) // Escreve 3
 
 Em resumo, quando o operador aparece antes da variável, o incremento/decremento é feito antes de o valor da variável ou literal ser resolvido. Quando aparece depois, o valor é resolvido primeiro e o incremento ocorre depois.
 
-Por isso, especificamente para literais, a construção abaixo não existe:
+Por isso, especificamente para literais, a construção abaixo não é válida:
 
 ```js
 var b = 3++
@@ -83,14 +83,14 @@ var b = ++3
 
 # Operador de atribuição
 
-Usado para atribuir valores a variáveis. É representado pelo símbolo `=`.
+Usado para atribuir valores a variáveis. É representado pelo símbolos `=` ou `<-`.
 
 Os operandos do lado esquerdo precisam ser variáveis. Os operandos do lado direito podem ser literais, variáveis, chamadas de função, operações matemáticas, etc.
 
 ```js
 var numero;
 escreva(numero); // nulo
-numero = 1;
+numero <- 1;
 escreva(numero); // 1
 numero = numero + 1;
 escreva(numero); // 2
@@ -137,7 +137,6 @@ Também há a adição combinada com a atribuição:
 var a = 2;
 a += 2; // `a` terá o valor 4
 ```
-
 
 ## Subtração
 
@@ -313,10 +312,10 @@ escreva(a) // 10
 
 # Operadores de pertencimento
 
-Delégua implementa o operador `em`, que funciona da seguinte forma:
+Delégua implementa os operadores `em` e `contém` (ou a forma não acentuada `contem`), que funciona da seguinte forma:
 
 * Retorna `verdadeiro` se o valor da esquerda estiver incluído no valor da direita, caso o valor da direita seja um vetor. Caso contrário, retorna `falso`.
-    * Por definição, variáveis e literais de texto são vetores.
+    * Por definição, variáveis, constantes e literais de texto são vetores.
 * Retorna `verdadeiro` se o valor da esquerda é uma chave dentro do valor da direita, caso o valor da direita seja um dicionário. Caso contrário, retorna `falso`.
 
 ```js
@@ -327,6 +326,17 @@ Delégua implementa o operador `em`, que funciona da seguinte forma:
 'valor' em {'chave': 'valor'}; // falso
 ```
 
+`contém` também suporta a forma negada (`não contém`, ou sua forma não acentuada `nao contem`):
+
+
+```js
+'a' contém ['b']; // falso
+'a' contem ['b']; // falso
+'b' contém ['b']; // verdadeiro
+'a' não contém ['b']; // verdadeiro
+'b' não contém ['b']; // falso
+'b' nao contem ['b']; // falso
+```
 # Operadores bit a bit
 
 Esses operadores só podem ser usados com números inteiros. Caso números reais (de ponto flutuante) sejam usados, Delégua converte ambos os operandos para números inteiros, arredondando a parte decimal sempre para baixo. O retorno de cada uma dessas operações é sempre um número inteiro.
