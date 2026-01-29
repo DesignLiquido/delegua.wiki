@@ -4,8 +4,10 @@ As declarações `enquanto` de Delégua operam de maneira semelhante à maioria 
 
 ```js
 // Laço de repetição infinito
-enquanto verdadeiro {
-  escreva("sim");
+var a = 1
+enquanto a <= 10{
+  escreva(a)
+  a = a + 1
 }
 ```
 
