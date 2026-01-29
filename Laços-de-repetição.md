@@ -3,9 +3,8 @@
 As declarações `enquanto` de Delégua operam de maneira semelhante à maioria das linguagens. O laço de repetição `enquanto` funciona com uma condição e um bloco de escopo, com o bloco de escopo continuando a executar enquanto a condição é avaliada como verdadeira. A verificação da verdade é feita antes da execução do bloco de escopo, o que significa que nenhuma execução do bloco de escopo é garantida.
 
 ```js
-// Laço de repetição infinito
 var a = 1
-enquanto a <= 10{
+enquanto a <= 10 {
   escreva(a)
   a = a + 1
 }
