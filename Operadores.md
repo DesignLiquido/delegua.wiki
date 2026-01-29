@@ -179,6 +179,12 @@ escreva(100 / 5); // 20
 * Se o resto da divisão é zero, o valor retornado será inteiro;
 * Caso contrário, o valor retornado será em ponto flutuante.
 
+Delégua também suporta um operador de divisão inteira (`\`), caso o valor retornado precisa ser inteiro:
+
+```js
+escreva(100 \ 3); // 33
+```
+
 Também há a divisão combinada com a atribuição:
 
 ```js
