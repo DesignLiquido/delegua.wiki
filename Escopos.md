@@ -80,6 +80,8 @@ escreva(meuDicionario['tres'])
 
 Antes da versão 0.47.0, a primeira versão de Delégua que implementa o montão, a última linha imprimiria `{'quatro': 5}` na saída padrão. Isto porque toda passagem de dados para variáveis era por valor. Já a partir da versão 0.47.0 de Delégua, o valor impresso para `escreva(meuDicionario['tres'])` será `{'quatro': 7}`, assim como `escreva(meuSegundoDicionario)`. 
 
+Vetores passaram a ser registrados no montão na versão [1.1.0](https://github.com/DesignLiquido/delegua/releases/tag/1.1.0) de Delégua, e classes na versão 1.6.0. 
+
 # Variáveis controladas por escopos e a declaração `tendo ... como`
 
 A partir da [versão 0.33.0](https://github.com/DesignLiquido/delegua/releases/tag/0.33.0), Delégua possui a declaração `tendo ... como`, que cuida do ciclo de vida da variável até o final do seu bloco de escopo. Ao finalizá-lo, se a variável é um objeto e possui um método chamado `finalizar()`, o método é chamado para executar lógicas adicionais necessárias ao descarte da variável. Por exemplo, se a variável é uma classe que manipula arquivos, pode ser interessante descartar buffers, fechar ponteiros de fluxo e descartar porções de memória que não serão mais utilizadas.
