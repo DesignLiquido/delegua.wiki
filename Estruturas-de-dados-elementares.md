@@ -259,7 +259,7 @@ escreva(t1.tudoMinusculo()) // verdadeiro
 escreva(t2.tudoMinusculo()) // falso
 ```
 
-## Número
+## Número, Inteiro, Longo
 
 Números são inteiros ou de ponto flutuante (com parte decimal). Por padrão, todos os números são armazenados como ponto flutuante.
 
@@ -270,6 +270,10 @@ var numeroFlutuante = 8.5;
 ```
 
 Normalmente, números carregam o tipo `número`, mas podem carregar também ou o tipo `inteiro`, quando convertidos explicitamente para inteiro, ou `decimal`. O tipo `inteiro` é um subtipo de `número`, e `decimal` é um sinônimo, normalmente usado em compiladores de Delégua.
+
+O maior número inteiro em Delégua é 9007199254740991 (2⁵³ - 1), e o menor é -9007199254740991 (ou -(2⁵³ - 1)). Já para números com parte decimal (também chamados de números de ponto flutuante), o maior `decimal` é 1.7976931348623157e+308, e o menor `decimal` é 5e-324. 
+
+Há também o tipo `longo` usado para números inteiros bem grandes. Longos normalmente não podem ser convertidos de volta para número, porque números ocupam 64 bytes de tamanho, e longos são de tamanho de bytes variável. 
 
 ### Métodos de número
 
