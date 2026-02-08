@@ -71,6 +71,22 @@ var t: texto = "Variável com tipo"
 
 O suporte a tipos explícitos foi implementado na versão 0.22.0.
 
+Uma vez que o tipo de uma variável é definido, a variável não poderá receber valores de outros tipos. Por exemplo, a construção abaixo terá erro:
+
+```js
+var nome: texto = "Fernando"
+nome = 10 // Erro
+```
+
+Para evitar o problema, o tipo especial `qualquer` pode ser usado:
+
+```js
+var nome: qualquer = "Fernando"
+nome = 10 // Ok
+```
+
+No entanto, o uso de `qualquer` pode ser restrito se o código for compilado, e dependendo do compilador Delégua usado. Verifique com o fornecedor do compilador como é o suporte a `qualquer`. Pode ser que o código tenha que ser convertido antes de ser compilado. 
+
 Para converter variáveis ou constantes em outros tipos de dados, [veja aqui as funções disponíveis](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 
 
 ## Texto
