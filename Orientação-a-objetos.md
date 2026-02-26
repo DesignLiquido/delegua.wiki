@@ -221,16 +221,43 @@ var p = Ponto(3, 4)
 escreva(p.x, p.y) // 3 4
 ```
 
+Métodos e propriedades, quando privados, não podem ser acessados por fora da declaração de classe. São declarados dentro de um bloco `privado {}`:
+
+```js
+classe Banco {
+    privado {
+        saldo: numero
+    }
+
+    construtor(s) { isto.saldo = s }
+    obterSaldo() { retorna isto.saldo }
+}
+
+var b = Banco(500)
+escreva(b.obterSaldo()) // 500
+escreva(b.saldo) // Erro
+```
+
+O bloco `protegido {}` é demonstrado a seguir, em herança.
+
 ## Herança
 
 Em Delégua, é possível criar uma classe descendente a partir de uma classe ancestral, mantendo as suas características iniciais e permitindo a inclusão de novos elementos de classe, como propriedades, construtores e métodos.
 
 ```js
 classe Animal {}
-
 classe Cachorro herda Animal {}
 ```
 
+A primeira linha poderia ser escrita assim:
+
+```js
+classe Animal herda Objeto {}
+```
+
+No entanto, tal construção é desnecessária, dado que toda classe automaticamente herda da classe primordial `Objeto`.
+
+Métodos públicos definidos na classe ancestral podem ser chamados por classes descendentes:
 
 ```js
 classe Animal {
@@ -240,9 +267,7 @@ classe Animal {
 }
 
 classe Cachorro herda Animal {}
-
 var thor = Cachorro();
-
 thor.corre();
 ```
 
@@ -272,4 +297,32 @@ classe B herda A {
     super();
   }
 }
+```
+
+### Nível de acesso `protegido`
+
+O bloco `protegido {}` pode ser usado para marcar propriedades e métodos como protegidos. Propriedades e métodos protegidos podem ser acessados por classes derivadas, mas não por fora dessas classes. 
+
+```js
+classe Animal {
+    protegido {
+        energia: numero
+    }
+}
+
+classe Cachorro herda Animal {
+    comer() {
+        isto.energia += 10
+    }
+
+    mostrarEnergia() {
+        escreva("Au Au ${isto.energia}")
+    }
+}
+
+var a = Animal()
+var c = Cachorro()
+c.comer()
+c.mostrarEnergia() // "Au Au 10"
+escreva(a.energia) // Erro
 ```
