@@ -1,17 +1,71 @@
-Delégua tenta ser uma linguagem puramente orientada a objetos, embora ainda não seja. 
+Delégua é uma linguagem puramente orientada a objetos, fortemente influenciada por outras linguagens orientadas a objetos, como C#, Kotlin e Smalltalk. Isso significa que toda variável, constante ou literal é considerada um objeto, herdando métodos de uma classe primordial chamada `Objeto`. 
 
-Para estruturas de dados como [`texto`](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados#texto), alguns métodos são implementados por padrão. Por exemplo: 
+`Objeto` possui os seguintes métodos:
+
+- `tipo()`: devolve o tipo do objeto como `texto`. O tipo é o nome da classe;
+- `paraTexto()`: devolve uma representação do objeto como `texto`, o que pode ser útil para serialização de documentos. Também é o método chamado quando o objeto é mencionado em uma interpolação de texto; 
+- `éInstânciaDe()` (ou `eInstanciaDe()`): verifica a herança de um projeto, comparando com alguma outra classe;
+- `respondeA()`: dada uma propriedade ou método passado como parâmetro (`texto`), devolve `verdadeiro` se a propriedade ou método existe, e `falso` em caso contrário.
+
+Exemplos de uso:
 
 ```js
-var t = "TUDO EM MAIÚSCULO"
-escreva(t.minusculo()) // Imprimirá "tudo em maiúsculo"
+classe Animal { }
+lasse Cachorro herda Animal { }
+var c = Cachorro()
+escreva(c.tipo()) // "Cachorro"
+escreva(c.eInstanciaDe(Animal)) // verdadeiro
+escreva(c.eInstanciaDe(Objeto)) // verdadeiro
+
+classe Carro { }
+classe Moto { }
+var ca = Carro()
+escreva(ca.paraTexto()) // "<[ Carro métodos=[] propriedades=[] ]>"
+escreva(ca.eInstanciaDe(Moto)) // falso
+
+classe Caminhao {
+    acelerar() { escreva("vrum") }
+}
+
+var cami = Caminhao()
+escreva(cami.respondeA("acelerar")) // verdadeiro
+escreva(cami.respondeA("frear")) // falso
 ```
 
-Na atribuição acima, Delégua tenta inferir o tipo da variável. Como o lado direito contém um literal de texto, Delégua infere a variável como sendo do tipo `texto`, sendo assim possível chamar o método `.maiusculo()`.
+Todos esses métodos podem ser sobrescritos. Por exemplo:
+
+```js
+classe Ponto {
+    x: numero
+    y: numero
+
+    construtor(x, y) {
+        isto.x = x
+        isto.y = y
+    }
+
+    paraTexto() {
+        retorna "(" + isto.x + ", " + isto.y + ")"
+    }
+}
+
+var p = Ponto(3, 4)
+escreva(p.paraTexto())
+p.x = 9
+escreva("${p}") // (9, 4)
+```
+
+Por extensão, todas as primitivas - ou estruturas de dados básicas - como [`texto`](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados#texto) também são objetos. O código abaixo é perfeitamente válido:
+
+```js
+escreva("TUDO EM MAIÚSCULO".minusculo()) // Imprimirá "tudo em maiúsculo"
+```
+
+O mecanismo de inferência de Delégua deduz que o literal `"TUDO EM MAIÚSCULO"` é do tipo `texto`. Uma vez resolvido o tipo, o método `.minusculo()`, pertencente à classe `texto`, pode ser chamado.
 
 # Classes
 
-A linguagem Delégua suporta orientação a objetos nativamente.
+Classe é a descrição de um ou mais objetos. Classes em Delégua podem ser criadas e estendidas.
 
 ## Criando uma classe
 
@@ -29,7 +83,7 @@ A instância de uma classe, ou seja, um objeto, é criada a partir da chamada do
 classe Teste {}
 
 var teste = Teste();
-escreva(teste); // escreve "<Teste instância>"
+escreva(teste); // escreve "<[ Teste métodos=[] propriedades=[] ]>"
 ```
 
 ## Construtor
@@ -83,7 +137,7 @@ classe Teste {
 }
 ```
 
-O acesso a propriedades (ler e definir) pode ser feito usando a palavra reservada `isto`.
+O acesso a propriedades (obter e definir) pode ser feito usando a palavra reservada `isto`.
 
 ```js
 classe Teste {
@@ -97,6 +151,39 @@ classe Teste {
 
 var teste = Teste();
 teste.testeFuncao();
+```
+
+### Customizando o acesso a propriedades
+
+Implicitamente, cada propriedade declarada possui dois métodos internos: `obter()` e `definir(valor: qualquer)`. Voltando ao exemplo mais simples de declaração de propriedades:
+
+```js
+classe Teste {
+  a: número
+}
+```
+
+É equivalente a:
+
+```js
+classe Teste {
+  a: número { obter; definir; }
+}
+```
+
+Ou seja, automaticamente, uma propriedade poderia ser expressa internamente da seguinte forma:
+
+```js
+classe Teste {
+  privado {
+    _a: número
+  }
+  
+  a: número { 
+    obter() { retorna isto._a } 
+    definir(valor) { isto._a = valor }
+  }
+}
 ```
 
 ## Isto
@@ -113,6 +200,26 @@ classe Teste {
 var teste = Teste(); // escreve "<Teste instância>"
 ```
 
+## Níveis de proteção
+
+Classes em Delégua trabalham com três níveis de proteção para propriedades e métodos: `público` (ou `publico`), `privado` e `protegido`. `público` é o padrão. 
+
+Se uma propriedade ou método é pública, pode ser acessada por fora da declaração da classe. No exemplo abaixo, `x` e `y` são propriedades públicas:
+
+```js
+classe Ponto {
+    x: numero
+    y: numero
+
+    construtor(x, y) {
+        isto.x = x
+        isto.y = y
+    }
+}
+
+var p = Ponto(3, 4)
+escreva(p.x, p.y) // 3 4
+```
 
 ## Herança
 
