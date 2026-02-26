@@ -361,3 +361,27 @@ classe Retangulo herda Poligono {
 var tri = Triangulo((0, 0), (2, 4), (4, 4))
 escreva(tri.arestas[2]) // Erro, porque `arestas` é `protegido`.
 ```
+
+## Interfaces
+
+Interfaces são contratos entre classes e demais componentes de Delégua, e normalmente seguidos por bibliotecas para implementações específicas. Por exemplo, diferentes tecnologias de bancos de dados seguem o mesmo padrão de métodos, mas cada uma implementa esses métodos à sua maneira. 
+
+Um exemplo mais simples pode ser algo como:
+
+```js
+interface Identificavel {
+    id: numero
+    identificar(): texto
+}
+
+classe Produto implementa Identificavel {
+    id: numero
+    nome: texto
+    construtor(i, n) { isto.id = i \n isto.nome = n }
+    identificar() { retorna isto.nome }
+}
+
+var p: Identificavel = Produto(1, "Caneta")
+escreva(p.identificar()) // "Caneta"
+escreva(p.id) // 1
+```
