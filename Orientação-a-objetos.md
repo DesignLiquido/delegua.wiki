@@ -341,22 +341,23 @@ Normalmente são usadas para herança:
 ```js
 classe abstrata Poligono {
     protegido {
-        vertices: Dupla[]
+        arestas: dupla[]
     }
 }
 
 classe Triangulo herda Poligono {
     construtor(a1, a2, a3) {
-        isto.vertices = [a1, a2, a3]
+        isto.arestas = [a1, a2, a3]
     }
 }
 
 
 classe Retangulo herda Poligono {
     construtor(a1, a2, a3, a4) {
-        isto.vertices = [a1, a2, a3, a4]
+        isto.arestas = [a1, a2, a3, a4]
     }
 }
 
 var tri = Triangulo((0, 0), (2, 4), (4, 4))
+escreva(tri.arestas[2]) // Erro, porque `arestas` é `protegido`.
 ```
