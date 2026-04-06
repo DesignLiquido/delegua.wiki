@@ -400,7 +400,21 @@ escreva(tri.arestas[2]) // Erro, porque `arestas` é `protegido`.
 
 ## Composição
 
-Em alguns casos
+Em alguns casos, herança pode não ser a melhor solução para derivar classes. Por isso, Delégua também implementa o mecanismo de composição de classes, em que a classe derivada apenas copia propriedades e métodos de outras classes, evitando problemas comuns, principalmente de herança múltipla:
+
+```js
+classe Logavel {
+    log() { escreva("log") }
+}
+
+classe Servico mescla Logavel {
+    executar() { escreva("executar") }
+}
+
+var s = Servico()
+s.executar()
+s.log()
+```
 
 ## Interfaces
 
