@@ -299,6 +299,42 @@ classe B herda A {
 }
 ```
 
+### Herança múltipla
+
+Delégua suporta herança múltipla:
+
+```js
+classe Classe1 {
+    meuMetodo() {
+        escreva("Em Classe1")
+    }
+}
+
+classe Classe2 herda Classe1 {
+    meuMetodo() {
+        escreva("Em Classe2")
+        super().meuMetodo()
+    }
+}
+
+classe Classe3 herda Classe1 {
+    meuMetodo() {
+        escreva("Em Classe3")
+        super().meuMetodo()
+    }
+}
+
+classe Classe4 herda Classe2, Classe3 {
+    meuMetodo() {
+        escreva("Em Classe4")
+        super().meuMetodo()
+    }
+}
+
+var classe4 = Classe4()
+classe4.meuMetodo()
+```
+
 ### Nível de acesso `protegido`
 
 O bloco `protegido {}` pode ser usado para marcar propriedades e métodos como protegidos. Propriedades e métodos protegidos podem ser acessados por classes derivadas, mas não por fora dessas classes. 
@@ -327,7 +363,7 @@ c.mostrarEnergia() // "Au Au 10"
 escreva(a.energia) // Erro
 ```
 
-## Abstrato
+## Abstrata
 
 Classes abstratas são classes que não podem existir como instâncias:
 
@@ -361,6 +397,10 @@ classe Retangulo herda Poligono {
 var tri = Triangulo((0, 0), (2, 4), (4, 4))
 escreva(tri.arestas[2]) // Erro, porque `arestas` é `protegido`.
 ```
+
+## Composição
+
+Em alguns casos
 
 ## Interfaces
 
