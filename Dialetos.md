@@ -104,6 +104,12 @@ classe Resposta {
 }
 ```
 
+## Calango
+
+Calango foi desenvolvida como Trabalho de Conclusão de Curso (TCC) de dois estudantes graduandos em Ciência da Computação (2012) na Universidade Católica de Brasília (UCB). Atualmente, o Calango é mantido por alunos e docentes da Universidade de Brasília (UnB). Sua sintaxe tem inspiração no Java. 
+
+Delégua implementa o dialeto de Calango integralmente.
+
 ## VisuAlg
 
 Portugol VisuAlg, ou simplesmente VisuAlg, é uma especificação criada pelo professor [Antonio Carlos Nicolodi](https://visualg3.com.br/o-professor-antonio/) de um dialeto de português estruturado, e implementada por Nicolodi e o professor Cláudio Morgado de Souza. A estrutura é parecida com a [linguagem Pascal](https://pt.wikipedia.org/wiki/Pascal_(linguagem_de_programa%C3%A7%C3%A3o)). 
@@ -120,7 +126,7 @@ Delégua implementa parcialmente o dialeto Portugol IPT, e tal esforço ainda es
 
 Portugol Studio, ou Portugol Webstudio, é uma especificação de Portugol criada pelo [LITE - Laboratório de Inovação Tecnológica na Educação](http://lite.acad.univali.br/pt/) da UNIVALI - Universidade do Vale do Itajaí. Possui dois editores: um _desktop_ (instalável) [e outro Web](https://dgadelha.github.io/Portugol-Webstudio/). A gramática da linguagem é a mesma para ambos os editores, mas as biliotecas não. 
 
-Delégua implementa parcialmente o dialeto Portugol Studio, e tal esforço ainda está em andamento. 
+Delégua implementa Portugol Studio integralmente, embora algumas capacidades estejam em [`delegua-node`](https://github.com/DesignLiquido/delegua-node).  
 
 ## Mapler
 
@@ -132,7 +138,13 @@ Delégua implementa Mapler integralmente.
 
 Potigol é uma linguagem de programação funcional criada pelo professor [Leonardo Lucena](https://www.linkedin.com/in/leonardo-lucena), do [Instituto Federal do Rio Grande do Norte](https://portal.ifrn.edu.br/). Possui [um editor de código próprio](https://github.com/potigol/EditorPotigol), mas a linguagem pode ser executada sem o uso de um editor, por linha de comando. A estrutura da linguagem é parecida com a linguagem Scala.
 
-Delégua implementa parcialmente o dialeto Potigol, e tal esforço ainda está em andamento.
+Delégua implementa Potigol integralmente, embora algumas capacidades estejam em [`delegua-node`](https://github.com/DesignLiquido/delegua-node). 
+
+## Prisma
+
+Prisma é a tradução em português da linguagem Lua, na sua versão 5.2, por Adalberto Amorim Felipe. Seu código fonte está disponível em https://github.com/adalbermirom/linguagemprisma. 
+
+Delégua implementa Prisma integralmente.
 
 ## Tenda
 
@@ -149,20 +161,19 @@ Definimos a seguir, grosso modo, as principais diferenças entre este dialeto e 
 * Égua não possui o comando `leia()`, implementado em Delégua, Pituguês e dialetos de Portugol;
 * Em Égua, ponto e vírgula é obrigatório ao final de cada expressão. Em Delégua, o ponto e vírgula é opcional;
 * Em Égua, a partir da sua versão 1.3.1, expressões e declarações devem ser obrigatoriamente acentuadas. Por exemplo, Égua não aceita `funcao` ou `senao`. Precisa ser, respectivamente, `função` e `senão`. Delégua suporta as duas formas;
-* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua: apenas em Delégua e Pituguês;
-* Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas;
-* Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceita `pausa` por questões de retrocompatibilidade, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
+* Operadores `+=` (adição + atribuição), `-=` (subtração + atribuição), `*=` (multiplicação + atribuição) e `/=` (divisão + atribuição) não são suportados em Égua. Delégua e Pituguês suportam esses operadores;
+* Égua não suporta comentários multilinha, ou seja, começados por `/*` e finalizados por `*/`. São suportados apenas comentários de uma linha só. Delégua suporta comentários tanto de uma linha, começados por `//`, quanto multilinhas. Pituguês suporta variantes Pythônicas: `#` para comentários de uma linha, e ``'''` (três aspas simples) para iniciar e finalizar comentários multilinha;
+* Em Égua, a interrupção de um laço de repetição é feita pela palavra reservada `pausa`, que, no entendimento dos desenvolvedores de Delégua, não passa a ideia correta do que o comando faz. "Pausa" em português possui como [definição em dicionários da língua portuguesa](https://dicionario.priberam.org/pausa): "1. Breve interrupção; 2. Descanso, intervalo; 3. Tardança, lentidão, vagar." Delégua aceitava `pausa` por questões de retrocompatibilidade até a versão 0.70.0, mas a palavra reservada oficial em Delégua é `sustar`, que [possui como definição](https://dicionario.priberam.org/pausa): "verbo transitivo, intransitivo e pronominal: Fazer parar ou parar";
 * Em Égua, `escreva()` aceita apenas um argumento. Em Delégua e Pituguês, `escreva()` aceita N argumentos;
-* Égua não aceita interpolação de variáveis em `escreva()`;
-* Égua não aceita parâmetros na seção `pegue` de uma declaração `tente`;
-* Égua não possui [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto, não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua mas não em Égua;
-* Delégua e Pituguês depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não existem em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente;
-* Em herança de classes, `super` pode ser apenas usada com métodos e propriedades. Delégua suporta também `super()`, ou seja, a chamada do construtor da classe ancestral.
+* Égua não aceita [interpolação de variáveis em `escreva()`](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#interpola%C3%A7%C3%A3o-de-texto);
+* Égua não aceita [parâmetros na seção `pegue` de uma declaração `tente`](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es);
+* Égua não possui tipos e [inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Infer%C3%AAncia-de-vari%C3%A1veis), portanto, não implementa quaisquer métodos de primitivas. Por exemplo, `"meu texto".maiusculo()` e `"MEU TEXTO".minusculo()` funcionam em Delégua e Pituguês mas não em Égua;
+* Delégua e Pituguês depreciaram as palavras reservadas `senãose` e `senaose` a partir da versão 0.9.12, porque elas não são palavras em português. A forma de uso nos dois dialetos é `senão se` e `senao se`, respectivamente;
+* Em herança de classes, `super` pode ser apenas usada com métodos e propriedades. Delégua suporta também `super()`, ou seja, a chamada do construtor da classe ancestral. Ademais, Égua suporta apenas herança simples. Delégua suporta [herança múltipla](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos#heran%C3%A7a-m%C3%BAltipla) e [composição de classes](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos#composi%C3%A7%C3%A3o).
 
 Arquiteturalmente falando, as diferenças entre Égua Clássico e outros dialetos são:
 
 * Égua importa outros arquivos-fonte através do interpretador de Égua, que instancia um novo núcleo de Égua para cada arquivo importado. Erros, quando ocorrem, são todos em tempo de execução;
 * Em Delégua e Pituguês, a importação é feita em tempo de avaliação sintática: erros são notados antes mesmo de o código executar.
 * Em Égua, existe uma fase adicional de avaliação do código chamada _resolução_, feita por um resolvedor (_resolver_). Sua função é dar dicas de escopos ao interpretador sobre onde determinadas variáveis podem ser encontradas;
-* Em Delégua, Pituguês e dialetos de Portugol, não existe um Resolvedor (removido do núcleo de Delégua na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em `O(n)` no pior caso. Como a pesquisa de variável, mesmo com uma implementação de um resolvedor, é `O(n)` também no pior caso, entendemos que o resolvedor pode ser completamente descartado sem grandes prejuízos de desempenho na execução de código Delégua ou de dialetos derivados.
-
+* Em Delégua, Pituguês e dialetos de Portugol, não existe um resolvedor (removido do núcleo de Delégua na versão 0.6.0). O time de desenvolvimento de Delégua optou por implementar uma pilha de execução de escopos, que busca variáveis usando um algoritmo que executa em `O(n)` no pior caso. Como a pesquisa de variável, mesmo com uma implementação de um resolvedor, é `O(n)` também no pior caso, entendemos que o resolvedor pode ser completamente descartado sem grandes prejuízos de desempenho na execução de código Delégua ou de dialetos derivados.
