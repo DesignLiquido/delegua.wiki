@@ -162,7 +162,7 @@ enquanto verdadeiro {
 }
 ```
 
-Por retrocompatibilidade, Delégua também aceita a palavra `pausa` como um sinônimo de `sustar`, mas isso pode mudar futuramente, [conforme explicado aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico). 
+Por retrocompatibilidade, Delégua também aceitava a palavra `pausa` como um sinônimo de `sustar` até a versão 0.70.0, quando foi removida. [A motivação é explicada aqui](https://github.com/DesignLiquido/delegua/wiki/Dialetos#%C3%89gua-cl%C3%A1ssico). 
 
 ## `continua`
 
