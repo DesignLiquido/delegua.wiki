@@ -56,7 +56,7 @@ função teste(*argumentos, outroArgumento) {
 teste(1, 2, 3) // Nem executa, porque teremos um erro de avaliação sintática.
 ```
 
-## Argumento de espalhamento
+## Argumento de espalhamento e operador de espalhamento
 
 [A partir da versão 1.17.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.17.0), o argumento de aglutinação deixa de existir, sendo substituído por um outro operador mais poderoso: o operador de espalhamento:
 
