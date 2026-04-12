@@ -34,7 +34,7 @@ funcao multiplica3(a: numero, b: numero, c: numero) {
 }
 ```
 
-Se mais argumentos são necessários, ou ainda, se o número de argumentos for variável, pode-se usar o operador `*` para indicar que todos os argumentos passados serão agregados a um único parâmetro na execução da função. Por exemplo:
+Se mais argumentos são necessários, ou ainda, se o número de argumentos for variável, até a versão 1.16.3, pode-se usar o operador `*` para indicar que todos os argumentos passados serão agregados a um único parâmetro na execução da função. Por exemplo:
 
 ```js
 função teste(*argumentos) {
@@ -50,6 +50,37 @@ O operador de aglutinação de argumentos só pode ser usado no último argument
 
 ```js
 função teste(*argumentos, outroArgumento) {
+    escreva(argumentos)
+}
+
+teste(1, 2, 3) // Nem executa, porque teremos um erro de avaliação sintática.
+```
+
+## Argumento de espalhamento
+
+[A partir da versão 1.17.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.17.0), o argumento de aglutinação deixa de existir, sendo substituído por um outro operador mais poderoso: o operador de espalhamento:
+
+```js
+função teste(...argumentos) {
+    escreva(argumentos)
+}
+
+teste(1, 2, 3) // Escreve "[1, 2, 3]"
+```
+
+Este operador de espalhamento não funciona apenas com especificações de parâmetros: também pode ser usado como argumento:
+
+```js
+var meuVetor = [3, 4, 5]
+teste(1, 2, ...meuVetor)
+```
+
+Textos, vetores e dicionários podem ter seus elementos espalhados. 
+
+Assim como o operador de aglutinação de argumentos, o operador de espalhamento só pode ser usado no último argumento da função.
+
+```js
+função teste(...argumentos, outroArgumento) {
     escreva(argumentos)
 }
 
