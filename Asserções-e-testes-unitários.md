@@ -27,3 +27,13 @@ tente {
     escreva("2 não parece ser igual a 1."); // Apenas esta linha será escrita.
 }
 ```
+
+A função nativa suporta dois parâmetros, sendo o segundo parâmetro [uma mensagem personalizada de erro](https://designliquido.github.io/delegua-web/?codigo=YXNzZXLn428oMiA9PSAxLCAiMiBu428gcGFyZWNlIHNlciBpZ3VhbCBhIDEuIik=):
+
+```js
+asserção(2 == 1, "2 não parece ser igual a 1.") // Erro na linha 1: 2 não parece ser igual a 1.
+```
+
+## Aplicações de `asserção`
+
+Scripts simples não requerem uma suíte inteira de testes unitários. Neste sentido, `asserção` é um mecanismo bastante simples de testes, nativo da linguagem. Além disso, `asserção` pode ser perfeitamente usada com a suíte de testes unitários de Delégua, implementada em `delegua-node`. 
