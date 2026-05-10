@@ -18,6 +18,7 @@
 - [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos)
 - [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
 - [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis)
+- [Asserções e testes unitários](https://github.com/DesignLiquido/delegua/wiki/Asser%C3%A7%C3%B5es-e-testes-unit%C3%A1rios)
 - [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
 - [Decoradores](https://github.com/DesignLiquido/delegua/wiki/Decoradores)
 - [Tradução para outras linguagens](https://github.com/DesignLiquido/delegua/wiki/Tradu%C3%A7%C3%A3o-para-outras-linguagens)
