@@ -416,6 +416,52 @@ s.executar()
 s.log()
 ```
 
+## Classes Estrangeiras
+
+Classes estrangeiras são usadas para mapear implementações feitas em outras linguagens de programação dentro de Delégua. [O _framework_ Liquido](https://github.com/DesignLiquido/liquido), por exemplo, implementa classes de requisição, resposta, e núcleo do _framework_ em TypeScript, mas a utilização ocorre nos arquivos de rotas, que são em Delégua. Delégua sabe como utilizar essas classes através do [mapeamento de suas definições correspondentes](https://github.com/DesignLiquido/liquido/tree/principal/definicoes).
+
+Classes estrangeiras pedem um decorador `@definicao`, que explica ao núcleo de Delégua onde procurar pela origem da classe estrangeira. Por exemplo, a classe `Requisicao` de Líquido:
+
+```js
+/**
+ * @veja fontes\infraestrutura\requisicao.ts
+ */
+@definicao
+classe estrangeira Requisicao {
+    corpo: dicionário;
+    parametros: dicionário;
+    parametrosPesquisa: dicionário;
+    parametrosCaminho: dicionário;
+}
+```
+
+`@definicao` é mencionado sem argumentos adicionais, e propriedades e métodos não requerem decoradores. Neste caso, o núcleo de Delégua espera que a implementação da classe será inserida no interpretador em algum momento, e que sua implementação é em TypeScript/JavaScript. Mais detalhes de como isso é feito [podem ser encontrados aqui](https://github.com/DesignLiquido/liquido/blob/principal/fontes/liquido.ts#L519). 
+
+Já no caso de chamar bibliotecas que sejam parte de sistemas operacionais, `@decorador` precisa ter informações adicionais, como o nome da biblioteca e prefixo para a classe estrangeira, e o símbolo correspondente para cada método:
+
+```js
+```delegua
+@definicao(biblioteca="m", prefixo="")
+classe estrangeira LibM {
+    @definicao(simbolo="cos")
+    cosseno(x: numero): numero
+
+    @definicao(simbolo="sin")
+    seno(x: numero): numero
+
+    @definicao(simbolo="sqrt")
+    raizQuadrada(x: numero): numero
+
+    @definicao(simbolo="pow")
+    potencia(base: numero, expoente: numero): numero
+
+    @definicao(simbolo="fabs")
+    valorAbsoluto(x: numero): numero
+}
+```
+
+Mais informações podem ser encontradas no artigo sobre [Interface de Funcionalidade Estrangeira](https://github.com/DesignLiquido/delegua/wiki/Interface-de-Funcionalidade-Estrangeira) desta Wiki. 
+
 ## Interfaces
 
 Interfaces são contratos entre classes e demais componentes de Delégua, e normalmente seguidos por bibliotecas para implementações específicas. Por exemplo, diferentes tecnologias de bancos de dados seguem o mesmo padrão de métodos, mas cada uma implementa esses métodos à sua maneira. 
