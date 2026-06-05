@@ -19,3 +19,29 @@ Decoradores podem ser usados em:
 - Classes;
 - Propriedades de classes;
 - Métodos de classes.
+
+## Funções de decoradores
+
+Decoradores por si só não executam código. Se isso é desejado, é possível anexar a um decorador uma função de decorador, chamada de _envelope de decorador_. Por exemplo:
+
+```js
+função de decorador cronometrar(f) {
+    retorna funcao() {
+        escreva("antes")
+        f()
+        escreva("depois")
+    }
+}
+
+@cronometrar
+função minhaFuncao() {
+    escreva("executando")
+}
+
+minhaFuncao() // Resultados: 
+              // antes
+              // executando
+              // depois
+```
+
+Uma função de decorador pede uma referência a uma função como primeiro parâmetro. 
