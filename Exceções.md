@@ -55,3 +55,55 @@ tente {
   escreva(erro) // Escreve "Um erro econteceu aqui."
 }
 ```
+
+Há também a forma `falhar()`, como função nativa:
+
+```js
+tente {
+    falhar("erro proposital")
+} pegue {
+    escreva("capturado")
+}
+```
+
+Ambas as formas, quando recebem um texto, envelopam esse texto num objeto de exceção, implementado pela classe `Excecao`. Portanto, o argumento de `pegue`, quando informado, é da classe `Excecao` por padrão. Um exemplo anterior pode ser escrito da seguinte forma:
+
+```js
+tente {  
+  falhar "Um erro econteceu aqui."
+
+  escreva("sucesso") // Não escreve, como nos exemplos anteriores.
+} pegue (erro: Excecao) {
+  escreva(erro.mensagem) // Escreve "Um erro econteceu aqui."
+}
+```
+
+A classe `Excecao` possui apenas uma propriedade, `mensagem`. Na prática `escreva(erro)` e `escreva(erro.mensagem)` irão escrever a mesma coisa (`"Um erro econteceu aqui."`).
+
+### Estendendo `Excecao`
+
+Espera-se que `Excecao` seja estendida quando necessário. Por exemplo:
+
+```js
+classe ErroA herda Excecao {
+    construtor(mensagem) { super("Erro A: " + mensagem) }
+}
+
+classe ErroB herda Excecao {
+    construtor(mensagem) { super("Erro B: " + mensagem) }
+}
+```
+
+Isso permite o uso de mais de um bloco `pegue` juntamente com um bloco `tente`:
+
+```js
+tente {
+    falhar ErroA("sou A")
+} pegue (ex: ErroB) {
+    escreva("B")
+} pegue (ex: ErroA) {
+    escreva(ex.mensagem)
+} pegue { // Caso geral: qualquer outra `Excecao`
+    escreva("genérico")
+}
+```
