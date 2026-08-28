@@ -635,6 +635,50 @@ var minhaListaCompreensao = [x * 4 para cada x em lista se x % 2 == 0]
 escreva(minhaListaCompreensao) // [8, 16]
 ```
 
+### Fatiamento por intervalo (`[início:fim:passo]`)
+
+Além do método `fatiar()`, Delégua também suporta fatiamento diretamente com colchetes, usando `:` para separar início, fim e passo (opcional), no estilo de outras linguagens como Python.
+
+```js
+var v = [1, 2, 3, 4, 5]
+escreva(v[1:4])   // "[2, 3, 4]"
+escreva(v[:3])    // "[1, 2, 3]", início omitido equivale a 0
+escreva(v[2:])    // "[3, 4, 5]", fim omitido vai até o final do vetor
+escreva(v[:])     // "[1, 2, 3, 4, 5]", cópia do vetor inteiro
+```
+
+O fim do intervalo é sempre exclusivo, ou seja, `v[1:4]` pega os elementos das posições 1, 2 e 3, sem incluir o da posição 4.
+
+Assim como no acesso normal por índice, posições negativas contam a partir do final do vetor:
+
+```js
+var v = [1, 2, 3, 4, 5]
+escreva(v[-3:])   // "[3, 4, 5]", equivale a v[v.tamanho() - 3:]
+escreva(v[:-2])   // "[1, 2, 3]", equivale a v[:v.tamanho() - 2]
+```
+
+É possível informar um terceiro valor, o passo, para pular elementos ou percorrer o vetor de trás para frente:
+
+```js
+var v = [1, 2, 3, 4, 5]
+escreva(v[::2])   // "[1, 3, 5]", pula de 2 em 2
+escreva(v[::-1])  // "[5, 4, 3, 2, 1]", vetor invertido
+```
+
+Se início ou fim ficarem fora do alcance do vetor, o fatiamento não lança erro: ele simplesmente retorna o que existir dentro do alcance válido (o mesmo comportamento de `fatiar()`).
+
+```js
+var v = [1, 2, 3]
+escreva(v[0:10])  // "[1, 2, 3]", fim além do tamanho é ajustado ao final do vetor
+```
+
+Fatiamento por intervalo também funciona com textos e tuplas, com a mesma sintaxe e regras:
+
+```js
+var nome = "arquivo.delegua"
+escreva(nome[-8:])  // ".delegua"
+```
+
 ## Dicionário
 
 Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor. Chaves podem ser acessadas ou por literais de texto entre colchetes (`dicionario['chave']`) ou por ponto seguido pelo nome da chave (`dicionario.chave`).
