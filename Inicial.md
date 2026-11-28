@@ -27,9 +27,11 @@ Alguns dialetos, como Égua Clássico e [Mapler](https://github.com/DesignLiquid
 
 ## Mecanismo de interpretação
 
-A interpretação e execução de código Delégua e demais dialetos, se feita por este núcleo, é executada usando JavaScript, uma conhecida linguagem de programação usada pela indústria. Pela universalidade de sua implementação, temos a capacidade de executar código Delégua em qualquer navegador de internet ou em qualquer ambiente Node.js, em qualquer sistema operacional. 
+A interpretação e execução de código Delégua e demais dialetos, se feita por este núcleo, é executada usando motores compatíveis com JavaScript, uma conhecida linguagem de programação usada pela indústria. Pela universalidade de sua implementação, temos a capacidade de executar código Delégua em qualquer navegador de internet ou em qualquer ambiente Node.js, em qualquer sistema operacional. Exemplos desses motores vivem em navegadores de internet, no Node.js, e em outros ambientes de execução com o Bun.
 
-O código fonte de Delégua é escrito em [TypeScript](https://www.typescriptlang.org/), um supergrupo de JavaScript, que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada (empacotamento). Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/) ou qualquer outra tecnologia que execute TypeScript diretamente.
+O código fonte de Delégua aqui neste núcleo é escrito em [TypeScript](https://www.typescriptlang.org/), um supergrupo de JavaScript, que é [transpilado](https://pt.stackoverflow.com/questions/189894/o-que-%C3%A9-transpila%C3%A7%C3%A3o) para JavaScript no momento em que uma nova versão de Delégua é lançada (empacotamento). Há também a interpretação direta em TypeScript quando desenvolvemos ou depuramos o motor da linguagem, usando [ts-node](https://typestrong.org/ts-node/) ou qualquer outra tecnologia que execute TypeScript diretamente.
+
+Esta não é a única implementação de Delégua. [Há também a implementação de Delégua nela mesma](https://github.com/DesignLiquido/delegua-delegua), que gera um programa binário, com um desempenho de execução bastante superior ao deste núcleo, e implementações feitas por desenvolvedores independentes, como o [CGD](https://github.com/FernandoTheDev/cgd). No entanto, essas implementações não executam em navegadores de internet, tendo seu uso direcionado para aplicações onde o desempenho é mais importante que a capacidade de executar em qualquer dispositivo. 
 
 # Aderência à Língua Portuguesa
 
@@ -46,7 +48,7 @@ A forma mais fácil de usar Delégua é pela aplicação [Delégua Web](https://
 
 A forma mais robusta de utilização é dentro do [Visual Studio Code](https://code.visualstudio.com) seja instalado no seu computador, seja nas versões Web. [Delégua vive dentro da extensão da Design Líquido](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode). Basta instalar o Visual Studio Code e a extensão para ter suporte total a Delégua. Ao abrir qualquer arquivo `.delegua`, se a extensão ainda não está instalada, o próprio Visual Studio Code aponta a extensão recomendada.
 
-Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-completo/blob/principal/README.md#usando-como-lair-leia-avalie-imprima-repita-em-console). 
+Uma terceira forma de utilização envolve a instalação do Node.js [e o pacote de Delégua para Node.js](https://www.npmjs.com/package/delegua). Programas podem ser executados por linha de comando, podendo ser parte de fluxos de automação, como o GitHub Actions. [Mais informações podem ser encontradas aqui](https://github.com/DesignLiquido/delegua-completo/blob/principal/README.md#usando-como-lair-leia-avalie-imprima-repita-em-console). 
 
 ## "Olá Mundo" em Delégua
 
