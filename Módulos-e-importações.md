@@ -82,7 +82,7 @@ O mesmo vale para variáveis e funções declaradas no escopo global de um módu
 
 Às vezes um módulo existe apenas para reunir nomes de outros módulos, de modo que quem o importa não precise saber onde cada nome foi realmente declarado. Neste caso, os nomes importados não são usados no módulo, e o aviso de importação não utilizada não faz sentido.
 
-Para isso, existe o sufixo `para re-exportacao` (ou `para re-exportação`, ou ainda `para reexportacao`):
+[A partir da versão 1.29.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.29.0), existe para isso o sufixo `para re-exportacao` (ou `para re-exportação`, ou ainda `para reexportacao`):
 
 ```js
 // Arquivo `formas.delegua`

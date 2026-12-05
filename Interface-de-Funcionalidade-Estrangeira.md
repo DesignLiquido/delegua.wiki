@@ -58,7 +58,7 @@ classe estrangeira Registro {
 }
 ```
 
-Toda classe estrangeira possui implicitamente o método `tamanhoEmBytes()`, que devolve um `inteiro` com o tamanho da estrutura na plataforma em que o programa executa, considerando o alinhamento de cada propriedade. É útil, por exemplo, para conferir se o leiaute da estrutura em Delégua é o mesmo da estrutura na biblioteca estrangeira:
+[A partir da versão 1.29.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.29.0), toda classe estrangeira possui implicitamente o método `tamanhoEmBytes()`, que devolve um `inteiro` com o tamanho da estrutura na plataforma em que o programa executa, considerando o alinhamento de cada propriedade. É útil, por exemplo, para conferir se o leiaute da estrutura em Delégua é o mesmo da estrutura na biblioteca estrangeira:
 
 ```js
 var tamanhoDelegua = Registro.tamanhoEmBytes()

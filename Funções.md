@@ -171,7 +171,7 @@ escreva(fibonacci(6)) // Escreve '8'.
 
 ## Retorno estruturado
 
-Quando o tipo de retorno de uma função é uma classe, `retorna` aceita uma lista de campos e valores entre chaves, em vez de uma chamada explícita ao construtor da classe:
+[A partir da versão 1.29.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.29.0), quando o tipo de retorno de uma função é uma classe, `retorna` aceita uma lista de campos e valores entre chaves, em vez de uma chamada explícita ao construtor da classe:
 
 ```js
 classe Ponto {
