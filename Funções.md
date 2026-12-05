@@ -168,3 +168,77 @@ funcao fibonacci(n) {
 
 escreva(fibonacci(6)) // Escreve '8'.
 ```
+
+## Retorno estruturado
+
+Quando o tipo de retorno de uma função é uma classe, `retorna` aceita uma lista de campos e valores entre chaves, em vez de uma chamada explícita ao construtor da classe:
+
+```js
+classe Ponto {
+    x: número
+    y: número
+
+    construtor(x: número, y: número) {
+        isto.x = x
+        isto.y = y
+    }
+}
+
+funcao origem(): Ponto {
+    retorna {
+        x: 0,
+        y: 0,
+    }
+}
+
+var p = origem()
+escreva(p.x, p.y) // Escreve '0 0'.
+```
+
+O código acima é equivalente a `retorna Ponto(0, 0)`. Cada campo corresponde a um parâmetro do construtor da classe, pelo nome, e não pela posição. Por isso, os campos podem ser escritos em qualquer ordem:
+
+```js
+funcao invertido(p: Ponto): Ponto {
+    retorna { y: p.x, x: p.y } // Equivale a `Ponto(p.y, p.x)`.
+}
+```
+
+A vírgula depois do último campo é opcional. O retorno estruturado também pode ser usado em métodos que devolvem a própria classe:
+
+```js
+classe Ponto {
+    x: número
+    y: número
+
+    construtor(x: número, y: número) {
+        isto.x = x
+        isto.y = y
+    }
+
+    trocado(): Ponto {
+        retorna { x: isto.y, y: isto.x }
+    }
+}
+```
+
+Campos que não existem no construtor, assim como parâmetros do construtor que ficaram de fora, levantam erro de avaliação sintática:
+
+```js
+funcao origem(): Ponto {
+    retorna { x: 0, z: 1 } // Erro: O construtor de 'Ponto' não tem parâmetro 'z'. Parâmetros: x, y.
+}
+
+funcao eixoX(): Ponto {
+    retorna { x: 0 } // Erro: Falta o campo 'y' no retorno estruturado de 'Ponto'.
+}
+```
+
+Se a classe é importada de outro módulo e seu construtor não é conhecido no momento da avaliação sintática, os valores são passados ao construtor na ordem em que os campos foram escritos.
+
+Se o tipo de retorno da função não é uma classe, as chaves continuam sendo um [dicionário](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#dicionário), como sempre foram:
+
+```js
+funcao dados(): dicionário {
+    retorna { "a": 1 } // Dicionário, não retorno estruturado.
+}
+```

@@ -16,6 +16,7 @@
 - [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es)
 - [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas)
 - [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos)
+- [Módulos e importações](https://github.com/DesignLiquido/delegua/wiki/M%C3%B3dulos-e-importa%C3%A7%C3%B5es)
 - [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
 - [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis)
 - [Asserções e testes unitários](https://github.com/DesignLiquido/delegua/wiki/Asser%C3%A7%C3%B5es-e-testes-unit%C3%A1rios)

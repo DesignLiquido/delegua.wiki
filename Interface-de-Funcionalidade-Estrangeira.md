@@ -43,3 +43,39 @@ escreva(LibM.potencia(2.0, 10.0))
 // fabs(-42.5) = 42.5
 escreva(LibM.valorAbsoluto(-42.5))
 ```
+
+# Estruturas estrangeiras e `tamanhoEmBytes()`
+
+Uma classe estrangeira também pode descrever uma estrutura de dados de outra linguagem, como uma `struct` de C, declarando apenas propriedades:
+
+```js
+classe estrangeira Registro {
+    marca: byte
+    valor: longo
+    ativo: lógico
+    fator: número
+    contagem: inteiro
+}
+```
+
+Toda classe estrangeira possui implicitamente o método `tamanhoEmBytes()`, que devolve um `inteiro` com o tamanho da estrutura na plataforma em que o programa executa, considerando o alinhamento de cada propriedade. É útil, por exemplo, para conferir se o leiaute da estrutura em Delégua é o mesmo da estrutura na biblioteca estrangeira:
+
+```js
+var tamanhoDelegua = Registro.tamanhoEmBytes()
+se tamanhoDelegua == Sondagem.tamanho_registro() {
+    escreva("Leiaute igual ao da biblioteca em C.")
+}
+```
+
+O método não precisa ser declarado, e não existe em classes que não são estrangeiras:
+
+```js
+classe Comum {
+    valor: inteiro
+}
+
+var c: Comum = Comum()
+escreva(c.tamanhoEmBytes()) // Erro: Método não encontrado na classe 'Comum': tamanhoEmBytes.
+```
+
+O cálculo do tamanho depende da plataforma alvo. Por isso, a implementação de `tamanhoEmBytes()` fica a cargo de quem executa ou compila o código, como a [compilação para código de máquina por LLVM](https://github.com/DesignLiquido/delegua/wiki/Compila%C3%A7%C3%A3o-para-c%C3%B3digo-de-m%C3%A1quina). O núcleo de Delégua reconhece o método e o tipa como `inteiro`, de modo que `var tamanho = Registro.tamanhoEmBytes()` é uma variável do tipo `inteiro`.
