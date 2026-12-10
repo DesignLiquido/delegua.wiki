@@ -1,16 +1,5 @@
-- [Estruturas de dados elementares](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares)
-- [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda)
-- [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores)
-- [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais)
-- [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o)
-- [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es)
-- [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas)
-- [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos)
-- [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es)
-- [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis)
-- [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos)
-- [Decoradores](https://github.com/DesignLiquido/delegua/wiki/Decoradores)
-- [Tradução para outras linguagens](https://github.com/DesignLiquido/delegua/wiki/Tradu%C3%A7%C3%A3o-para-outras-linguagens)
-- [Compilação para código de máquina](https://github.com/DesignLiquido/delegua/wiki/Compila%C3%A7%C3%A3o-para-c%C3%B3digo-de-m%C3%A1quina)
-- [Dialetos suportados em Delégua](https://github.com/DesignLiquido/delegua/wiki/Dialetos)
-- [Implementando Delégua na sua aplicação](https://github.com/DesignLiquido/delegua/wiki/Implementando-Del%C3%A9gua-na-sua-aplica%C3%A7%C3%A3o)
+**Experimente:** [Ambiente Web](https://designliquido.github.io/delegua-web) · [Extensão para VSCode](https://marketplace.visualstudio.com/items?itemName=designliquido.designliquido-vscode) ([Open VSX](https://open-vsx.org/extension/designliquido/designliquido-vscode)) · [Vídeos no YouTube](https://www.youtube.com/watch?v=PgKMZbUGFy8&list=PL6y10dwsUMhrklvoi1ihAHYagXaplFqs5)
+
+**Projeto:** [Código-fonte](https://github.com/DesignLiquido/delegua) · [Versões](https://github.com/DesignLiquido/delegua/releases) · [Encontrou um problema na linguagem ou nesta documentação? Abra uma _issue_](https://github.com/DesignLiquido/delegua/issues/new)
+
+Delégua é mantida pela [Design Líquido](https://github.com/DesignLiquido) e distribuída sob a licença MIT.
