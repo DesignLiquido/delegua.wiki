@@ -73,3 +73,28 @@ Em um terminal ou _prompt_, a saída-padrão é o próprio terminal. Para execut
 ## Próximos Passos
 
 A seguir, temos uma sugestão de quais tópicos seguir para um aprendizado sequencial da linguagem:
+
+1. [Estruturas de dados elementares](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares): variáveis, constantes e os tipos de dados básicos, como texto, número, vetor, dicionário e tupla;
+2. [Tipos e Inferência de variáveis](https://github.com/DesignLiquido/delegua/wiki/Tipos-e-Infer%C3%AAncia-de-vari%C3%A1veis): como Delégua deduz o tipo de cada variável;
+3. [Entrada e saída](https://github.com/DesignLiquido/delegua/wiki/Entrada-e-Sa%C3%ADda): como escrever e ler dados com `escreva()` e `leia()`;
+4. [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores): operações matemáticas, lógicas, de comparação e de atribuição;
+5. [Condicionais](https://github.com/DesignLiquido/delegua/wiki/Condicionais): `se`, `senão` e `escolha`;
+6. [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/La%C3%A7os-de-repeti%C3%A7%C3%A3o): `enquanto`, `fazer`, `para` e `para cada`;
+7. [Funções](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es): como declarar e chamar funções, com ou sem nome;
+8. [Funções nativas](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas): funções que já vêm com a linguagem, como conversões de tipos e operações sobre vetores;
+9. [Escopos](https://github.com/DesignLiquido/delegua/wiki/Escopos): onde cada variável existe e por quanto tempo;
+10. [Exceções](https://github.com/DesignLiquido/delegua/wiki/Exce%C3%A7%C3%B5es): como tratar e provocar erros com `tente`, `pegue` e `falhar`;
+11. [Módulos e importações](https://github.com/DesignLiquido/delegua/wiki/M%C3%B3dulos-e-importa%C3%A7%C3%B5es): como dividir um programa em vários arquivos e usar bibliotecas;
+12. [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orienta%C3%A7%C3%A3o-a-objetos): classes, propriedades, métodos, herança e interfaces;
+13. [Asserções e testes unitários](https://github.com/DesignLiquido/delegua/wiki/Asser%C3%A7%C3%B5es-e-testes-unit%C3%A1rios): como verificar que seu código faz o que deveria;
+14. [Decoradores](https://github.com/DesignLiquido/delegua/wiki/Decoradores).
+
+Para quem deseja ir além da linguagem em si, os tópicos a seguir tratam do ecossistema e da implementação de Delégua:
+
+- [Extensões e Bibliotecas](https://github.com/DesignLiquido/delegua/wiki/Extens%C3%B5es-e-Bibliotecas);
+- [Tradução para outras linguagens](https://github.com/DesignLiquido/delegua/wiki/Tradu%C3%A7%C3%A3o-para-outras-linguagens);
+- [Compilação para código de máquina](https://github.com/DesignLiquido/delegua/wiki/Compila%C3%A7%C3%A3o-para-c%C3%B3digo-de-m%C3%A1quina);
+- [Dialetos suportados em Delégua](https://github.com/DesignLiquido/delegua/wiki/Dialetos);
+- [Implementando Delégua na sua aplicação](https://github.com/DesignLiquido/delegua/wiki/Implementando-Del%C3%A9gua-na-sua-aplica%C3%A7%C3%A3o);
+- [Arquitetura de Delégua](https://github.com/DesignLiquido/delegua/wiki/Arquitetura-de-Del%C3%A9gua);
+- [Suporte à depuração](https://github.com/DesignLiquido/delegua/wiki/Suporte-%C3%A0-depura%C3%A7%C3%A3o).
