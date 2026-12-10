@@ -3,7 +3,7 @@ Delégua é uma linguagem puramente orientada a objetos, fortemente influenciada
 `Objeto` possui os seguintes métodos:
 
 - `tipo()`: devolve o tipo do objeto como `texto`. O tipo é o nome da classe;
-- `paraTexto()`: devolve uma representação do objeto como `texto`, o que pode ser útil para serialização de documentos. Também é o método chamado quando o objeto é mencionado em uma interpolação de texto; 
+- `paraTexto()`: devolve uma representação do objeto como `texto`, o que pode ser útil para serialização de documentos. Também é o método chamado sempre que o objeto precisa ser convertido para texto: em `escreva(objeto)`, em uma interpolação de texto, na concatenação com um texto (`"x" + objeto`) e em `texto(objeto)`; 
 - `éInstânciaDe()` (ou `eInstanciaDe()`): verifica a herança de um projeto, comparando com alguma outra classe;
 - `respondeA()`: dada uma propriedade ou método passado como parâmetro (`texto`), devolve `verdadeiro` se a propriedade ou método existe, e `falso` em caso contrário.
 
@@ -153,6 +153,43 @@ var teste = Teste();
 teste.testeFuncao();
 ```
 
+Propriedades que ainda não receberam valor começam com o valor padrão do seu tipo: `0` para números, `""` para textos e `falso` para lógicos. Propriedades de outros tipos, como vetores, dicionários e classes, começam com `nulo`.
+
+```js
+classe Teste {
+  n: inteiro
+  t: texto
+  l: logico
+  v: vetor
+}
+
+var teste = Teste()
+escreva(teste.n, teste.l, teste.v) // 0 falso nulo
+```
+
+Atribuir uma propriedade que não foi declarada na classe é um erro:
+
+```js
+classe Pessoa {
+  construtor() {
+    isto.nome = "Maria" // Erro: Propriedade "nome" não foi definida na declaração da classe Pessoa.
+  }
+}
+```
+
+Incremento, decremento e atribuições combinadas também funcionam com propriedades:
+
+```js
+classe Contador {
+  n: inteiro
+}
+
+var c = Contador()
+c.n += 5
+c.n++
+escreva(c.n) // 6
+```
+
 ### Customizando o acesso a propriedades
 
 Implicitamente, cada propriedade declarada possui dois métodos internos: `obter()` e `definir(valor: qualquer)`. Voltando ao exemplo mais simples de declaração de propriedades:
@@ -184,6 +221,34 @@ classe Teste {
     definir(valor) { isto._a = valor }
   }
 }
+```
+
+## Membros estáticos
+
+Propriedades e métodos que pertencem à classe, e não a cada instância, são declarados dentro de um bloco `estatico {}`. São acessados pelo nome da classe. Propriedades estáticas seguem as mesmas regras de valor padrão das propriedades comuns.
+
+```js
+classe C {
+  estatico {
+    total: inteiro
+
+    incrementa() {
+      C.total = C.total + 1
+    }
+  }
+}
+
+escreva(C.total) // 0
+C.incrementa()
+escreva(C.total) // 1
+```
+
+Métodos estáticos também podem ser chamados por meio de uma instância da classe:
+
+```js
+var c = C()
+c.incrementa()
+escreva(C.total) // 2
 ```
 
 ## Isto
@@ -256,6 +321,13 @@ classe Animal herda Objeto {}
 ```
 
 No entanto, tal construção é desnecessária, dado que toda classe automaticamente herda da classe primordial `Objeto`.
+
+A classe descendente pode ser declarada antes da classe ancestral no código. Herança circular (uma classe herdando, direta ou indiretamente, de si mesma) continua sendo um erro.
+
+```js
+classe Cachorro herda Animal {}
+classe Animal {}
+```
 
 Métodos públicos definidos na classe ancestral podem ser chamados por classes descendentes:
 
@@ -362,6 +434,21 @@ c.comer()
 c.mostrarEnergia() // "Au Au 10"
 escreva(a.energia) // Erro
 ```
+
+## Variáveis com tipo de classe
+
+Uma variável, argumento ou propriedade cujo tipo é uma classe aceita instâncias dessa classe e de suas descendentes, além de `nulo`. Qualquer outro valor gera erro de execução:
+
+```js
+classe P { }
+classe Q herda P { }
+
+var p: P = Q() // Ok
+p = nulo // Ok
+p = 1 // Erro: Variável 'p' é do tipo 'P' e não pode receber um valor do tipo 'número'.
+```
+
+Quando o tipo é uma [interface](#interfaces), o valor não é verificado.
 
 ## Abstrata
 

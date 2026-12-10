@@ -18,6 +18,22 @@ a = "2";
 escreva(a); // escreve 2 na saída
 ```
 
+Uma variável declarada sem tipo explícito pode receber valores de qualquer tipo. O tipo da variável acompanha o valor atual:
+
+```js
+var a = 1
+a = "x"
+escreva(a, tipo de a) // x texto
+```
+
+Declarar novamente uma variável que já existe no mesmo escopo substitui a declaração anterior, inclusive o tipo:
+
+```js
+var m = 1
+var m = "t"
+escreva(m) // t
+```
+
 # Constantes
 
 Constantes também armazenam um valor em memória, mas este valor não pode ser modificado até a finalização da execução.
@@ -46,6 +62,16 @@ escreva(g, h, i); // escreve na saída -> 10 Olá Mundo 15
 ```
 
 A quantidade de identificadores a esquerda tem que ser igual a quantidade de valores à direita, caso contrário é gerado erro na declaração das variáveis.
+
+Atribuição múltipla também funciona com variáveis já declaradas. Todos os valores à direita são avaliados antes de qualquer atribuição, o que permite, por exemplo, trocar os valores de duas variáveis sem uma variável auxiliar:
+
+```js
+var a, b = 1, 2
+a, b = b, a
+escreva(a, b) // 2 1
+```
+
+Veja mais detalhes em [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores#operador-de-atribuição).
 
 # Literais
 
@@ -85,6 +111,36 @@ var nome: qualquer = "Fernando"
 nome = 10 // Ok
 ```
 
+Algumas regras se aplicam a variáveis com tipo explícito:
+
+- `nulo` é aceito por qualquer tipo:
+
+```js
+var t: texto = "a"
+t = nulo // Ok
+```
+
+- Uma variável `inteiro` que recebe um número com parte decimal descarta a parte decimal:
+
+```js
+var d: inteiro = 2.5
+escreva(d) // 2
+```
+
+- Uma variável cujo tipo é uma classe aceita instâncias dessa classe e de suas subclasses. Veja mais em [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orientação-a-objetos#variáveis-com-tipo-de-classe).
+
+Tipos compostos também são verificados. Para vetores, cada elemento deve ser do tipo informado, inclusive em vetores de vetores (`inteiro[][]`). Para dicionários, o tipo das chaves e o tipo dos valores podem ser informados com `dicionario<tipo da chave, tipo do valor>`:
+
+```js
+var v: inteiro[] = [1, 2]
+v = [1, "a"] // Erro: Variável 'v' é do tipo 'inteiro[]' e não pode receber um valor do tipo 'vetor'.
+
+var m: inteiro[][] = [[1, 2], [3, 4]] // Ok
+
+var d: dicionario<texto, inteiro> = { "a": 1 }
+d = { "b": "x" } // Erro: Variável 'd' é do tipo 'dicionario<texto, inteiro>' e não pode receber um valor do tipo 'dicionário'.
+```
+
 No entanto, o uso de `qualquer` pode ser restrito se o código for compilado, e dependendo do compilador Delégua usado. Verifique com o fornecedor do compilador como é o suporte a `qualquer`. Pode ser que o código tenha que ser convertido antes de ser compilado. 
 
 Para converter variáveis ou constantes em outros tipos de dados, [veja aqui as funções disponíveis](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 
@@ -119,9 +175,23 @@ var minha_variavel = "Strogonoff"
 escreva("Eu gosto de ${minha_variavel}") // Escreverá "Eu gosto de Strogonoff"
 ```
 
+Cada valor interpolado é escrito da mesma forma que `escreva` o escreveria: textos aparecem sem aspas, dicionários e vetores aparecem na sua forma de texto e objetos de classes com o método `paraTexto()` usam o retorno desse método.
+
+```js
+var d = { "a": 1 }
+escreva("${d}") // {"a":1}
+```
+
 ### Métodos de texto
 
 Todos os métodos de texto podem ser acessados colocando um ponto ao final da variável, constante ou literal de texto. 
+
+Isto vale para todas as primitivas (métodos de texto, número, vetor, dicionário e tupla): chamar uma primitiva que não existe é um erro de sintaxe, e chamar uma primitiva com mais argumentos do que ela aceita é um erro de execução:
+
+```js
+"abc".iniciaCom("a") // Erro: Primitiva 'iniciaCom' não existe.
+"abc".maiusculo(1) // Erro: O método 'maiusculo' aceita no máximo 0 argumento(s), mas recebeu 1.
+```
 
 #### `aparar()`
 
@@ -370,23 +440,29 @@ var vetor1: qualquer[] = [1, "2"]
 var vetor2: número[] = [5, 4, 3, 2, 1]
 ```
 
-Vetores aumentam de tamanho dinamicamente, se necessário:
+O índice usado para acessar um elemento de um vetor é um número inteiro. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor. As mesmas regras valem tanto para ler quanto para escrever um elemento:
+
+```js
+var u = [1, 2]
+u[-1] += 5
+escreva(u) // [1, 7]
+```
+
+Escrever por índice só é possível em posições que já existem. Para aumentar o tamanho de um vetor, use [`adicionar()`](#adicionar) ou [`empilhar()`](#empilhar):
 
 ```js
 var vetor = [1, "2"]
-vetor[2] = 3
-escreva(vetor) // retorna [1, 2, 3]
+vetor[2] = 3 // Erro: Índice do vetor fora do intervalo.
+vetor.adicionar(3)
+escreva(vetor) // [1, '2', 3]
 ```
 
-Caso uma nova posição no vetor seja maior que o tamanho, todas as posições entre o último elemento anterior e o novo último elemento são preenchidas com `nulo`:
+Índices com parte decimal não são aceitos:
 
 ```js
-var vetor = [1, "2"]
-vetor[3] = 3
-escreva(vetor) // retorna [1, 2, nulo, 3]
+var vetor = [1, 2]
+vetor[0.5] = 3 // Erro: Somente inteiros podem ser usados para indexar um vetor.
 ```
-
-O índice usado para acessar um elemento de um vetor é um número inteiro. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor.
 
 Textos são também vetores de caracteres. Portanto, podem ser acessados usando índices:
 
@@ -421,6 +497,12 @@ var v = [7, 5, 3]
 escreva(v.concatenar([1, 2, 4])) // [7, 5, 3, 1, 2, 4]
 ```
 
+Mais de um vetor pode ser passado de uma vez:
+
+```js
+escreva([1].concatenar([2], [3])) // [1, 2, 3]
+```
+
 #### `empilhar()`
 
 Assim como `adicionar()`, adiciona um elemento ao final do vetor. Se o vetor fosse visto na vertical, como uma pilha de elementos, estaríamos empilhando o elemento no topo da pilha.
@@ -436,6 +518,12 @@ escreva(v) // [7, 5, 3]
 #### `encaixar()`
 
 Método usado para encaixar um vetor em uma determinada posição de outro vetor. Também pode ser usado para excluir elementos de um vetor. É equivalente ao método `splice()` para _arrays_ em JavaScript.
+
+Sem parâmetros, `encaixar()` não modifica o vetor:
+
+```js
+escreva([1, 2].encaixar()) // [1, 2]
+```
 
 Se usamos `encaixar` com apenas um parâmetro, este parâmetro é usado para indicar a nova posição inicial do vetor, devolvendo os ítens removidos antes dessa posição inicial:
 
@@ -595,11 +683,19 @@ escreva(vetor) // [1, 2]
 
 #### `somar()`
 
-Soma os elementos de um vetor. Os elementos precisam ser números.
+Soma os elementos de um vetor, seguindo as mesmas regras do operador `+`.
 
 ```js
 var vetor = [1, 2, 3, 4, 5]
 escreva(vetor.somar()) // 15
+```
+
+Valores lógicos contam como 1 (`verdadeiro`) ou 0 (`falso`). Se algum dos elementos for texto, o resultado é a concatenação dos elementos. A soma de um vetor vazio é zero.
+
+```js
+escreva([verdadeiro, verdadeiro, 3].somar()) // 5
+escreva(["a", verdadeiro].somar()) // averdadeiro
+escreva([].somar()) // 0
 ```
 
 #### `tamanho()`
@@ -672,6 +768,20 @@ var v = [1, 2, 3]
 escreva(v[0:10])  // "[1, 2, 3]", fim além do tamanho é ajustado ao final do vetor
 ```
 
+Início, fim e passo precisam ser números inteiros:
+
+```js
+var v = [1, 2, 3]
+escreva(v[0.5:2]) // Erro: Somente inteiros podem ser usados nos limites e no passo de um intervalo.
+```
+
+O resultado de um fatiamento é um novo vetor, então métodos de vetor podem ser chamados diretamente sobre ele:
+
+```js
+var v = [1, 2, 3]
+escreva(v[0:2].tamanho()) // 2
+```
+
 Fatiamento por intervalo também funciona com textos e tuplas, com a mesma sintaxe e regras:
 
 ```js
@@ -698,12 +808,34 @@ escreva(dicionario['a']); // 2
 escreva(dicionario.a); // também escreve 2
 ```
 
+Acessar uma chave que não existe devolve `nulo`:
+
+```js
+var d = { "a": 1, "b": 2 }
+escreva(d["z"]) // nulo
+```
+
 A partir da versão 0.39.1, apenas os seguintes tipos elementares são aceitos como chaves de dicionários:
 
 - Número
 - Texto
 - Lógico
 - Tupla
+
+`nulo` não pode ser usado como chave:
+
+```js
+var d = { nulo: 1 } // Erro: 'nulo' não pode ser usado como chave de dicionário.
+```
+
+Dicionários podem ser percorridos com `para cada`. Cada elemento é uma tupla com a chave e o valor. Veja mais em [Laços de repetição](https://github.com/DesignLiquido/delegua/wiki/Laços-de-repetição#para-cada).
+
+```js
+var d = { "a": 1, "b": 2 }
+para cada par em d {
+    escreva(par) // ("a", 1), depois ("b", 2)
+}
+```
 
 ### Métodos de dicionário
 
@@ -724,12 +856,31 @@ escreva(dici.contém('f')) // falso
 escreva(dici.contem('f')) // falso
 ```
 
+#### `itens()`
+
+Devolve um vetor de tuplas, cada uma com uma chave e seu valor.
+
+```js
+var dici = {'a': 1, 'b': 2}
+escreva(dici.itens()) // [("a", 1), ("b", 2)]
+```
+
 #### `remover()`
 
 ```js
 var dici = {'a': 1, 'b': 2}
 dici.remover('a')
 escreva(dici) // {'b': 2}
+```
+
+#### `tamanho()`
+
+Devolve o número de chaves do dicionário. A função nativa `tamanho()` também aceita dicionários.
+
+```js
+var dici = {'a': 1, 'b': 2}
+escreva(dici.tamanho()) // 2
+escreva(tamanho(dici)) // 2
 ```
 
 #### `valores()`
@@ -743,10 +894,66 @@ escreva(dici.valores()) // [1, 2]
 
 A partir da versão [0.32.0](https://github.com/DesignLiquido/delegua/releases/tag/0.32.0), Delégua passou a contar com o tipo de dado tupla. Tuplas são estruturas de dados semelhantes a listas, mas com uma diferença fundamental: elas são imutáveis. Isso significa que, uma vez que uma tupla é criada, seus elementos não podem ser alterados, adicionados ou removidos.
 
+Tuplas são declaradas com parênteses, e seus elementos são separados por `,`. A forma `[( )]` também é aceita:
+
 ```js
-var t = [(1, 2)]
+var t = (1, "a")
+var t2 = [(1, 2)]
+escreva(t) // (1, "a")
+escreva(tipo de t) // tupla
+```
+
+Elementos de tuplas são acessados por índice, da mesma forma que vetores, inclusive com índices negativos e com fatiamento por intervalo. O resultado de um fatiamento é outra tupla:
+
+```js
+var t = (1, "a")
 escreva(t[0]) // 1
-t[0] = 3 // Deve dar erro.
+escreva(t[-1]) // a
+escreva(t[0:1]) // (1)
+```
+
+Qualquer tentativa de modificar uma tupla é um erro de sintaxe:
+
+```js
+var t = (1, 2)
+t[0] = 3 // Erro
+t[0]++ // Erro: Não é possível modificar uma tupla. As tuplas são estruturas de dados imutáveis.
+t[0] += 5 // Erro: Não é possível modificar uma tupla. As tuplas são estruturas de dados imutáveis.
+```
+
+Tuplas podem ser percorridas com `para cada`, e também usadas em compreensão de listas:
+
+```js
+para cada x em (1, 2) {
+    escreva(x) // 1, depois 2
+}
+
+escreva([x * 2 para cada x em (1, 2, 3)]) // [2, 4, 6]
+```
+
+Duas tuplas são iguais se possuem os mesmos elementos, na mesma ordem:
+
+```js
+escreva((1, 2) == (1, 2)) // verdadeiro
+```
+
+Outras operações com tuplas:
+
+```js
+var t = (1, "a")
+escreva(t.tamanho()) // 2
+escreva(tamanho(t)) // 2
+escreva(texto((1, 2))) // (1, 2)
+escreva(["a", "b"].paraTupla()) // ("a", "b")
+escreva(tipo de clonar((1, 2))) // tupla
+```
+
+Atualmente, um vetor de tuplas não pode ser escrito diretamente como literal (`[(1, 2), (3, 4)]`). Como alternativa, declare as tuplas antes:
+
+```js
+var a = (1, 2)
+var b = (3, 4)
+var v = [a, b]
 ```
 
 ## Nulo
@@ -759,6 +966,8 @@ escreva(variavel); // retorna `nulo`, pois `variavel` não possui valor
 
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
 ```
+
+`nulo` não pode ser usado em operações aritméticas nem em comparações de ordem (`<`, `>`, `<=`, `>=`). A exceção é a concatenação com texto. Veja mais em [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores#nulo-em-operações).
 
 ## Comparação de igualdade
 

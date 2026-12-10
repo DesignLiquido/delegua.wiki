@@ -51,6 +51,28 @@ var a = "1";
 escreva(a); // escreve 1
 ```
 
+Já declarar novamente uma variável no mesmo escopo substitui a declaração anterior:
+
+```js
+var a = "1";
+var a = 2;
+escreva(a); // escreve 2
+```
+
+Funções têm seu próprio escopo. Parâmetros de uma função, inclusive seus tipos, existem apenas dentro dela, e não interferem em variáveis de mesmo nome fora da função:
+
+```js
+var x = "fora"
+
+funcao f(x: inteiro) {
+  retorna x
+}
+
+escreva(f(1)) // escreve 1
+escreva(x) // escreve fora
+x = "ainda texto" // Ok: o tipo `inteiro` do parâmetro não vale fora da função
+```
+
 A funcionalidade de escopos é implementada por uma pilha, comumente chamada de *pilha de escopos*. Cada elemento da pilha de escopos armazena:
 
 - As declarações daquele escopo;

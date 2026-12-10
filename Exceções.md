@@ -80,6 +80,16 @@ tente {
 
 A classe `Excecao` possui apenas uma propriedade, `mensagem`. Na prática `escreva(erro)` e `escreva(erro.mensagem)` irão escrever a mesma coisa (`"Um erro econteceu aqui."`).
 
+`falhar` também aceita objetos de qualquer classe. Se o objeto não for capturado por um `pegue` e não tiver uma propriedade `mensagem`, a mensagem de erro é a forma de texto do objeto, ou seja, o retorno de seu método `paraTexto()`. Se for capturado, o argumento de `pegue` recebe o próprio objeto:
+
+```js
+classe E {
+    paraTexto() { retorna "meu erro" }
+}
+
+falhar E() // Erro: meu erro
+```
+
 ### Estendendo `Excecao`
 
 Espera-se que `Excecao` seja estendida quando necessário. Por exemplo:

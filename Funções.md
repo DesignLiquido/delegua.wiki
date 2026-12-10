@@ -11,7 +11,7 @@ funcao principal() {
   escreva("sim!")
 }
 
-escreva(principal) // saídas <função principal>
+escreva(principal) // saídas <função nome=principal />
 ```
 
 Funções com nome são declaradas como variáveis e também vinculadas ao escopo local, como qualquer outra variável.
@@ -32,6 +32,41 @@ função soma3(a, b, c) {
 funcao multiplica3(a: numero, b: numero, c: numero) {
     retorna a * b * c
 }
+```
+
+## Argumentos com tipo
+
+Quando um argumento tem tipo, o valor passado precisa ser compatível com esse tipo. Algumas conversões são feitas automaticamente: um número com parte decimal passado a um argumento `inteiro` tem sua parte decimal descartada, e qualquer valor passado a um argumento `texto` é convertido para texto. Valores incompatíveis geram erro de execução:
+
+```js
+funcao g(x: inteiro) {
+    retorna x
+}
+
+escreva(g(1.7)) // 1
+escreva(g("a")) // Erro: O argumento 'x' da função 'g' é do tipo 'inteiro' e não pode receber um valor do tipo 'texto'.
+
+funcao h(t: texto) {
+    retorna t
+}
+
+escreva(h(verdadeiro)) // verdadeiro, como texto
+```
+
+As mesmas regras de [variáveis com tipo explícito](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados) valem para argumentos: `nulo` é aceito, tipos compostos como `inteiro[]` e `dicionario<texto, inteiro>` são verificados, e o argumento mantém seu tipo se receber outro valor dentro da função.
+
+Parâmetros existem apenas dentro do escopo da função. Eles não ficam visíveis fora dela, mesmo que exista uma variável com o mesmo nome no escopo de fora.
+
+## Valores padrão
+
+Argumentos podem ter valores padrão, usados quando a chamada não informa um valor para o argumento:
+
+```js
+funcao g(a, b = 2) {
+    retorna a + b
+}
+
+escreva(g(3)) // 5
 ```
 
 Se mais argumentos são necessários, ou ainda, se o número de argumentos for variável, até a versão 1.16.3, pode-se usar o operador `*` para indicar que todos os argumentos passados serão agregados a um único parâmetro na execução da função. Por exemplo:
@@ -101,6 +136,39 @@ var funcaoParaMapear = funcao(a) {
 escreva(mapear([5, 3], funcaoParaMapear))
 ```
 
+Uma função anônima atribuída a uma variável pode chamar a si mesma pelo nome da variável:
+
+```js
+var fat = funcao(n) {
+    se (n <= 1) { retorna 1 }
+    retorna n * fat(n - 1)
+}
+
+escreva(fat(5)) // 120
+```
+
+# Funções aninhadas
+
+Funções podem ser declaradas dentro de outras funções. Funções declaradas no mesmo escopo podem chamar umas às outras, independentemente da ordem de declaração:
+
+```js
+funcao fora(x) {
+    funcao par(n) {
+        se (n == 0) { retorna verdadeiro }
+        retorna impar(n - 1)
+    }
+
+    funcao impar(n) {
+        se (n == 0) { retorna falso }
+        retorna par(n - 1)
+    }
+
+    retorna par(x)
+}
+
+escreva(fora(4)) // verdadeiro
+```
+
 # Chamada de função
 
 Uma função que retorna dados como resultado. 
@@ -137,6 +205,31 @@ funcao principal() {
 
 var dado = principal() // `dado` recebe o valor `nulo` devido a nada ter sido retornado.
 escreva(dado) // Saída nula
+```
+
+O mesmo acontece com uma função que não usa `retorna`: seu resultado é `nulo`. Por exemplo, `mapear()` com uma função sem `retorna` produz um vetor de valores nulos.
+
+## Tipo de retorno
+
+O tipo de retorno de uma função pode ser informado após os parênteses dos argumentos. O valor retornado segue as mesmas regras de conversão dos argumentos com tipo, e um valor incompatível gera erro de execução:
+
+```js
+funcao g(x): inteiro {
+    retorna x
+}
+
+escreva(g(2.5)) // 2
+escreva(g("a")) // Erro: A função 'g' deve retornar um valor do tipo 'inteiro', mas retornou um valor do tipo 'texto'.
+```
+
+Escrever uma função mostra seus argumentos e seu tipo de retorno:
+
+```js
+funcao g(x: inteiro): inteiro {
+    retorna x
+}
+
+escreva(g) // <função nome=g argumentos=<x: inteiro> retorna=<inteiro> />
 ```
 
 `retorna` pode opcionalmente utilizar parênteses:

@@ -29,6 +29,17 @@ escreva(a) // Escreverá 'Texto'
 escreva(a, 1, 2, 3) // Escreverá 'Texto' 1 2 3
 ```
 
+Quando há mais de um argumento, os valores são separados por um espaço. Espaços no início e no final de cada texto são preservados:
+
+```js
+escreva("x  ")      // Escreverá 'x  '
+escreva("a", "b  ") // Escreverá 'a b  '
+```
+
+Objetos de classes que possuem o método `paraTexto()` são escritos usando o retorno desse método. Veja mais em [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orientação-a-objetos).
+
+Se o argumento de `escreva()` for diretamente uma atribuição, como em `escreva(x = 2)`, o que é escrito é a representação da atribuição, e não o valor atribuído. Para escrever o valor, faça a atribuição antes de `escreva()`.
+
 ## Interpolação de variáveis em `escreva()`
 
 Em Delégua, `escreva()` suporta interpolação de variáveis. Por exemplo:
@@ -36,6 +47,14 @@ Em Delégua, `escreva()` suporta interpolação de variáveis. Por exemplo:
 ```js
 var comidaFavorita = 'strogonoff'
 escreva("Minha comida favorita é ${comidaFavorita}")
+```
+
+Cada valor interpolado é escrito da mesma forma que `escreva()` o escreveria sozinho. Por exemplo, um texto com aspas é escrito sem escapes, e um dicionário é escrito na sua forma de texto:
+
+```js
+var s = 'a"b'
+var d = { "a": 1 }
+escreva("${s} ${d}") // Escreverá a"b {"a":1}
 ```
 
 # `leia()`

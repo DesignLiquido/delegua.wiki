@@ -14,11 +14,19 @@ delegua> a
 {"valor":1,"tipo":"número"}
 ```
 
-Uma vez inferido, o tipo da variável não muda até o final da execução.
+Quando a variável é declarada sem tipo explícito, o tipo inferido acompanha cada novo valor atribuído a ela:
+
+```js
+var a = 1
+a = "x"
+escreva(tipo de a) // texto
+```
+
+Já uma variável declarada com tipo explícito (`var a: número = 1`) mantém esse tipo até o final da execução, e só aceita valores compatíveis com ele. Veja mais em [Tipos de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados).
 
 ## `tipo de`
 
-Para obter o tipo de uma variável, podemos usar a expressão `tipo de`.
+Para obter o tipo de uma variável, podemos usar a expressão `tipo de`. Para variáveis sem tipo explícito, o tipo devolvido é o do valor atual da variável.
 
 ```js
 var a = 1

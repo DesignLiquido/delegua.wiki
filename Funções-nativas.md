@@ -120,8 +120,9 @@ escreva(copia[0]['x'])     // Imprime: 99
 ```js
 var original = tupla([1, 2])
 var copia = clonar(original)
-escreva(copia.primeiro)   // Imprime: 1
-escreva(copia.segundo)    // Imprime: 2
+escreva(copia[0])         // Imprime: 1
+escreva(copia[1])         // Imprime: 2
+escreva(tipo de copia)    // Imprime: tupla
 ```
 
 #### Clonar Estruturas Complexas
@@ -158,7 +159,7 @@ escreva(copia == nulo)  // Imprime: verdadeiro
 ```js
 var original = []
 var copia = clonar(original)
-copia[0] = 1
+copia.adicionar(1)
 escreva(tamanho(original))  // Imprime: 0
 escreva(tamanho(copia))     // Imprime: 1
 ```
@@ -175,6 +176,19 @@ var testeTexto = "111";
 
 escreva(111 + inteiro(testeTexto));
 // 222
+```
+
+## `logico`, ou `lógico`
+
+Converte um valor qualquer em um valor lógico. Textos vazios, o texto `"falso"`, o número zero e `nulo` são convertidos para `falso`. Os demais valores são convertidos para `verdadeiro`.
+
+```js
+escreva(logico(""))      // falso
+escreva(logico("falso")) // falso
+escreva(logico(0))       // falso
+escreva(logico(nulo))    // falso
+escreva(logico("x"))     // verdadeiro
+escreva(lógico(1))       // verdadeiro
 ```
 
 ## `numero`, ou `número`
@@ -209,6 +223,12 @@ var testeNumero = 123;
 
 escreva("123" + texto(testeNumero));
 // 123123
+```
+
+O resultado é o mesmo que `escreva` usaria para o valor. Por exemplo, tuplas são escritas entre parênteses, e objetos de classes que possuem o método `paraTexto()` usam o retorno desse método:
+
+```js
+escreva(texto((1, 2))) // (1, 2)
 ```
 
 # Funções para vetores
@@ -283,7 +303,7 @@ paraCada(vetor, fn);
 
 ## `tamanho`
 
-Retorna o número de elementos que compõem um vetor.
+Retorna o número de elementos que compõem um vetor, um texto, uma tupla ou um dicionário. Para dicionários, retorna o número de chaves.
 
 ```js
 // Vetor de strings
@@ -315,5 +335,13 @@ escreva(todosEmCondicao(meuVetor, f2)) // falso, pois `f2` retorna `falso` para 
 Transforma um vetor em uma tupla. Vetor deve ter entre 2 e 10 elementos.
 
 ```js
-escreva(tupla([1, 2, 3, 4])) // Saída: {"primeiro":1,"segundo":2,"terceiro":3,"quarto":4}
+escreva(tupla([1, 2, 3, 4])) // Saída: (1, 2, 3, 4)
 ```
+
+Vetores também possuem o método `paraTupla()`, com o mesmo efeito:
+
+```js
+escreva(["a", "b"].paraTupla()) // Saída: ("a", "b")
+```
+
+Veja mais sobre tuplas em [Estruturas de dados elementares](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tupla).

@@ -76,6 +76,14 @@ para (; verdadeiro; ) {
 }
 ```
 
+O inicializador pode declarar mais de uma variável, usando [atribuição múltipla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#atribuição-múltipla):
+
+```js
+para (var i, j = 0, 10; i < j; i = i + 1) {
+    // bloco de escopo
+}
+```
+
 A partir da versão 0.53.0, `para` pode ser usada para retornar um vetor de resultados. Por exemplo:
 
 ```js
@@ -112,7 +120,17 @@ para cada elemento em a {
 }
 ```
 
-Listas e dicionários são iteráveis em Delégua. Para dicionários, a variável de iteração recebe uma dupla cujo primeiro elemento é uma chave e o segundo elemento é o valor.
+Vetores, textos, tuplas e dicionários são iteráveis em Delégua. O valor depois de `em` (ou `de`) pode ser qualquer expressão: uma variável, um literal, uma chamada de função, etc.
+
+```js
+para cada x em (1, 2) {
+    escreva(x) // Saída:
+               // 1
+               // 2
+}
+```
+
+Para dicionários, a variável de iteração recebe uma tupla cujo primeiro elemento é uma chave e o segundo elemento é o valor. Os elementos podem ser acessados por índice ou por `primeiro` e `segundo`:
 
 ```js
 para cada elemento em {"a": 1, "b": 2, "c": 3} {
@@ -122,6 +140,11 @@ para cada elemento em {"a": 1, "b": 2, "c": 3} {
 // a: 1
 // b: 2
 // c: 3
+
+para cada elemento em {"a": 1, "b": 2, "c": 3} {
+    escreva('${elemento[0]}: ${elemento[1]}')
+}
+// Mesmo resultado.
 ```
 
 Adicionalmente, `para cada` pode desestruturar chave e valor da iteração com dicionário da seguinte forma:

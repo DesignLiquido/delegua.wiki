@@ -104,3 +104,37 @@ escolha 2 {
         escreva("Sem opção correspondente");
 }
 ```
+
+O valor de cada `caso` pode ser qualquer expressão, inclusive uma variável:
+
+```js
+var alvo = 3
+escolha 3 {
+    caso alvo:
+        escreva("encontrado") // Escreve "encontrado"
+    padrao:
+        escreva("não encontrado")
+}
+```
+
+Os blocos de `caso` e `padrao` aceitam qualquer instrução, inclusive declarações de variáveis:
+
+```js
+escolha 5 {
+    caso 1:
+        escreva("um")
+    padrao:
+        var mensagem = "outro"
+        escreva(mensagem) // Escreve "outro"
+}
+```
+
+Dentro do bloco de `escolha`, toda instrução precisa estar dentro de um `caso` ou de um `padrao`. Caso contrário, temos um erro de sintaxe:
+
+```js
+escolha 1 {
+    escreva("aqui não") // Erro: Esperado 'caso' ou 'padrao' no escopo do 'escolha'.
+    caso 1:
+        escreva("um")
+}
+```

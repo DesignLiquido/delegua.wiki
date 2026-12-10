@@ -30,6 +30,8 @@ E alguns operadores adicionais:
 * `+=` – Adição com atribuição;
 * `-=` – Subtração com atribuição;
 * `%=` – Resto da divisão (módulo) com atribuição;
+* `**=` – Exponenciação com atribuição;
+* `\=` – Divisão inteira com atribuição;
 * `++` - Incremento de literal ou variável;
 * `--` - Decremento de literal ou variável.
 * `?:` - Operador de coalescência de nulo (operador Elvis)
@@ -69,6 +71,21 @@ escreva(a) // Escreve 3
 
 Em resumo, quando o operador aparece antes da variável, o incremento/decremento é feito antes de o valor da variável ou literal ser resolvido. Quando aparece depois, o valor é resolvido primeiro e o incremento ocorre depois.
 
+Incremento e decremento também funcionam com elementos de vetores e dicionários, e com propriedades de objetos:
+
+```js
+var v = [1, 2]
+v[0]++
+escreva(v) // [2, 2]
+
+var p = Ponto() // Uma classe com uma propriedade `n`, cujo valor é 5
+p.n++
+++p.n
+escreva(p.n) // 7
+```
+
+Elementos de tuplas não podem ser incrementados ou decrementados, porque [tuplas são imutáveis](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tupla).
+
 Por isso, especificamente para literais, a construção abaixo não é válida:
 
 ```js
@@ -85,7 +102,7 @@ var b = ++3
 
 Usado para atribuir valores a variáveis. É representado pelo símbolos `=` ou `<-`.
 
-Os operandos do lado esquerdo precisam ser variáveis. Os operandos do lado direito podem ser literais, variáveis, chamadas de função, operações matemáticas, etc.
+Os operandos do lado esquerdo precisam ser variáveis, elementos de vetores ou dicionários, ou propriedades de objetos. Os operandos do lado direito podem ser literais, variáveis, chamadas de função, operações matemáticas, etc.
 
 ```js
 var numero;
@@ -102,6 +119,48 @@ Para atribuir múltiplos valores na mesma linha, separe os valores por vírgula.
 var a, b, c = 1, 2, 3
 a, b, c = '3', 4 + 5, leia('Digite c:')
 ```
+
+Todos os valores à direita são avaliados antes de qualquer atribuição. Por isso, é possível trocar valores de variáveis sem uma variável auxiliar:
+
+```js
+var a, b = 1, 2
+a, b = b, a
+escreva(a, b) // 2 1
+```
+
+## Atribuição como valor
+
+Uma atribuição também é uma expressão, cujo valor é o valor atribuído. Isso permite encadear atribuições, ou usar uma atribuição entre parênteses dentro de outra expressão:
+
+```js
+var x, a = 0, 0
+x = a = 7
+escreva(x, a) // 7 7
+
+escreva(1 + (x = 6)) // 7
+
+var v = [1, 2]
+var z = v[0] = 9
+escreva(z, v) // 9 [9, 2]
+```
+
+A exceção é `escreva`: quando o argumento de `escreva` é diretamente uma atribuição, o que é escrito é a representação da atribuição, e não o valor atribuído. Para escrever o valor, use parênteses em uma expressão, ou faça a atribuição antes.
+
+## Atribuição combinada com operação
+
+Os operadores `+=`, `-=`, `*=`, `/=`, `\=`, `%=` e `**=` combinam uma operação com a atribuição. Funcionam com variáveis, elementos de vetores e dicionários (inclusive aninhados) e propriedades de objetos:
+
+```js
+var x = 2
+x **= 3
+escreva(x) // 8
+
+var d = { "a": [1] }
+d["a"][0] += 1
+escreva(d) // {"a":[2]}
+```
+
+O alvo da atribuição é avaliado apenas uma vez. Por exemplo, em `v[proximo()] += 1`, a função `proximo()` é chamada uma única vez.
 
 ## Desestruturação
 
@@ -239,12 +298,18 @@ São operadores tolerantes com operandos de tipos diferentes:
 * `==` – Igual a;
 * `!=` – Diferente de.
 
-Os operadores a seguir não são tolerantes com operandos de tipos diferentes e requerem que ambos os operandos sejam números:
+Os operadores a seguir não são tolerantes com operandos de tipos diferentes e requerem que ambos os operandos sejam números, ou que ambos sejam textos:
 
 * `>=` – Maior ou igual que;
 * `<=` – Menor ou igual que;
 * `>` – Maior que;
 * `<` – Menor que.
+
+Textos são comparados em ordem lexicográfica:
+
+```js
+escreva("a" < "b") // verdadeiro
+```
 
 ## Igual a
 
@@ -306,6 +371,26 @@ verdadeiro // verdadeiro
 nulo // falso
 falso // falso
 ```
+
+# Nulo em operações
+
+`nulo` não pode ser operando de operações aritméticas, de incremento e decremento, nem de comparações de ordem. Nestes casos, Delégua emite um erro de execução:
+
+```js
+escreva(1 + nulo) // Erro: Operando nulo em operação aritmética '+'.
+escreva(nulo < 1) // Erro: Operando nulo em comparação '<'.
+
+var j = nulo
+j++ // Erro: Operando nulo em operação aritmética '++'.
+```
+
+A exceção é a concatenação com texto, em que `nulo` é escrito como `nulo`:
+
+```js
+escreva("valor: " + nulo) // valor: nulo
+```
+
+Comparações de igualdade (`==` e `!=`) com `nulo` continuam permitidas. Para usar um valor padrão no lugar de `nulo`, veja o operador Elvis, a seguir.
 
 # Operadores de coalescência de nulo
 
