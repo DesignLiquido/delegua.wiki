@@ -2,7 +2,7 @@ Inferência de tipos foi implementada pela primeira vez em Delégua na versão 0
 
 ```js
 var a = 1 // Infere o tipo como 'número'
-var b = 'texto' // Infere o tipo como 'texto'
+var b = "texto" // Infere o tipo como 'texto'
 ```
 
 [No modo LAIR](https://github.com/DesignLiquido/delegua#usando-como-lair-leia-avalie-imprima-repita-em-console), podemos verificar a variável e o resultado da inferência:
@@ -31,4 +31,6 @@ Para obter o tipo de uma variável, podemos usar a expressão `tipo de`. Para va
 ```js
 var a = 1
 escreva(tipo de a) // "número"
+escreva(tipo de "a") // "texto"
+escreva(tipo de 'a') // "caractere"
 ```

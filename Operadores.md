@@ -117,7 +117,7 @@ Para atribuir múltiplos valores na mesma linha, separe os valores por vírgula.
 
 ```js
 var a, b, c = 1, 2, 3
-a, b, c = '3', 4 + 5, leia('Digite c:')
+a, b, c = "3", 4 + 5, leia("Digite c:")
 ```
 
 Todos os valores à direita são avaliados antes de qualquer atribuição. Por isso, é possível trocar valores de variáveis sem uma variável auxiliar:
@@ -367,7 +367,7 @@ Todos os tipos de dados, exceto nulos e falsos, possuem valor lógico verdadeiro
 verdadeiro // verdadeiro
 [] // verdadeiro
 
-1 == '1' // falso, devido à disparidade de tipos
+1 == "1" // falso, devido à disparidade de tipos
 nulo // falso
 falso // falso
 ```
@@ -410,23 +410,23 @@ Delégua implementa os operadores `em` e `contém` (ou a forma não acentuada `c
 * Retorna `verdadeiro` se o valor da esquerda é uma chave dentro do valor da direita, caso o valor da direita seja um dicionário. Caso contrário, retorna `falso`.
 
 ```js
-'a' em ['b']; // falso
-'b' em ['b']; // verdadeiro
-'c' em 'abc'; // verdadeiro
-'chave' em {'chave': 'valor'}; // verdadeiro
-'valor' em {'chave': 'valor'}; // falso
+"a" em ["b"]; // falso
+"b" em ["b"]; // verdadeiro
+"c" em "abc"; // verdadeiro
+"chave" em {"chave": "valor"}; // verdadeiro
+"valor" em {"chave": "valor"}; // falso
 ```
 
 `contém` também suporta a forma negada (`não contém`, ou sua forma não acentuada `nao contem`):
 
 
 ```js
-'a' contém ['b']; // falso
-'a' contem ['b']; // falso
-'b' contém ['b']; // verdadeiro
-'a' não contém ['b']; // verdadeiro
-'b' não contém ['b']; // falso
-'b' nao contem ['b']; // falso
+"a" contém ["b"]; // falso
+"a" contem ["b"]; // falso
+"b" contém ["b"]; // verdadeiro
+"a" não contém ["b"]; // verdadeiro
+"b" não contém ["b"]; // falso
+"b" nao contem ["b"]; // falso
 ```
 # Operadores bit a bit
 

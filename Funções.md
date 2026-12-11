@@ -69,6 +69,18 @@ funcao g(a, b = 2) {
 escreva(g(3)) // 5
 ```
 
+O valor padrão pode ser qualquer expressão, inclusive chamadas de funções, operadores ternários e o operador Elvis, e pode usar os parâmetros anteriores:
+
+```js
+funcao h(a, b = a, c = a * 2, d = a > 0 ? "positivo" : "não positivo") {
+    retorna [a, b, c, d]
+}
+
+escreva(h(5)) // [5, 5, 10, "positivo"]
+```
+
+O valor padrão é avaliado a cada chamada em que o argumento não é informado. A única expressão não aceita é a atribuição: `funcao f(a = x = 1) { }` é um erro de sintaxe.
+
 Se mais argumentos são necessários, ou ainda, se o número de argumentos for variável, até a versão 1.16.3, pode-se usar o operador `*` para indicar que todos os argumentos passados serão agregados a um único parâmetro na execução da função. Por exemplo:
 
 ```js

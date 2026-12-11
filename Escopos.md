@@ -95,12 +95,12 @@ var meuDicionario = {
         "quatro": 5
     }
 }
-var meuSegundoDicionario = meuDicionario['tres']
-meuSegundoDicionario['quatro'] = 7
-escreva(meuDicionario['tres'])
+var meuSegundoDicionario = meuDicionario["tres"]
+meuSegundoDicionario["quatro"] = 7
+escreva(meuDicionario["tres"])
 ```
 
-Antes da versão 0.47.0, a primeira versão de Delégua que implementa o montão, a última linha imprimiria `{'quatro': 5}` na saída padrão. Isto porque toda passagem de dados para variáveis era por valor. Já a partir da versão 0.47.0 de Delégua, o valor impresso para `escreva(meuDicionario['tres'])` será `{'quatro': 7}`, assim como `escreva(meuSegundoDicionario)`. 
+Antes da versão 0.47.0, a primeira versão de Delégua que implementa o montão, a última linha imprimiria `{"quatro":5}` na saída padrão. Isto porque toda passagem de dados para variáveis era por valor. Já a partir da versão 0.47.0 de Delégua, o valor impresso para `escreva(meuDicionario["tres"])` será `{"quatro":7}`, assim como `escreva(meuSegundoDicionario)`. 
 
 Vetores passaram a ser registrados no montão na versão [1.1.0](https://github.com/DesignLiquido/delegua/releases/tag/1.1.0) de Delégua, e classes na versão 1.6.0. 
 
@@ -111,9 +111,9 @@ A partir da [versão 0.33.0](https://github.com/DesignLiquido/delegua/releases/t
 O exemplo a seguir ocorre ao utilizarmos funções da biblioteca [`delegua-arquivos`](https://github.com/DesignLiquido/delegua-arquivos):
 
 ```js
-const arquivos = importar('arquivos')
-tendo arquivos.abrir('meu-arquivo.txt') como a {
-    a.escrever('123')
+const arquivos = importar("arquivos")
+tendo arquivos.abrir("meu-arquivo.txt") como a {
+    a.escrever("123")
 } // Ao executar o fechamento de escopo, o arquivo é fechado para escrita e a variável `a` descartada.
 ```
 

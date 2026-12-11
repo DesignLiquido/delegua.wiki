@@ -4,7 +4,7 @@ Delégua fornece instruções `se`, `senão se` e `senão` para um fluxo condici
 
 ```js
 se verdadeiro {
-  escreva('sim'); // Escreva "sim"
+  escreva("sim"); // Escreva "sim"
 }
 ```
 
@@ -18,21 +18,21 @@ Se a instrução `se` não for executada e nenhuma instrução `senão se` tamb�
 // Escreva "correspondente 2"
 var a = 2;
 se a == 1 {
-  escreva('correspondente 1');
+  escreva("correspondente 1");
 } senao se a == 2 {
-  escreva('correspondente 2');
+  escreva("correspondente 2");
 } senao {
-  escreva('sem valor correspondente');
+  escreva("sem valor correspondente");
 }
 
 // Escreva "sem comparação"
 var a = 3;
 se a == 1 {
-  escreva('correspondente 1');
+  escreva("correspondente 1");
 } senao se a == 2 {
-  escreva('correspondente 2');
+  escreva("correspondente 2");
 } senao {
-  escreva('Sem valor correspondente');
+  escreva("Sem valor correspondente");
 }
 ```
 
@@ -138,3 +138,5 @@ escolha 1 {
         escreva("um")
 }
 ```
+
+Apenas esse erro é informado: os `caso` e o `padrao` seguintes são analisados normalmente, sem erros em cascata.

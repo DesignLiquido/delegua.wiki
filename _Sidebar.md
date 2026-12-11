@@ -5,6 +5,7 @@
   - [Atribuição múltipla](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#atribuição-múltipla)
   - [Tipos de dados](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados)
     - [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto)
+    - [Caractere](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere)
     - [Número, Inteiro, Longo, Real e Decimal](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#n%C3%BAmero-inteiro-longo-real-e-decimal)
     - [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gico)
     - [Vetor](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetor)

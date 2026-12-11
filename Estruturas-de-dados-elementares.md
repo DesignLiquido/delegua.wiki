@@ -82,6 +82,7 @@ Literais são todas e quaisquer construções que representam valores fixos no c
 Delégua trabalha com os seguintes tipos de dados:
 
 - [Texto](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#texto);
+- [Caractere](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere);
 - [Número](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#número);
 - [Nulo](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#nulo);
 - [Lógico, Binário ou Booleano](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#l%C3%B3gico);
@@ -133,12 +134,21 @@ Tipos compostos também são verificados. Para vetores, cada elemento deve ser d
 
 ```js
 var v: inteiro[] = [1, 2]
-v = [1, "a"] // Erro: Variável 'v' é do tipo 'inteiro[]' e não pode receber um valor do tipo 'vetor'.
+v = [1, "a"] // Erro: Elementos de 'v' devem ser do tipo 'inteiro', e não 'texto' (posição 1).
 
 var m: inteiro[][] = [[1, 2], [3, 4]] // Ok
+m = [[1], [2, "b"]] // Erro: Elementos de 'm[1]' devem ser do tipo 'inteiro', e não 'texto' (posição 1).
 
 var d: dicionario<texto, inteiro> = { "a": 1 }
-d = { "b": "x" } // Erro: Variável 'd' é do tipo 'dicionario<texto, inteiro>' e não pode receber um valor do tipo 'dicionário'.
+d = { "b": "x" } // Erro: Elementos de 'd' devem ser do tipo 'inteiro', e não 'texto' (chave "b").
+
+var e_: dicionario<inteiro, texto> = { "a": "b" } // Erro: Chaves de 'e_' devem ser do tipo 'inteiro', e não 'texto' (chave "a").
+```
+
+A mensagem de erro aponta o primeiro elemento, chave ou valor incompatível, com sua posição (em vetores) ou sua chave (em dicionários). Em estruturas aninhadas, o nome indica onde está o problema, como `m[1]` ou `d["a"]`. O mesmo vale para argumentos de funções com tipo composto. Se o valor nem sequer é um vetor ou dicionário, a mensagem é a geral:
+
+```js
+var v: inteiro[] = 5 // Erro: Variável 'v' é do tipo 'inteiro[]' e não pode receber um valor do tipo 'número'.
 ```
 
 No entanto, o uso de `qualquer` pode ser restrito se o código for compilado, e dependendo do compilador Delégua usado. Verifique com o fornecedor do compilador como é o suporte a `qualquer`. Pode ser que o código tenha que ser convertido antes de ser compilado. 
@@ -147,19 +157,21 @@ Para converter variáveis ou constantes em outros tipos de dados, [veja aqui as 
 
 ## Texto
 
-Variáveis do tipo texto são expressas com `" "` ou `' '`.
+Textos são escritos entre aspas duplas, `" "`:
 
 ```js
 var texto = "abc";
-var texto2 = 'abc';
-var texto3: texto = 'abc';
+var texto2: texto = "abc";
 ```
 
-Por definição, variáveis e literais do tipo texto são [vetores]((https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetores)), ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro):
+Aspas simples, `' '`, são para um único [caractere](#caractere). Um texto com mais de um caractere entre aspas simples (`'abc'`) ainda é aceito como texto, mas o analisador semântico emite um aviso sugerindo aspas duplas: `Aspas simples são para um único caractere. Use aspas duplas para textos: "abc".`
+
+Por definição, variáveis e literais do tipo texto são [vetores](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#vetor) de caracteres, ou seja, podem ter seus elementos acessados por um índice, que pode ser positivo ou negativo. Se positivo, a busca pelo valor é feita da esquerda para a direita (do primeiro elemento até o último). Se negativo, a busca é feita da direita para a esquerda (do último elemento até o primeiro). Cada elemento é um `caractere`:
 
 ```js
 escreva("abc"[0]); // a
 escreva(texto[-1]); // c
+escreva(tipo de texto[0]); // caractere
 ```
 
 Caso a posição não exista, a linguagem devolverá um erro de execução.
@@ -236,7 +248,7 @@ Transforma um texto em um vetor de outros textos, separando cada parte do texto 
 
 ```js
 var t = "um dois três"
-t.dividir(' ') // ['um','dois','três']
+t.dividir(" ") // ["um", "dois", "três"]
 ```
 
 #### `encontrar()`
@@ -344,6 +356,48 @@ var t2 = "Tudo em Minúsculo"
 escreva(t1.tudoMinusculo()) // verdadeiro
 escreva(t2.tudoMinusculo()) // falso
 ```
+
+## Caractere
+
+Um caractere é um texto de exatamente uma letra, símbolo ou emoji, escrito entre aspas simples. O mesmo valor entre aspas duplas é um texto:
+
+```js
+var c = 'a'
+escreva(tipo de c)   // caractere
+escreva(tipo de "a") // texto
+var d: caractere = "b" // Ok: um texto de uma letra é aceito
+var e_: caractere = "bc" // Erro
+```
+
+Indexar um texto, ou percorrê-lo com `para cada`, produz caracteres:
+
+```js
+para cada letra em "oi" {
+    escreva(tipo de letra) // caractere, depois caractere
+}
+```
+
+Um caractere se comporta como um texto de uma letra: pode ser concatenado, comparado com textos, usado com `em`, como chave de dicionário, passado para parâmetros do tipo `texto` e usar os [métodos de texto](#métodos-de-texto):
+
+```js
+escreva('a' + "bc")        // abc
+escreva('a' == "a")        // verdadeiro
+escreva('b' em "abc")      // verdadeiro
+escreva('a'.maiusculo())   // A
+var d = { 'k': 1 }
+escreva(d["k"])            // 1
+```
+
+Ao ser escrito sozinho, um caractere aparece sem aspas. Dentro de vetores e tuplas, aparece entre aspas simples, enquanto textos aparecem entre aspas duplas:
+
+```js
+escreva('a')           // a
+escreva(['a', "bc"])   // ['a', "bc"]
+```
+
+Para converter um valor em caractere, use a função [`caractere()`](https://github.com/DesignLiquido/delegua/wiki/Funções-nativas#caractere).
+
+O tipo `caractere` foi implementado em Delégua. Os dialetos continuam tratando aspas simples como texto.
 
 ## Número, Inteiro, Longo, Real e Decimal
 
@@ -454,7 +508,7 @@ Escrever por índice só é possível em posições que já existem. Para aument
 var vetor = [1, "2"]
 vetor[2] = 3 // Erro: Índice do vetor fora do intervalo.
 vetor.adicionar(3)
-escreva(vetor) // [1, '2', 3]
+escreva(vetor) // [1, "2", 3]
 ```
 
 Índices com parte decimal não são aceitos:
@@ -464,11 +518,11 @@ var vetor = [1, 2]
 vetor[0.5] = 3 // Erro: Somente inteiros podem ser usados para indexar um vetor.
 ```
 
-Textos são também vetores de caracteres. Portanto, podem ser acessados usando índices:
+Textos são também vetores de [caracteres](#caractere). Portanto, podem ser acessados usando índices:
 
 ```js
 var texto = "abc"
-var texto2 = 'abc'
+var texto2 = "abc"
 
 escreva("abc"[0]) // a
 escreva(texto[-1]) // c
@@ -530,7 +584,7 @@ Se usamos `encaixar` com apenas um parâmetro, este parâmetro é usado para ind
 ```js
 var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
 var alimentos = frutas.encaixar(1)
-escreva(alimentos) // ['maçã']
+escreva(alimentos) // ["maçã"]
 escreva(frutas) // ["banana", "morango", "laranja", "uva"]
 ```
 
@@ -539,7 +593,7 @@ Se usamos `encaixar` com dois parâmetros, o primeiro parâmetro indica a posiç
 ```js
 var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
 var alimentos = frutas.encaixar(0, 3)
-escreva(alimentos) // ['maçã', 'banana', 'morango', 'uva']
+escreva(alimentos) // ["maçã", "banana", "morango", "uva"]
 ```
 
 Se usamos `encaixar` com três ou mais parâmetros, o primeiro parâmetro indica a posição inicial em que a operação deve ocorrer, o segundo parâmetro indica quantos ítens são excluídos a partir da posição inicial, e os demais parâmetros indicam quais elementos devem ser inseridos no lugar da posição inicial.
@@ -548,7 +602,7 @@ Se usamos `encaixar` com três ou mais parâmetros, o primeiro parâmetro indica
 var frutas = ["maçã", "banana", "morango", "laranja", "uva"]
 var alimentos = frutas.encaixar(3, 1, "abacate", "caqui")
 escreva(frutas) // ["laranja"]
-escreva(alimentos) // ['maçã', 'banana', 'morango', 'abacate', 'caqui', 'uva']
+escreva(alimentos) // ["maçã", "banana", "morango", "abacate", "caqui", "uva"]
 ```
 
 #### `fatiar()`
@@ -601,7 +655,7 @@ Junta os elementos de um vetor em um texto. O argumento do método é o separado
 
 ```js
 var v = [1, 2, 3]
-escreva(v.juntar(':')) // "1:2:3", um texto.
+escreva(v.juntar(":")) // "1:2:3", um texto.
 ```
 
 Se não for fornecido um argumento, vírgula é considerado como o separador padrão.
@@ -791,20 +845,20 @@ escreva(nome[-8:])  // ".delegua"
 
 ## Dicionário
 
-Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor. Chaves podem ser acessadas ou por literais de texto entre colchetes (`dicionario['chave']`) ou por ponto seguido pelo nome da chave (`dicionario.chave`).
+Dicionários são estruturas que contêm uma chave de identificação única e um valor associado a ela: não existem dois elementos distintos em um dicionário com a mesma chave, mas duas chaves diferentes podem ter um mesmo valor. Chaves podem ser acessadas ou por literais de texto entre colchetes (`dicionario["chave"]`) ou por ponto seguido pelo nome da chave (`dicionario.chave`).
 
 ```js
 var dicionario = {}; // declarando dicionário vazio
-dicionario = {'a':'b'}; // atribuindo um dicionário à variável
-escreva(dicionario['a']); // 'b'
+dicionario = {"a":"b"}; // atribuindo um dicionário à variável
+escreva(dicionario["a"]); // b
 escreva(dicionario.a); // também escreve 'b'
 
 var dicionario = {};
-dicionario['a'] = 'b'; // retorna novo dicionário {'a':'b'}
+dicionario["a"] = "b"; // retorna novo dicionário {"a":"b"}
 
-var dicionario = {'a': 1};
-dicionario['a'] = 2; // retorna novo dicionário {'a': 2}
-escreva(dicionario['a']); // 2
+var dicionario = {"a": 1};
+dicionario["a"] = 2; // retorna novo dicionário {"a":2}
+escreva(dicionario["a"]); // 2
 escreva(dicionario.a); // também escreve 2
 ```
 
@@ -842,18 +896,18 @@ para cada par em d {
 #### `chaves()`
 
 ```js
-var dici = {'a': 1, 'b': 2}
-escreva(dici.chaves()) // ['a', 'b']
+var dici = {"a": 1, "b": 2}
+escreva(dici.chaves()) // ["a", "b"]
 ```
 
 #### `contém()` ou `contem()`
 
 ```js
-var dici = {'a': 1, 'b': 2}
-escreva(dici.contém('a')) // verdadeiro
-escreva(dici.contem('a')) // verdadeiro
-escreva(dici.contém('f')) // falso
-escreva(dici.contem('f')) // falso
+var dici = {"a": 1, "b": 2}
+escreva(dici.contém("a")) // verdadeiro
+escreva(dici.contem("a")) // verdadeiro
+escreva(dici.contém("f")) // falso
+escreva(dici.contem("f")) // falso
 ```
 
 #### `itens()`
@@ -861,15 +915,15 @@ escreva(dici.contem('f')) // falso
 Devolve um vetor de tuplas, cada uma com uma chave e seu valor.
 
 ```js
-var dici = {'a': 1, 'b': 2}
+var dici = {"a": 1, "b": 2}
 escreva(dici.itens()) // [("a", 1), ("b", 2)]
 ```
 
 #### `remover()`
 
 ```js
-var dici = {'a': 1, 'b': 2}
-dici.remover('a')
+var dici = {"a": 1, "b": 2}
+dici.remover("a")
 escreva(dici) // {'b': 2}
 ```
 
@@ -878,7 +932,7 @@ escreva(dici) // {'b': 2}
 Devolve o número de chaves do dicionário. A função nativa `tamanho()` também aceita dicionários.
 
 ```js
-var dici = {'a': 1, 'b': 2}
+var dici = {"a": 1, "b": 2}
 escreva(dici.tamanho()) // 2
 escreva(tamanho(dici)) // 2
 ```
@@ -886,7 +940,7 @@ escreva(tamanho(dici)) // 2
 #### `valores()`
 
 ```js
-var dici = { 'a': 1, 'b': 2}
+var dici = { "a": 1, "b": 2}
 escreva(dici.valores()) // [1, 2]
 ```
 
@@ -910,6 +964,16 @@ var t = (1, "a")
 escreva(t[0]) // 1
 escreva(t[-1]) // a
 escreva(t[0:1]) // (1)
+```
+
+Os dez primeiros elementos de qualquer tupla também podem ser acessados por nome: `primeiro`, `segundo`, `terceiro`, `quarto`, `quinto`, `sexto`, `setimo` (ou `sétimo`), `oitavo`, `nono` e `decimo` (ou `décimo`). Elementos depois do décimo são acessados apenas por índice:
+
+```js
+var t = (1, "a", verdadeiro)
+escreva(t.primeiro) // 1
+escreva(t.terceiro) // verdadeiro
+escreva(tupla([10, 20]).segundo) // 20
+escreva(t.quarto) // Erro: A tupla possui 3 elementos e não tem o elemento 'quarto'.
 ```
 
 Qualquer tentativa de modificar uma tupla é um erro de sintaxe:

@@ -24,9 +24,9 @@ Exemplos:
 
 ```js
 escreva(1) // Escreverá 1
-var a = 'Texto'
-escreva(a) // Escreverá 'Texto'
-escreva(a, 1, 2, 3) // Escreverá 'Texto' 1 2 3
+var a = "Texto"
+escreva(a) // Escreverá Texto
+escreva(a, 1, 2, 3) // Escreverá Texto 1 2 3
 ```
 
 Quando há mais de um argumento, os valores são separados por um espaço. Espaços no início e no final de cada texto são preservados:
@@ -35,6 +35,17 @@ Quando há mais de um argumento, os valores são separados por um espaço. Espa�
 escreva("x  ")      // Escreverá 'x  '
 escreva("a", "b  ") // Escreverá 'a b  '
 ```
+
+Dentro de vetores, tuplas e dicionários, textos são escritos entre aspas duplas, e [caracteres](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere) entre aspas simples:
+
+```js
+escreva([1, "2", 3])       // Escreverá [1, "2", 3]
+escreva((1, "a"))          // Escreverá (1, "a")
+escreva({ "a": "b" })      // Escreverá {"a":"b"}
+escreva(["a", 'b'])        // Escreverá ["a", 'b']
+```
+
+Em Pituguês, textos dentro de vetores continuam escritos entre aspas simples, como em Python.
 
 Objetos de classes que possuem o método `paraTexto()` são escritos usando o retorno desse método. Veja mais em [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orientação-a-objetos).
 
@@ -45,14 +56,14 @@ Se o argumento de `escreva()` for diretamente uma atribuição, como em `escreva
 Em Delégua, `escreva()` suporta interpolação de variáveis. Por exemplo:
 
 ```js
-var comidaFavorita = 'strogonoff'
+var comidaFavorita = "strogonoff"
 escreva("Minha comida favorita é ${comidaFavorita}")
 ```
 
 Cada valor interpolado é escrito da mesma forma que `escreva()` o escreveria sozinho. Por exemplo, um texto com aspas é escrito sem escapes, e um dicionário é escrito na sua forma de texto:
 
 ```js
-var s = 'a"b'
+var s = "a\"b"
 var d = { "a": 1 }
 escreva("${s} ${d}") // Escreverá a"b {"a":1}
 ```
@@ -63,7 +74,7 @@ Para ler dados da entrada do usuário, você pode usar o método `leia()`, que a
 
 ```js
 var teste = leia()
-escreva('Resultado: ' + teste)
+escreva("Resultado: " + teste)
 ```
 
 O retorno de `leia()` é _sempre_ um literal do tipo texto. Se precisar converter em outro tipo, [use uma das funções nativas da nossa biblioteca padrão](https://github.com/DesignLiquido/delegua/wiki/Fun%C3%A7%C3%B5es-nativas#convers%C3%B5es-de-tipos). 

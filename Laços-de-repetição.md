@@ -134,7 +134,7 @@ Para dicionários, a variável de iteração recebe uma tupla cujo primeiro elem
 
 ```js
 para cada elemento em {"a": 1, "b": 2, "c": 3} {
-    escreva('${elemento.primeiro}: ${elemento.segundo}')
+    escreva("${elemento.primeiro}: ${elemento.segundo}")
 }
 // Resultado:
 // a: 1
@@ -142,7 +142,7 @@ para cada elemento em {"a": 1, "b": 2, "c": 3} {
 // c: 3
 
 para cada elemento em {"a": 1, "b": 2, "c": 3} {
-    escreva('${elemento[0]}: ${elemento[1]}')
+    escreva("${elemento[0]}: ${elemento[1]}")
 }
 // Mesmo resultado.
 ```
@@ -151,7 +151,7 @@ Adicionalmente, `para cada` pode desestruturar chave e valor da iteração com d
 
 ```js
 para cada {chave, valor} em {"a": 1, "b": 2, "c": 3} {
-    escreva('${chave}: ${valor}')
+    escreva("${chave}: ${valor}")
 }
 // Resultado:
 // a: 1

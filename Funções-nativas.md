@@ -79,40 +79,40 @@ escreva(copia[1][0])     // Imprime: 99
 ### Clonar Dicionários
 
 ```js
-var original = {'nome': 'João', 'idade': 30}
+var original = {"nome": "João", "idade": 30}
 var copia = clonar(original)
-copia['idade'] = 25
-escreva(original['idade'])  // Imprime: 30
-escreva(copia['idade'])     // Imprime: 25
+copia["idade"] = 25
+escreva(original["idade"])  // Imprime: 30
+escreva(copia["idade"])     // Imprime: 25
 ```
 
 #### Clonar Dicionários Aninhados
 
 ```js
 var original = {
-    'pessoa': {
-        'nome': 'Maria',
-        'endereco': {
-            'cidade': 'São Paulo'
+    "pessoa": {
+        "nome": "Maria",
+        "endereco": {
+            "cidade": "São Paulo"
         }
     }
 }
 var copia = clonar(original)
-var enderecoCopia = copia['pessoa']['endereco']
-enderecoCopia['cidade'] = 'Rio de Janeiro'
-escreva(original['pessoa']['endereco']['cidade'])  // Imprime: São Paulo
-escreva(copia['pessoa']['endereco']['cidade'])      // Imprime: Rio de Janeiro
+var enderecoCopia = copia["pessoa"]["endereco"]
+enderecoCopia["cidade"] = "Rio de Janeiro"
+escreva(original["pessoa"]["endereco"]["cidade"])  // Imprime: São Paulo
+escreva(copia["pessoa"]["endereco"]["cidade"])      // Imprime: Rio de Janeiro
 ```
 
 #### Clonar Vetores com Objetos
 
 ```js
-var original = [{'x': 1}, {'y': 2}]
+var original = [{"x": 1}, {"y": 2}]
 var copia = clonar(original)
 var primeiro = copia[0]
-primeiro['x'] = 99
-escreva(original[0]['x'])  // Imprime: 1
-escreva(copia[0]['x'])     // Imprime: 99
+primeiro["x"] = 99
+escreva(original[0]["x"])  // Imprime: 1
+escreva(copia[0]["x"])     // Imprime: 99
 ```
 
 #### Clonar Tuplas
@@ -121,7 +121,7 @@ escreva(copia[0]['x'])     // Imprime: 99
 var original = tupla([1, 2])
 var copia = clonar(original)
 escreva(copia[0])         // Imprime: 1
-escreva(copia[1])         // Imprime: 2
+escreva(copia.segundo)    // Imprime: 2
 escreva(tipo de copia)    // Imprime: tupla
 ```
 
@@ -130,20 +130,20 @@ escreva(tipo de copia)    // Imprime: tupla
 ```js
 var original = [
     {
-        'dados': [1, 2, 3],
-        'nome': 'Lista A'
+        "dados": [1, 2, 3],
+        "nome": "Lista A"
     },
     {
-        'dados': [4, 5],
-        'nome': 'Lista B'
+        "dados": [4, 5],
+        "nome": "Lista B"
     }
 ]
 var copia = clonar(original)
 var primeiro = copia[0]
-var dadosCopia = primeiro['dados']
+var dadosCopia = primeiro["dados"]
 dadosCopia[0] = 99
-escreva(original[0]['dados'][0])  // Imprime: 1
-escreva(copia[0]['dados'][0])     // Imprime: 99
+escreva(original[0]["dados"][0])  // Imprime: 1
+escreva(copia[0]["dados"][0])     // Imprime: 99
 ```
 
 #### Clonar Valores Nulos
@@ -165,6 +165,16 @@ escreva(tamanho(copia))     // Imprime: 1
 ```
 
 # Conversões de tipos
+
+## `caractere`
+
+Converte um valor em [caractere](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere). O valor, escrito como texto, deve ter exatamente um caractere.
+
+```js
+escreva(tipo de caractere("a")) // caractere
+escreva(caractere(7))           // 7
+caractere("ab") // Erro: Não é possível converter o texto 'ab' para caractere: o texto deve ter exatamente um caractere.
+```
 
 ## `inteiro`
 
