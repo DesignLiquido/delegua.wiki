@@ -148,7 +148,7 @@ A exceção é `escreva`: quando o argumento de `escreva` é diretamente uma atr
 
 ## Atribuição combinada com operação
 
-Os operadores `+=`, `-=`, `*=`, `/=`, `\=`, `%=` e `**=` combinam uma operação com a atribuição. Funcionam com variáveis, elementos de vetores e dicionários (inclusive aninhados) e propriedades de objetos:
+Os operadores `+=`, `-=`, `*=`, `/=`, `\=`, `%=` e `**=` combinam uma operação com a atribuição. Funcionam com variáveis, elementos de vetores e dicionários (inclusive aninhados) e propriedades de objetos. O operador `**=` existe [a partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0):
 
 ```js
 var x = 2

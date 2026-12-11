@@ -69,7 +69,7 @@ funcao g(a, b = 2) {
 escreva(g(3)) // 5
 ```
 
-O valor padrão pode ser qualquer expressão, inclusive chamadas de funções, operadores ternários e o operador Elvis, e pode usar os parâmetros anteriores:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), o valor padrão pode ser qualquer expressão, inclusive chamadas de funções, operadores ternários e o operador Elvis, e pode usar os parâmetros anteriores:
 
 ```js
 funcao h(a, b = a, c = a * 2, d = a > 0 ? "positivo" : "não positivo") {

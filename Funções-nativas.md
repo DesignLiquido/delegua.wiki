@@ -168,7 +168,7 @@ escreva(tamanho(copia))     // Imprime: 1
 
 ## `caractere`
 
-Converte um valor em [caractere](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere). O valor, escrito como texto, deve ter exatamente um caractere.
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), converte um valor em [caractere](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere). O valor, escrito como texto, deve ter exatamente um caractere.
 
 ```js
 escreva(tipo de caractere("a")) // caractere
@@ -190,7 +190,7 @@ escreva(111 + inteiro(testeTexto));
 
 ## `logico`, ou `lógico`
 
-Converte um valor qualquer em um valor lógico. Textos vazios, o texto `"falso"`, o número zero e `nulo` são convertidos para `falso`. Os demais valores são convertidos para `verdadeiro`.
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), converte um valor qualquer em um valor lógico. Textos vazios, o texto `"falso"`, o número zero e `nulo` são convertidos para `falso`. Os demais valores são convertidos para `verdadeiro`.
 
 ```js
 escreva(logico(""))      // falso

@@ -36,7 +36,7 @@ escreva("x  ")      // Escreverá 'x  '
 escreva("a", "b  ") // Escreverá 'a b  '
 ```
 
-Dentro de vetores, tuplas e dicionários, textos são escritos entre aspas duplas, e [caracteres](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere) entre aspas simples:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), dentro de vetores, tuplas e dicionários, textos são escritos entre aspas duplas, e [caracteres](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere) entre aspas simples:
 
 ```js
 escreva([1, "2", 3])       // Escreverá [1, "2", 3]

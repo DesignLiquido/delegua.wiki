@@ -130,7 +130,7 @@ escreva(d) // 2
 
 - Uma variável cujo tipo é uma classe aceita instâncias dessa classe e de suas subclasses. Veja mais em [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orientação-a-objetos#variáveis-com-tipo-de-classe).
 
-Tipos compostos também são verificados. Para vetores, cada elemento deve ser do tipo informado, inclusive em vetores de vetores (`inteiro[][]`). Para dicionários, o tipo das chaves e o tipo dos valores podem ser informados com `dicionario<tipo da chave, tipo do valor>`:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), tipos compostos também são verificados. Para vetores, cada elemento deve ser do tipo informado, inclusive em vetores de vetores (`inteiro[][]`). Para dicionários, o tipo das chaves e o tipo dos valores podem ser informados com `dicionario<tipo da chave, tipo do valor>`:
 
 ```js
 var v: inteiro[] = [1, 2]
@@ -359,7 +359,7 @@ escreva(t2.tudoMinusculo()) // falso
 
 ## Caractere
 
-Um caractere é um texto de exatamente uma letra, símbolo ou emoji, escrito entre aspas simples. O mesmo valor entre aspas duplas é um texto:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), um caractere é um texto de exatamente uma letra, símbolo ou emoji, escrito entre aspas simples. O mesmo valor entre aspas duplas é um texto:
 
 ```js
 var c = 'a'
@@ -929,7 +929,7 @@ escreva(dici) // {'b': 2}
 
 #### `tamanho()`
 
-Devolve o número de chaves do dicionário. A função nativa `tamanho()` também aceita dicionários.
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), devolve o número de chaves do dicionário. A função nativa `tamanho()` também aceita dicionários.
 
 ```js
 var dici = {"a": 1, "b": 2}
@@ -966,7 +966,7 @@ escreva(t[-1]) // a
 escreva(t[0:1]) // (1)
 ```
 
-Os dez primeiros elementos de qualquer tupla também podem ser acessados por nome: `primeiro`, `segundo`, `terceiro`, `quarto`, `quinto`, `sexto`, `setimo` (ou `sétimo`), `oitavo`, `nono` e `decimo` (ou `décimo`). Elementos depois do décimo são acessados apenas por índice:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), os dez primeiros elementos de qualquer tupla também podem ser acessados por nome: `primeiro`, `segundo`, `terceiro`, `quarto`, `quinto`, `sexto`, `setimo` (ou `sétimo`), `oitavo`, `nono` e `decimo` (ou `décimo`). Elementos depois do décimo são acessados apenas por índice:
 
 ```js
 var t = (1, "a", verdadeiro)
