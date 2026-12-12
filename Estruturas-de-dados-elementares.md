@@ -415,6 +415,33 @@ O maior número inteiro em Delégua é 9007199254740991 (2⁵³ - 1), e o menor 
 
 Há também o tipo `longo` usado para números inteiros bem grandes. Longos normalmente não podem ser convertidos de volta para `número`, porque números ocupam 64 bytes de tamanho, e longos são de tamanho de bytes variável. 
 
+### Notação científica
+
+[A partir da versão 1.31.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.0), números também podem ser escritos em notação científica, usando `e` ou `E` seguido de um expoente inteiro (com sinal `+` ou `-` opcional):
+
+```js
+var mil = 1e3
+var milhao = 1E6
+var pequeno = 2.5e-3
+var positivo = 1e+3
+var negativo = -1e3
+
+escreva(mil)      // 1000
+escreva(milhao)   // 1000000
+escreva(pequeno)  // 0.0025
+escreva(positivo) // 1000
+escreva(negativo) // -1000
+```
+
+A notação científica também funciona dentro de [interpolações de texto](#interpolação-de-texto) e em expressões aritméticas:
+
+```js
+escreva(1e2 + 5e1)  // 150
+escreva("${1e3}")   // 1000
+```
+
+O expoente precisa ter ao menos um dígito. Literais incompletos como `1e`, `1e+` ou `1e-` geram um erro léxico.
+
 ### Métodos de número
 
 Todos os métodos de número podem ser acessados colocando um ponto ao final da variável, constante ou literal de número. 
