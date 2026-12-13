@@ -53,7 +53,23 @@ funcao h(t: texto) {
 escreva(h(verdadeiro)) // verdadeiro, como texto
 ```
 
-As mesmas regras de [variáveis com tipo explícito](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados) valem para argumentos: `nulo` é aceito, tipos compostos como `inteiro[]` e `dicionario<texto, inteiro>` são verificados, e o argumento mantém seu tipo se receber outro valor dentro da função.
+As mesmas regras de [variáveis com tipo explícito](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-de-dados) valem para argumentos: tipos de referência (`texto`, vetores, dicionários e classes) aceitam `nulo`, escalares exigem `?` (`inteiro?`, `lógico?` etc.) para aceitar `nulo`, tipos compostos como `inteiro[]` e `dicionario<texto, inteiro>` são verificados, e o argumento mantém seu tipo se receber outro valor dentro da função.
+
+Vetores são armazenados no montão e, portanto, passados **por referência** — inclusive quando passados a um parâmetro tipado como `T[]` (por exemplo, um vetor de `número` passado a um parâmetro `inteiro[]` mantém a mesma referência). Quando quiser passar uma cópia independente, use [`clonar()`](https://github.com/DesignLiquido/delegua/wiki/Funções-nativas#clonar):
+
+```js
+var guardado: inteiro[] = []
+funcao guardar(v: inteiro[]) { guardado = v }
+
+var v = [1, 2]
+guardar(v)
+v[0] = 9
+escreva(guardado[0]) // 9 (mesma referência)
+
+guardar(clonar(v))
+v[0] = 5
+escreva(guardado[0]) // 9 (cópia independente)
+```
 
 Parâmetros existem apenas dentro do escopo da função. Eles não ficam visíveis fora dela, mesmo que exista uma variável com o mesmo nome no escopo de fora.
 
@@ -232,6 +248,18 @@ funcao g(x): inteiro {
 
 escreva(g(2.5)) // 2
 escreva(g("a")) // Erro: A função 'g' deve retornar um valor do tipo 'inteiro', mas retornou um valor do tipo 'texto'.
+```
+
+[A partir da versão 1.31.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), tanto parâmetros quanto tipos de retorno aceitam [tipos escalares anuláveis](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-escalares-anuláveis) com `?`:
+
+```js
+funcao buscar(x: inteiro?): inteiro? {
+    se x == nulo { retorna nulo }
+    retorna x + 1
+}
+
+escreva(buscar(nulo))       // nulo
+escreva(buscar(4) ?: 0)     // 5
 ```
 
 Escrever uma função mostra seus argumentos e seu tipo de retorno:

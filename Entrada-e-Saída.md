@@ -36,13 +36,13 @@ escreva("x  ")      // Escreverá 'x  '
 escreva("a", "b  ") // Escreverá 'a b  '
 ```
 
-[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), dentro de vetores, tuplas e dicionários, textos são escritos entre aspas duplas, e [caracteres](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere) entre aspas simples:
+[A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), dentro de vetores, tuplas e dicionários, textos são escritos entre aspas duplas, e [caracteres](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#caractere) entre aspas simples. [A partir da versão 1.31.1](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), dicionários também são escritos com espaços após `:` e `,`, de forma coerente com vetores e tuplas:
 
 ```js
-escreva([1, "2", 3])       // Escreverá [1, "2", 3]
-escreva((1, "a"))          // Escreverá (1, "a")
-escreva({ "a": "b" })      // Escreverá {"a":"b"}
-escreva(["a", 'b'])        // Escreverá ["a", 'b']
+escreva([1, "2", 3])          // Escreverá [1, "2", 3]
+escreva((1, "a"))             // Escreverá (1, "a")
+escreva({ "a": [1, "b"] })    // Escreverá {"a": [1, "b"]}
+escreva(["a", 'b'])           // Escreverá ["a", 'b']
 ```
 
 Em Pituguês, textos dentro de vetores continuam escritos entre aspas simples, como em Python.
@@ -65,7 +65,7 @@ Cada valor interpolado é escrito da mesma forma que `escreva()` o escreveria so
 ```js
 var s = "a\"b"
 var d = { "a": 1 }
-escreva("${s} ${d}") // Escreverá a"b {"a":1}
+escreva("${s} ${d}") // Escreverá a"b {"a": 1}
 ```
 
 # `leia()`

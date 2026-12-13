@@ -112,9 +112,15 @@ var nome: qualquer = "Fernando"
 nome = 10 // Ok
 ```
 
-Algumas regras se aplicam a variáveis com tipo explícito:
+Algumas regras se aplicam a variáveis e constantes com tipo explícito:
 
-- `nulo` é aceito por qualquer tipo:
+- [A partir da versão 1.30.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.1), o tipo do valor inicial também é verificado na própria declaração `var` ou `const` (inclusive para valores devolvidos em tempo de execução por funções no interpretador; no compilador `delegua-llvm`, incompatibilidades estáticas são apontadas pelo analisador semântico):
+
+```js
+var x: inteiro = "a" // Erro: Variável 'x' é do tipo 'inteiro' e não pode receber um valor do tipo 'texto'.
+```
+
+- Tipos de referência (`texto`, vetores, dicionários e classes) aceitam `nulo`:
 
 ```js
 var t: texto = "a"
@@ -129,6 +135,30 @@ escreva(d) // 2
 ```
 
 - Uma variável cujo tipo é uma classe aceita instâncias dessa classe e de suas subclasses. Veja mais em [Orientação a objetos](https://github.com/DesignLiquido/delegua/wiki/Orientação-a-objetos#variáveis-com-tipo-de-classe).
+
+### Tipos escalares anuláveis
+
+[A partir da versão 1.31.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), tipos escalares (`inteiro`, `número`, `real`/`decimal`, `longo`, `lógico` e `caractere`) **não** aceitam `nulo` por padrão. Para permitir `nulo`, adicione `?` ao tipo base (`inteiro?`, `número?`, `real?`, `longo?`, `lógico?`, `caractere?`):
+
+```js
+var a: inteiro = nulo     // Erro: Tipo 'inteiro' não aceita 'nulo'.
+var b: inteiro? = nulo    // Ok
+var c: inteiro            // Começa com o valor padrão: 0 (0n para longo, falso para lógico)
+var d: inteiro?           // Começa com nulo
+var y: inteiro = b        // Erro: Tipo 'inteiro?' não pode ser atribuído a 'inteiro'.
+var z: inteiro = b ?: 0   // Ok: operador Elvis converte de 'inteiro?' para 'inteiro'
+```
+
+- A atribuição direta de um escalar anulável (`inteiro?`) para um escalar não anulável (`inteiro`) é recusada pelo avaliador sintático; use o [operador Elvis (`?:`)](https://github.com/DesignLiquido/delegua/wiki/Operadores#operadores-de-coalescência-de-nulo) para fornecer um valor padrão.
+- Variáveis inicializadas com um valor escalar sem anotação (`var x = 1`) inferem um tipo escalar não anulável e também recusam `x = nulo`.
+- Em tipos compostos, `?` se aplica ao tipo base dos elementos (`inteiro?[]`, `dicionario<texto, inteiro?>`):
+
+```js
+var v1: inteiro[] = [1, nulo]   // Erro: Elementos de 'v1' devem ser do tipo 'inteiro', e não 'nulo' (posição 1).
+var v2: inteiro?[] = [1, nulo]  // Ok
+```
+
+- Tipos de referência (`texto`, vetores, dicionários e classes) continuam aceitando `nulo`, com ou sem `?`.
 
 [A partir da versão 1.30.0 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.0), tipos compostos também são verificados. Para vetores, cada elemento deve ser do tipo informado, inclusive em vetores de vetores (`inteiro[][]`). Para dicionários, o tipo das chaves e o tipo dos valores podem ser informados com `dicionario<tipo da chave, tipo do valor>`:
 
@@ -191,7 +221,7 @@ Cada valor interpolado é escrito da mesma forma que `escreva` o escreveria: tex
 
 ```js
 var d = { "a": 1 }
-escreva("${d}") // {"a":1}
+escreva("${d}") // {"a": 1}
 ```
 
 ### Métodos de texto
@@ -232,6 +262,16 @@ var t = "   meu texto com espaços no início e no fim       "
 escreva("|" + t.apararInicio() + "|") // "|meu texto com espaços no início e no fim       |"
 ```
 
+#### `comecaCom()` ou `começaCom()`
+
+[A partir da versão 1.30.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.1), verifica se o texto começa com o prefixo informado.
+
+```js
+var t = "um dois um"
+escreva(t.comecaCom("um"))    // verdadeiro
+escreva(t.começaCom("dois"))  // falso
+```
+
 #### `concatenar()`
 
 Junta dois textos, retornando como resultado um terceiro texto com o resultado da junção dos dois textos.
@@ -266,6 +306,17 @@ Este método também aceita um segundo parâmetro, para indicar a posição inic
 ```js
 var t = "um dois três"
 escreva(t.encontrar("dois", 4)) // -1
+```
+
+#### `encontrarUltimo()` ou `encontrarÚltimo()`
+
+[A partir da versão 1.30.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.1), retorna o índice da última ocorrência de um subtexto, ou `-1` se não encontrar. Aceita um segundo parâmetro opcional indicando a posição máxima de busca.
+
+```js
+var t = "um dois um"
+escreva(t.encontrarUltimo("um"))      // 8
+escreva(t.encontrarÚltimo("um", 5))   // 0
+escreva(t.encontrarUltimo("x"))       // -1
 ```
 
 #### `fatiar()`
@@ -377,10 +428,13 @@ para cada letra em "oi" {
 }
 ```
 
-Um caractere se comporta como um texto de uma letra: pode ser concatenado, comparado com textos, usado com `em`, como chave de dicionário, passado para parâmetros do tipo `texto` e usar os [métodos de texto](#métodos-de-texto):
+Um caractere se comporta como um texto de uma letra: pode ser concatenado (inclusive com `+=`, [a partir da versão 1.30.1](https://github.com/DesignLiquido/delegua/releases/tag/1.30.1)), comparado com textos, usado com `em`, como chave de dicionário, passado para parâmetros do tipo `texto` e usar os [métodos de texto](#métodos-de-texto):
 
 ```js
 escreva('a' + "bc")        // abc
+var s = ""
+s += 'a'
+escreva(s)                 // a
 escreva('a' == "a")        // verdadeiro
 escreva('b' em "abc")      // verdadeiro
 escreva('a'.maiusculo())   // A
@@ -520,6 +574,8 @@ Se necessário, podem ser inicializados com tipos. O tipo é o nome da estrutura
 var vetor1: qualquer[] = [1, "2"]
 var vetor2: número[] = [5, 4, 3, 2, 1]
 ```
+
+Vetores são armazenados no montão e passados **por referência** entre variáveis e parâmetros de função (inclusive parâmetros tipados como `T[]`). Para obter uma cópia independente, use [`clonar()`](https://github.com/DesignLiquido/delegua/wiki/Funções-nativas#clonar).
 
 O índice usado para acessar um elemento de um vetor é um número inteiro. Se for zero ou positivo, a posição a ser acessada conta a partir do primeiro elemento do vetor. Caso seja negativo, a posição a ser acessada conta a partir do último elemento do vetor. As mesmas regras valem tanto para ler quanto para escrever um elemento:
 
@@ -876,18 +932,20 @@ Dicionários são estruturas que contêm uma chave de identificação única e u
 
 ```js
 var dicionario = {}; // declarando dicionário vazio
-dicionario = {"a":"b"}; // atribuindo um dicionário à variável
+dicionario = {"a": "b"}; // atribuindo um dicionário à variável
 escreva(dicionario["a"]); // b
 escreva(dicionario.a); // também escreve 'b'
 
 var dicionario = {};
-dicionario["a"] = "b"; // retorna novo dicionário {"a":"b"}
+dicionario["a"] = "b"; // retorna novo dicionário {"a": "b"}
 
 var dicionario = {"a": 1};
-dicionario["a"] = 2; // retorna novo dicionário {"a":2}
+dicionario["a"] = 2; // retorna novo dicionário {"a": 2}
 escreva(dicionario["a"]); // 2
 escreva(dicionario.a); // também escreve 2
 ```
+
+[A partir da versão 1.31.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), `escreva` e `paraTexto()` formatam dicionários com espaços após `:` e `,` (como `{"a": [1, "b"]}`), de forma coerente com vetores e tuplas.
 
 Acessar uma chave que não existe devolve `nulo`:
 
@@ -951,7 +1009,7 @@ escreva(dici.itens()) // [("a", 1), ("b", 2)]
 ```js
 var dici = {"a": 1, "b": 2}
 dici.remover("a")
-escreva(dici) // {'b': 2}
+escreva(dici) // {"b": 2}
 ```
 
 #### `tamanho()`
@@ -1032,6 +1090,10 @@ Outras operações com tuplas:
 
 ```js
 var t = (1, "a")
+var s = t.paraTexto()
+var v = t.paraVetor()
+escreva(s) // (1, "a")
+escreva(v) // [1, "a"]
 escreva(t.tamanho()) // 2
 escreva(tamanho(t)) // 2
 escreva(texto((1, 2))) // (1, 2)
@@ -1039,12 +1101,11 @@ escreva(["a", "b"].paraTupla()) // ("a", "b")
 escreva(tipo de clonar((1, 2))) // tupla
 ```
 
-Atualmente, um vetor de tuplas não pode ser escrito diretamente como literal (`[(1, 2), (3, 4)]`). Como alternativa, declare as tuplas antes:
+[A partir da versão 1.30.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.30.1), vetores de tuplas podem ser escritos diretamente como literais (`[(1, 2), (3, 4)]` ou `[(1, 2),]`), enquanto `[(1, 2)]` continua representando uma única tupla:
 
 ```js
-var a = (1, 2)
-var b = (3, 4)
-var v = [a, b]
+escreva([(1, 2), (3, 4)]) // [(1, 2), (3, 4)]
+escreva([(1, 2),])        // [(1, 2)]
 ```
 
 ## Nulo
@@ -1056,6 +1117,14 @@ var variavel;
 escreva(variavel); // retorna `nulo`, pois `variavel` não possui valor
 
 var variavelNula = nulo; // também pode ser atribuído explicitamente o valor `nulo`
+```
+
+[A partir da versão 1.31.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), uma variável declarada sem anotação de tipo e inicializada com `nulo` é inferida como `qualquer`, podendo receber outros tipos (como vetores e dicionários) e usar acesso por índice em seguida:
+
+```js
+var g = nulo
+g = [1, 2]
+escreva(g[0]) // 1
 ```
 
 `nulo` não pode ser usado em operações aritméticas nem em comparações de ordem (`<`, `>`, `<=`, `>=`). A exceção é a concatenação com texto. Veja mais em [Operadores](https://github.com/DesignLiquido/delegua/wiki/Operadores#nulo-em-operações).

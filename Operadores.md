@@ -157,7 +157,7 @@ escreva(x) // 8
 
 var d = { "a": [1] }
 d["a"][0] += 1
-escreva(d) // {"a":[2]}
+escreva(d) // {"a": [2]}
 ```
 
 O alvo da atribuição é avaliado apenas uma vez. Por exemplo, em `v[proximo()] += 1`, a função `proximo()` é chamada uma única vez.
@@ -399,6 +399,14 @@ Mais conhecido como operador Elvis, presente em outras linguagens como Groovy e 
 ```js
 var a = nulo ?: 10
 escreva(a) // 10
+```
+
+[A partir da versão 1.31.1 de Delégua](https://github.com/DesignLiquido/delegua/releases/tag/1.31.1), o operador Elvis também é a forma de converter um [tipo escalar anulável](https://github.com/DesignLiquido/delegua/wiki/Estruturas-de-dados-elementares#tipos-escalares-anuláveis) (`inteiro?`, `número?`, `lógico?` etc.) para o tipo não anulável correspondente:
+
+```js
+var b: inteiro? = nulo
+var e_: inteiro = b ?: 0
+escreva(e_) // 0
 ```
 
 # Operadores de pertencimento
